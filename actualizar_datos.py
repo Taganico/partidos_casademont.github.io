@@ -231,45 +231,45 @@ def parse_clas_lf(texto):
     equipos.sort(key=lambda equipo: equipo["pos"])
     return equipos
 def parse_clas_eu(texto):
-    """Clasificación Grupo A EuroLeague Women."""
+    """Clasificación EuroLeague Women.
+
+    Detecta automáticamente los grupos publicados por FIBA
+    y obtiene posición, victorias, derrotas y puntos.
+    """
     equipos = []
 
-    nombres = [
-        ("Casademont Zaragoza", ["ZARAG", "Casademont Zaragoza"]),
-        ("Kibirkstis Vilnius", ["KIB", "Kibirkstis Vilnius", "Kibirkštis Vilnius"]),
-        ("Basket Landes", ["BLA", "Basket Landes"]),
-        ("Athinaikos", ["ATHIN", "Athinaikos"]),
-    ]
+    # Localiza filas del tipo:
+    # 1. ZARAG (1) 5 / 0 10
+    patron = re.compile(
+        r"(\d{1,2})\.\s+"
+        r"([A-ZÀ-Ü0-9]+)"
+        r"(?:\s+\(\d+\))?"
+        r"\s+(\d+)\s*/\s*(\d+)\s+(\d+)",
+        re.IGNORECASE
+    )
 
-    for nombre, variantes in nombres:
-        encontrado = None
+    for encontrado in patron.finditer(texto):
+        pos = int(encontrado.group(1))
+        codigo = encontrado.group(2).strip()
+        pg = int(encontrado.group(3))
+        pp = int(encontrado.group(4))
+        pts = int(encontrado.group(5))
 
-        for variante in variantes:
-            patron = re.compile(
-                r"(\d{1,2})\.\s*"
-                + re.escape(variante)
-                + r".{0,80}?(\d+)\s*/\s*(\d+)\s+(\d+)",
-                re.IGNORECASE | re.DOTALL
-            )
-
-            encontrado = patron.search(texto)
-
-            if encontrado:
-                break
-
-        if not encontrado:
+        # Evitar duplicados si FIBA repite información
+        if any(
+            e["equipo"].lower() == codigo.lower()
+            and e["pos"] == pos
+            for e in equipos
+        ):
             continue
 
-        pg = int(encontrado.group(2))
-        pp = int(encontrado.group(3))
-
         equipos.append({
-            "pos": int(encontrado.group(1)),
-            "equipo": nombre,
+            "pos": pos,
+            "equipo": codigo,
             "pj": pg + pp,
             "pg": pg,
             "pp": pp,
-            "pts": int(encontrado.group(4)),
+            "pts": pts,
             "pf": 0,
             "pc": 0,
             "dif": 0
