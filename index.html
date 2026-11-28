@@ -177,7 +177,6 @@ function viewClas(){
           <th style="padding:9px 5px">PJ</th>
           <th style="padding:9px 5px">PG</th>
           <th style="padding:9px 5px">PP</th>
-          <th style="padding:9px 5px">+/-</th>
         </tr>
       </thead>
       <tbody>`;
@@ -192,8 +191,7 @@ function viewClas(){
         <td style="padding:9px 5px;text-align:center">${e.pj}</td>
         <td style="padding:9px 5px;text-align:center">${e.pg}</td>
         <td style="padding:9px 5px;text-align:center">${e.pp}</td>
-        <td style="padding:9px 5px;text-align:center">${e.dif>0?'+'+e.dif:e.dif}</td>
-      </tr>`;
+       </tr>`;
     });
 
     t+=`</tbody></table></div>`;
