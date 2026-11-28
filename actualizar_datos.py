@@ -230,7 +230,53 @@ def parse_clas_lf(texto):
 
     equipos.sort(key=lambda equipo: equipo["pos"])
     return equipos
+def parse_clas_eu(texto):
+    """Clasificación Grupo A EuroLeague Women."""
+    equipos = []
 
+    nombres = [
+        ("Casademont Zaragoza", ["ZARAG", "Casademont Zaragoza"]),
+        ("Kibirkstis Vilnius", ["KIB", "Kibirkstis Vilnius", "Kibirkštis Vilnius"]),
+        ("Basket Landes", ["BLA", "Basket Landes"]),
+        ("Athinaikos", ["ATHIN", "Athinaikos"]),
+    ]
+
+    for nombre, variantes in nombres:
+        encontrado = None
+
+        for variante in variantes:
+            patron = re.compile(
+                r"(\d{1,2})\.\s*"
+                + re.escape(variante)
+                + r".{0,80}?(\d+)\s*/\s*(\d+)\s+(\d+)",
+                re.IGNORECASE | re.DOTALL
+            )
+
+            encontrado = patron.search(texto)
+
+            if encontrado:
+                break
+
+        if not encontrado:
+            continue
+
+        pg = int(encontrado.group(2))
+        pp = int(encontrado.group(3))
+
+        equipos.append({
+            "pos": int(encontrado.group(1)),
+            "equipo": nombre,
+            "pj": pg + pp,
+            "pg": pg,
+            "pp": pp,
+            "pts": int(encontrado.group(4)),
+            "pf": 0,
+            "pc": 0,
+            "dif": 0
+        })
+
+    equipos.sort(key=lambda equipo: equipo["pos"])
+    return equipos
 
 def aplicar(partidos, competicion, resultados):
     cambios = 0
