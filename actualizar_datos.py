@@ -648,6 +648,23 @@ def main():
             f"Clasificación EU: error ({error})",
             file=sys.stderr
         )
+    try:
+        html_partidos_eu = descargar(URL_PARTIDOS_EU)
+        texto_partidos_eu = a_texto(html_partidos_eu)
+
+        print(
+            f"DEBUG PARTIDOS EU: "
+            f"html={len(html_partidos_eu)} "
+            f"texto={len(texto_partidos_eu)} "
+            f"ZARAG={'ZARAG' in texto_partidos_eu} "
+            f"Play-Ins={'Play-Ins' in texto_partidos_eu}"
+        )
+
+    except Exception as error:
+        print(
+            f"Partidos EU: error ({error})",
+            file=sys.stderr
+        )
     if clasificacion_cambiada:
         clasificacion["actualizado"] = datetime.now(
             ZoneInfo("Europe/Madrid")
