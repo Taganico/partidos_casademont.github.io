@@ -579,11 +579,10 @@ def main():
             a_texto(descargar(URL_CLAS_EU))
         )
         print(f"Clasificacion EU: {len(eu)} equipos")
-
     if eu:
         clasificacion["EU"] = eu
         clasificacion_cambiada = True
- 
+
     except Exception as error:
         print(
             f"Clasificacion EU: error ({error})",
