@@ -267,7 +267,24 @@ def parse_clas_eu(texto):
         "EKSK": "D",
         "UMCS": "D",
     }
-
+    nombres = {
+        "ZARAG": "Casademont Zaragoza",
+        "KIB": "Kibirkstis-TOKS",
+        "BLA": "Basket Landes",
+        "ATHIN": "Athinaikos Qualco",
+        "SCH": "Beretta Famila Schio",
+        "KKZCZ": "KKZ Crvena Zvezda",
+        "GALA": "Galatasaray Cagdas Faktoring",
+        "MEC": "Kangoeroes Basket Mechelen",
+        "FENER": "Fenerbahce",
+        "VBC": "Valencia Basket Club",
+        "FCB": "Flammes Carolo Basket",
+        "RAPID": "CS Rapid Bucuresti",
+        "USK": "ZVVZ USK Praha",
+        "TBB": "Tango Bourges Basket",
+        "EKSK": "Emlak Konut",
+        "UMCS": "Lotto AZS UMCS Lublin",
+    }
     for encontrado in patron.finditer(texto):
         pos = int(encontrado.group(1))
         codigo = encontrado.group(2).strip()
@@ -285,7 +302,7 @@ def parse_clas_eu(texto):
             "fase": "Primera ronda",
             "grupo": grupos.get(codigo, ""),
             "pos": pos,
-            "equipo": codigo,
+            "equipo": nombres.get(codigo, codigo),
             "pj": pg + pp,
             "pg": pg,
             "pp": pp,
