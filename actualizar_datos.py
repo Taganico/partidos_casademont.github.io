@@ -21,6 +21,7 @@ URL_CLAS_ACB = "https://as.com/resultados/baloncesto/acb/2026_2027/clasificacion
 URL_LF = "https://www.feb.es/lfendesa/resultados.aspx"
 URL_CLAS_LF = "https://www.feb.es/lfendesa/clasificacion.aspx"
 URL_CLAS_EU = "https://www.fiba.basketball/es/events/euroleague-women-26-27/standings"
+URL_PARTIDOS_EU = "https://www.fiba.basketball/es/events/euroleague-women-26-27/games"
 
 EQ = "Casademont Zaragoza"
 
