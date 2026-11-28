@@ -249,6 +249,25 @@ def parse_clas_eu(texto):
         re.IGNORECASE
     )
 
+    grupos = {
+        "ZARAG": "A",
+        "KIB": "A",
+        "BLA": "A",
+        "ATHIN": "A",
+        "SCH": "B",
+        "KKZCZ": "B",
+        "GALA": "B",
+        "MEC": "B",
+        "FENER": "C",
+        "VBC": "C",
+        "FCB": "C",
+        "RAPID": "C",
+        "USK": "D",
+        "TBB": "D",
+        "EKSK": "D",
+        "UMCS": "D",
+    }
+
     for encontrado in patron.finditer(texto):
         pos = int(encontrado.group(1))
         codigo = encontrado.group(2).strip()
@@ -256,15 +275,15 @@ def parse_clas_eu(texto):
         pp = int(encontrado.group(4))
         pts = int(encontrado.group(5))
 
-        # Evitar duplicados si FIBA repite información
         if any(
             e["equipo"].lower() == codigo.lower()
-            and e["pos"] == pos
             for e in equipos
         ):
             continue
 
         equipos.append({
+            "fase": "Primera ronda",
+            "grupo": grupos.get(codigo, ""),
             "pos": pos,
             "equipo": codigo,
             "pj": pg + pp,
@@ -276,7 +295,7 @@ def parse_clas_eu(texto):
             "dif": 0
         })
 
-    equipos.sort(key=lambda equipo: equipo["pos"])
+    equipos.sort(key=lambda equipo: (equipo["grupo"], equipo["pos"]))
     return equipos
 
 def aplicar(partidos, competicion, resultados):
