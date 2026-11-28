@@ -240,13 +240,13 @@ def parse_clas_eu(texto):
 
     # Localiza filas del tipo:
     # 1. ZARAG (1) 5 / 0 10
-    patron = re.compile(
-        r"(\d{1,2})\.\s+"
-        r"([A-ZÀ-Ü0-9]+)"
-        r"(?:\s+\(\d+\))?"
-        r"\s+(\d+)\s*/\s*(\d+)\s+(\d+)",
-        re.IGNORECASE
-    )
+   patron = re.compile(
+    r"(\d{1,2})\s*\.\s*"
+    r"([A-ZÀ-Ü0-9]+)"
+    r"(?:\s*\(\s*\d+\s*\))?"
+    r"\s+(\d+)\s*/\s*(\d+)\s+(\d+)",
+    re.IGNORECASE
+   )
 
     for encontrado in patron.finditer(texto):
         pos = int(encontrado.group(1))
