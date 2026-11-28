@@ -152,15 +152,13 @@ let CLASUPDATED="";
 
 function viewClas(){
   if(st.c==="Todos"){
-    return '<div class="empty">Selecciona arriba Liga ACB o Liga Femenina para ver la clasificación.</div>';
+    return `<div class="empty">Selecciona arriba Liga ACB o Liga Femenina para ver la clasificación.</div>`;
   }
-
-
 
   const lista=CLAS[st.c]||[];
 
   if(!lista.length){
-    return '<div class="empty">Clasificación no disponible.</div>';
+    return `<div class="empty">Clasificación no disponible.</div>`;
   }
 
   let h=`<h2>${CL[st.c]}</h2>`;
@@ -169,35 +167,64 @@ function viewClas(){
     h+=`<div class="meta2" style="margin:0 4px 10px">Actualizada: ${CLASUPDATED}</div>`;
   }
 
-  h+=`<div class="card" style="padding:0;overflow-x:auto">
-  <table style="width:100%;border-collapse:collapse;font-size:12px">
-    <thead>
-      <tr style="background:#F0F5FD">
-        <th style="padding:9px 5px;text-align:center">Pos.</th>
-        <th style="padding:9px 5px;text-align:left">Equipo</th>
-        <th style="padding:9px 5px">PJ</th>
-        <th style="padding:9px 5px">PG</th>
-        <th style="padding:9px 5px">PP</th>
-        <th style="padding:9px 5px">+/-</th>
-      </tr>
-    </thead>
-    <tbody>`;
+  function tablaClas(equipos){
+    let t=`<div class="card" style="padding:0;overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:12px">
+      <thead>
+        <tr style="background:#F0F5FD">
+          <th style="padding:9px 5px;text-align:center">Pos.</th>
+          <th style="padding:9px 5px;text-align:left">Equipo</th>
+          <th style="padding:9px 5px">PJ</th>
+          <th style="padding:9px 5px">PG</th>
+          <th style="padding:9px 5px">PP</th>
+          <th style="padding:9px 5px">+/-</th>
+        </tr>
+      </thead>
+      <tbody>`;
 
-  lista.forEach(e=>{
-    const casa=e.equipo.toLowerCase().includes("casademont");
-    h+=`<tr style="${casa?'background:#E8F0FD;font-weight:800;color:#0B3D91':''};border-top:1px solid #D9E2F1">
-      <td style="padding:9px 5px;text-align:center">${e.pos}</td>
-      <td style="padding:9px 5px">${esc(e.equipo)}</td>
-      <td style="padding:9px 5px;text-align:center">${e.pj}</td>
-      <td style="padding:9px 5px;text-align:center">${e.pg}</td>
-      <td style="padding:9px 5px;text-align:center">${e.pp}</td>
-      <td style="padding:9px 5px;text-align:center">${e.dif>0?"+":""}${e.dif}</td>
-    </tr>`;
-  });
+    equipos.forEach(e=>{
+      const cas = e.equipo.toLowerCase().includes("zarag") ||
+                  e.equipo.toLowerCase().includes("casademont");
 
-  h+="</tbody></table></div>";
+      t+=`<tr style="${cas?'background:#E8F0FD;font-weight:800;color:#0B3D91;':''}border-top:1px solid #D9E2F1">
+        <td style="padding:9px 5px;text-align:center">${e.pos}</td>
+        <td style="padding:9px 5px">${esc(e.equipo)}</td>
+        <td style="padding:9px 5px;text-align:center">${e.pj}</td>
+        <td style="padding:9px 5px;text-align:center">${e.pg}</td>
+        <td style="padding:9px 5px;text-align:center">${e.pp}</td>
+        <td style="padding:9px 5px;text-align:center">${e.dif>0?'+'+e.dif:e.dif}</td>
+      </tr>`;
+    });
+
+    t+=`</tbody></table></div>`;
+    return t;
+  }
+
+  if(st.c==="EU"){
+    const fases=[...new Set(lista.map(e=>e.fase).filter(Boolean))];
+
+    fases.forEach(fase=>{
+      h+=`<h3 style="margin:18px 4px 10px">${esc(fase)}</h3>`;
+
+      const equiposFase=lista.filter(e=>e.fase===fase);
+      const grupos=[...new Set(equiposFase.map(e=>e.grupo).filter(Boolean))];
+
+      if(grupos.length){
+        grupos.forEach(grupo=>{
+          h+=`<h4 style="margin:14px 4px 7px;color:#0B3D91">Grupo ${esc(grupo)}</h4>`;
+          h+=tablaClas(equiposFase.filter(e=>e.grupo===grupo));
+        });
+      }else{
+        h+=tablaClas(equiposFase);
+      }
+    });
+
+    return h;
+  }
+
+  h+=tablaClas(lista);
   return h;
-} 
+}
 function render(){
   document.getElementById("main").innerHTML=st.tab==="next"?viewNext():st.tab==="res"?viewRes():st.tab==="cal"?viewCal():viewClas();
   document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v===st.c));
