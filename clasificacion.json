@@ -1,5 +1,5 @@
 {
- "actualizado": "28/11/2026 17:52",
+ "actualizado": "28/11/2026 21:15",
  "ACB": [
   {
    "pos": 1,
@@ -246,22 +246,22 @@
   {
    "pos": 7,
    "equipo": "INVERSUS GERNIKA BIZKAIA",
-   "pj": 8,
+   "pj": 9,
    "pg": 5,
-   "pp": 3,
-   "pf": 622,
-   "pc": 611,
-   "dif": 11
+   "pp": 4,
+   "pf": 679,
+   "pc": 706,
+   "dif": -27
   },
   {
    "pos": 8,
    "equipo": "BAXI FERROL",
-   "pj": 8,
+   "pj": 9,
    "pg": 5,
-   "pp": 3,
-   "pf": 568,
-   "pc": 613,
-   "dif": -45
+   "pp": 4,
+   "pf": 637,
+   "pc": 688,
+   "dif": -51
   },
   {
    "pos": 9,
@@ -276,25 +276,35 @@
   {
    "pos": 10,
    "equipo": "MEINS AVENIDA",
-   "pj": 8,
-   "pg": 3,
+   "pj": 9,
+   "pg": 4,
    "pp": 5,
-   "pf": 569,
-   "pc": 583,
-   "dif": -14
+   "pf": 644,
+   "pc": 652,
+   "dif": -8
   },
   {
    "pos": 11,
    "equipo": "SPAR GIRONA",
-   "pj": 8,
-   "pg": 2,
+   "pj": 9,
+   "pg": 3,
    "pp": 6,
-   "pf": 570,
-   "pc": 563,
-   "dif": 7
+   "pf": 665,
+   "pc": 620,
+   "dif": 45
   },
   {
    "pos": 12,
+   "equipo": "INNOVA-TSN LEGANÉS",
+   "pj": 9,
+   "pg": 3,
+   "pp": 6,
+   "pf": 562,
+   "pc": 633,
+   "dif": -71
+  },
+  {
+   "pos": 13,
    "equipo": "MOVISTAR ESTUDIANTES",
    "pj": 8,
    "pg": 2,
@@ -304,27 +314,7 @@
    "dif": -73
   },
   {
-   "pos": 13,
-   "equipo": "INNOVA-TSN LEGANÉS",
-   "pj": 8,
-   "pg": 2,
-   "pp": 6,
-   "pf": 491,
-   "pc": 577,
-   "dif": -86
-  },
-  {
    "pos": 14,
-   "equipo": "CELTA FEMXA ZORKA",
-   "pj": 8,
-   "pg": 1,
-   "pp": 7,
-   "pf": 535,
-   "pc": 621,
-   "dif": -86
-  },
-  {
-   "pos": 15,
    "equipo": "DURÁN MAQUINARIA ENSINO",
    "pj": 8,
    "pg": 1,
@@ -332,6 +322,16 @@
    "pf": 491,
    "pc": 633,
    "dif": -142
+  },
+  {
+   "pos": 15,
+   "equipo": "CELTA FEMXA ZORKA",
+   "pj": 9,
+   "pg": 1,
+   "pp": 8,
+   "pf": 591,
+   "pc": 692,
+   "dif": -101
   },
   {
    "pos": 16,
