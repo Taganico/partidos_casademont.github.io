@@ -1,5 +1,5 @@
 {
- "actualizado": "28/11/2026 22:02",
+ "actualizado": "28/11/2026 22:09",
  "ACB": [
   {
    "pos": 1,
@@ -195,6 +195,16 @@
   },
   {
    "pos": 2,
+   "equipo": "AZULMARINO MALLORCA PALMA",
+   "pj": 9,
+   "pg": 8,
+   "pp": 1,
+   "pf": 725,
+   "pc": 573,
+   "dif": 152
+  },
+  {
+   "pos": 3,
    "equipo": "VALENCIA B.C.",
    "pj": 8,
    "pg": 7,
@@ -202,16 +212,6 @@
    "pf": 666,
    "pc": 513,
    "dif": 153
-  },
-  {
-   "pos": 3,
-   "equipo": "AZULMARINO MALLORCA PALMA",
-   "pj": 8,
-   "pg": 7,
-   "pp": 1,
-   "pf": 630,
-   "pc": 512,
-   "dif": 118
   },
   {
    "pos": 4,
@@ -226,12 +226,12 @@
   {
    "pos": 5,
    "equipo": "MIRAI EUSKOTREN",
-   "pj": 8,
-   "pg": 5,
+   "pj": 9,
+   "pg": 6,
    "pp": 3,
-   "pf": 559,
-   "pc": 522,
-   "dif": 37
+   "pf": 636,
+   "pc": 591,
+   "dif": 45
   },
   {
    "pos": 6,
@@ -245,6 +245,16 @@
   },
   {
    "pos": 7,
+   "equipo": "CADI LA SEU",
+   "pj": 9,
+   "pg": 5,
+   "pp": 4,
+   "pf": 571,
+   "pc": 592,
+   "dif": -21
+  },
+  {
+   "pos": 8,
    "equipo": "INVERSUS GERNIKA BIZKAIA",
    "pj": 9,
    "pg": 5,
@@ -254,7 +264,7 @@
    "dif": -27
   },
   {
-   "pos": 8,
+   "pos": 9,
    "equipo": "BAXI FERROL",
    "pj": 9,
    "pg": 5,
@@ -262,16 +272,6 @@
    "pf": 637,
    "pc": 688,
    "dif": -51
-  },
-  {
-   "pos": 9,
-   "equipo": "CADI LA SEU",
-   "pj": 8,
-   "pg": 4,
-   "pp": 4,
-   "pf": 498,
-   "pc": 539,
-   "dif": -41
   },
   {
    "pos": 10,
@@ -306,25 +306,15 @@
   {
    "pos": 13,
    "equipo": "MOVISTAR ESTUDIANTES",
-   "pj": 8,
+   "pj": 9,
    "pg": 2,
-   "pp": 6,
-   "pf": 537,
-   "pc": 610,
-   "dif": -73
+   "pp": 7,
+   "pf": 606,
+   "pc": 687,
+   "dif": -81
   },
   {
    "pos": 14,
-   "equipo": "DURÁN MAQUINARIA ENSINO",
-   "pj": 8,
-   "pg": 1,
-   "pp": 7,
-   "pf": 491,
-   "pc": 633,
-   "dif": -142
-  },
-  {
-   "pos": 15,
    "equipo": "CELTA FEMXA ZORKA",
    "pj": 9,
    "pg": 1,
@@ -334,14 +324,24 @@
    "dif": -101
   },
   {
+   "pos": 15,
+   "equipo": "DURÁN MAQUINARIA ENSINO",
+   "pj": 9,
+   "pg": 1,
+   "pp": 8,
+   "pf": 552,
+   "pc": 728,
+   "dif": -176
+  },
+  {
    "pos": 16,
    "equipo": "KUTXABANK ARASKI",
-   "pj": 8,
+   "pj": 9,
    "pg": 0,
-   "pp": 8,
-   "pf": 479,
-   "pc": 599,
-   "dif": -120
+   "pp": 9,
+   "pf": 532,
+   "pc": 672,
+   "dif": -140
   }
  ],
  "EU": []
