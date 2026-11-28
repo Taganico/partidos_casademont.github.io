@@ -659,7 +659,7 @@ def main():
             f"ZARAG={'ZARAG' in texto_partidos_eu} "
             f"Play-Ins={'Play-Ins' in texto_partidos_eu}"
         )
-
+        print(f"DEBUG TEXTO PARTIDOS EU: {texto_partidos_eu[:1000]}")
     except Exception as error:
         print(
             f"Partidos EU: error ({error})",
