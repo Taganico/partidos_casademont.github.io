@@ -259,9 +259,6 @@ def aplicar(partidos, competicion, resultados):
                     continue
                 if visitante_esperado.lower() not in bloque.lower():
                     continue
-
-                if bloque.lower().find(local_esperado.lower()) > bloque.lower().find(visitante_esperado.lower()):
-                    continue
                     
             # ------------------------------------------------
             # EVITAR CONFUNDIR IDA Y VUELTA CONTRA EL MISMO RIVAL
