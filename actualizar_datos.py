@@ -578,14 +578,15 @@ def main():
         eu = parse_clas_eu(
             a_texto(descargar(URL_CLAS_EU))
         )
-        print(f"Clasificacion EU: {len(eu)} equipos")
-    if eu:
-        clasificacion["EU"] = eu
-        clasificacion_cambiada = True
+        print(f"Clasificación EU: {len(eu)} equipos")
+
+        if eu:
+            clasificacion["EU"] = eu
+            clasificacion_cambiada = True
 
     except Exception as error:
         print(
-            f"Clasificacion EU: error ({error})",
+            f"Clasificación EU: error ({error})",
             file=sys.stderr
         )
     if clasificacion_cambiada:
