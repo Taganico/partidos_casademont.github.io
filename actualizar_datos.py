@@ -249,24 +249,6 @@ def parse_clas_eu(texto):
         re.IGNORECASE
     )
 
-    grupos = {
-        "ZARAG": "A",
-        "KIB": "A",
-        "BLA": "A",
-        "ATHIN": "A",
-        "SCH": "B",
-        "KKZCZ": "B",
-        "GALA": "B",
-        "MEC": "B",
-        "FENER": "C",
-        "VBC": "C",
-        "FCB": "C",
-        "RAPID": "C",
-        "USK": "D",
-        "TBB": "D",
-        "EKSK": "D",
-        "UMCS": "D",
-    }
     nombres = {
         "ZARAG": "Casademont Zaragoza",
         "KIB": "Kibirkstis-TOKS",
@@ -285,6 +267,7 @@ def parse_clas_eu(texto):
         "EKSK": "Emlak Konut",
         "UMCS": "Lotto AZS UMCS Lublin",
     }
+
     for encontrado in patron.finditer(texto):
         pos = int(encontrado.group(1))
         codigo = encontrado.group(2).strip()
@@ -292,15 +275,40 @@ def parse_clas_eu(texto):
         pp = int(encontrado.group(4))
         pts = int(encontrado.group(5))
 
+        # Busca el último "Grupo X" anterior al equipo.
+        texto_anterior = texto[:encontrado.start()]
+        grupos_encontrados = re.findall(
+            r"Grupo\s+([A-F])",
+            texto_anterior,
+            re.IGNORECASE
+        )
+
+        if not grupos_encontrados:
+            continue
+
+        grupo = grupos_encontrados[-1].upper()
+
+        if grupo in ("A", "B", "C", "D"):
+            fase = "Primera ronda"
+        elif grupo in ("E", "F"):
+            fase = "Segunda ronda"
+        else:
+            continue
+
+        # Evita duplicados dentro de la misma fase y grupo,
+        # pero permite que un equipo vuelva a aparecer
+        # posteriormente en la Segunda ronda.
         if any(
-            e["equipo"].lower() == codigo.lower()
+            e["fase"] == fase
+            and e["grupo"] == grupo
+            and e["equipo"].lower() == nombres.get(codigo, codigo).lower()
             for e in equipos
         ):
             continue
 
         equipos.append({
-            "fase": "Primera ronda",
-            "grupo": grupos.get(codigo, ""),
+            "fase": fase,
+            "grupo": grupo,
             "pos": pos,
             "equipo": nombres.get(codigo, codigo),
             "pj": pg + pp,
@@ -312,9 +320,20 @@ def parse_clas_eu(texto):
             "dif": 0
         })
 
-    equipos.sort(key=lambda equipo: (equipo["grupo"], equipo["pos"]))
-    return equipos
+    orden_fases = {
+        "Primera ronda": 1,
+        "Segunda ronda": 2
+    }
 
+    equipos.sort(
+        key=lambda equipo: (
+            orden_fases.get(equipo["fase"], 99),
+            equipo["grupo"],
+            equipo["pos"]
+        )
+    )
+
+    return equipos
 def aplicar(partidos, competicion, resultados):
     cambios = 0
 
