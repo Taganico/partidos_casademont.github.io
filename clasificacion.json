@@ -1,5 +1,5 @@
 {
- "actualizado": "28/11/2026 22:37",
+ "actualizado": "28/11/2026 22:55",
  "ACB": [
   {
    "pos": 1,
@@ -346,6 +346,8 @@
  ],
  "EU": [
   {
+   "fase": "Primera ronda",
+   "grupo": "A",
    "pos": 1,
    "equipo": "ZARAG",
    "pj": 5,
@@ -357,39 +359,8 @@
    "dif": 0
   },
   {
-   "pos": 1,
-   "equipo": "SCH",
-   "pj": 5,
-   "pg": 4,
-   "pp": 1,
-   "pts": 9,
-   "pf": 0,
-   "pc": 0,
-   "dif": 0
-  },
-  {
-   "pos": 1,
-   "equipo": "FENER",
-   "pj": 5,
-   "pg": 4,
-   "pp": 1,
-   "pts": 9,
-   "pf": 0,
-   "pc": 0,
-   "dif": 0
-  },
-  {
-   "pos": 1,
-   "equipo": "USK",
-   "pj": 5,
-   "pg": 4,
-   "pp": 1,
-   "pts": 9,
-   "pf": 0,
-   "pc": 0,
-   "dif": 0
-  },
-  {
+   "fase": "Primera ronda",
+   "grupo": "A",
    "pos": 2,
    "equipo": "KIB",
    "pj": 5,
@@ -401,39 +372,8 @@
    "dif": 0
   },
   {
-   "pos": 2,
-   "equipo": "KKZCZ",
-   "pj": 5,
-   "pg": 3,
-   "pp": 2,
-   "pts": 8,
-   "pf": 0,
-   "pc": 0,
-   "dif": 0
-  },
-  {
-   "pos": 2,
-   "equipo": "VBC",
-   "pj": 5,
-   "pg": 3,
-   "pp": 2,
-   "pts": 8,
-   "pf": 0,
-   "pc": 0,
-   "dif": 0
-  },
-  {
-   "pos": 2,
-   "equipo": "TBB",
-   "pj": 5,
-   "pg": 3,
-   "pp": 2,
-   "pts": 8,
-   "pf": 0,
-   "pc": 0,
-   "dif": 0
-  },
-  {
+   "fase": "Primera ronda",
+   "grupo": "A",
    "pos": 3,
    "equipo": "BLA",
    "pj": 5,
@@ -445,39 +385,8 @@
    "dif": 0
   },
   {
-   "pos": 3,
-   "equipo": "GALA",
-   "pj": 5,
-   "pg": 3,
-   "pp": 2,
-   "pts": 8,
-   "pf": 0,
-   "pc": 0,
-   "dif": 0
-  },
-  {
-   "pos": 3,
-   "equipo": "FCB",
-   "pj": 5,
-   "pg": 3,
-   "pp": 2,
-   "pts": 8,
-   "pf": 0,
-   "pc": 0,
-   "dif": 0
-  },
-  {
-   "pos": 3,
-   "equipo": "EKSK",
-   "pj": 5,
-   "pg": 2,
-   "pp": 3,
-   "pts": 7,
-   "pf": 0,
-   "pc": 0,
-   "dif": 0
-  },
-  {
+   "fase": "Primera ronda",
+   "grupo": "A",
    "pos": 4,
    "equipo": "ATHIN",
    "pj": 5,
@@ -489,6 +398,47 @@
    "dif": 0
   },
   {
+   "fase": "Primera ronda",
+   "grupo": "B",
+   "pos": 1,
+   "equipo": "SCH",
+   "pj": 5,
+   "pg": 4,
+   "pp": 1,
+   "pts": 9,
+   "pf": 0,
+   "pc": 0,
+   "dif": 0
+  },
+  {
+   "fase": "Primera ronda",
+   "grupo": "B",
+   "pos": 2,
+   "equipo": "KKZCZ",
+   "pj": 5,
+   "pg": 3,
+   "pp": 2,
+   "pts": 8,
+   "pf": 0,
+   "pc": 0,
+   "dif": 0
+  },
+  {
+   "fase": "Primera ronda",
+   "grupo": "B",
+   "pos": 3,
+   "equipo": "GALA",
+   "pj": 5,
+   "pg": 3,
+   "pp": 2,
+   "pts": 8,
+   "pf": 0,
+   "pc": 0,
+   "dif": 0
+  },
+  {
+   "fase": "Primera ronda",
+   "grupo": "B",
    "pos": 4,
    "equipo": "MEC",
    "pj": 5,
@@ -500,6 +450,47 @@
    "dif": 0
   },
   {
+   "fase": "Primera ronda",
+   "grupo": "C",
+   "pos": 1,
+   "equipo": "FENER",
+   "pj": 5,
+   "pg": 4,
+   "pp": 1,
+   "pts": 9,
+   "pf": 0,
+   "pc": 0,
+   "dif": 0
+  },
+  {
+   "fase": "Primera ronda",
+   "grupo": "C",
+   "pos": 2,
+   "equipo": "VBC",
+   "pj": 5,
+   "pg": 3,
+   "pp": 2,
+   "pts": 8,
+   "pf": 0,
+   "pc": 0,
+   "dif": 0
+  },
+  {
+   "fase": "Primera ronda",
+   "grupo": "C",
+   "pos": 3,
+   "equipo": "FCB",
+   "pj": 5,
+   "pg": 3,
+   "pp": 2,
+   "pts": 8,
+   "pf": 0,
+   "pc": 0,
+   "dif": 0
+  },
+  {
+   "fase": "Primera ronda",
+   "grupo": "C",
    "pos": 4,
    "equipo": "RAPID",
    "pj": 5,
@@ -511,6 +502,47 @@
    "dif": 0
   },
   {
+   "fase": "Primera ronda",
+   "grupo": "D",
+   "pos": 1,
+   "equipo": "USK",
+   "pj": 5,
+   "pg": 4,
+   "pp": 1,
+   "pts": 9,
+   "pf": 0,
+   "pc": 0,
+   "dif": 0
+  },
+  {
+   "fase": "Primera ronda",
+   "grupo": "D",
+   "pos": 2,
+   "equipo": "TBB",
+   "pj": 5,
+   "pg": 3,
+   "pp": 2,
+   "pts": 8,
+   "pf": 0,
+   "pc": 0,
+   "dif": 0
+  },
+  {
+   "fase": "Primera ronda",
+   "grupo": "D",
+   "pos": 3,
+   "equipo": "EKSK",
+   "pj": 5,
+   "pg": 2,
+   "pp": 3,
+   "pts": 7,
+   "pf": 0,
+   "pc": 0,
+   "dif": 0
+  },
+  {
+   "fase": "Primera ronda",
+   "grupo": "D",
    "pos": 4,
    "equipo": "UMCS",
    "pj": 5,
