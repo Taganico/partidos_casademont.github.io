@@ -575,9 +575,10 @@ def main():
             file=sys.stderr
         )
     try:
-        eu = parse_clas_eu(
-            a_texto(descargar(URL_CLAS_EU))
-        )
+        html_eu = descargar(URL_CLAS_EU)
+        texto_eu = a_texto(html_eu)
+        print(f"DEBUG EU: html={len(html_eu)} texto={len(texto_eu)} ZARAG={'ZARAG' in texto_eu}")
+        eu = parse_clas_eu(texto_eu)
         print(f"Clasificación EU: {len(eu)} equipos")
 
         if eu:
