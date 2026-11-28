@@ -578,6 +578,7 @@ def main():
         html_eu = descargar(URL_CLAS_EU)
         texto_eu = a_texto(html_eu)
         print(f"DEBUG EU: html={len(html_eu)} texto={len(texto_eu)} ZARAG={'ZARAG' in texto_eu}")
+        print(f"DEBUG ZARAG: {texto_eu[max(0, texto_eu.find('ZARAG')-100):texto_eu.find('ZARAG')+150]}")
         eu = parse_clas_eu(texto_eu)
         print(f"Clasificación EU: {len(eu)} equipos")
 
