@@ -574,7 +574,21 @@ def main():
             f"Clasificación LF: error ({error})",
             file=sys.stderr
         )
-
+    try:
+        eu = parse_clas_eu(
+            a_texto(descargar(URL_CLAS_EU))
+        )
+        print(f"Clasificacion EU: {len(eu)} equipos")
+ 
+    if eu:
+        clasificacion["EU"] = eu
+        clasificacion_cambiada = True
+ 
+    except Exception as error:
+        print(
+            f"Clasificacion EU: error ({error})",
+            file=sys.stderr
+        )
     if clasificacion_cambiada:
         clasificacion["actualizado"] = datetime.now(
             ZoneInfo("Europe/Madrid")
