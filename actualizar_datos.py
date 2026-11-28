@@ -231,6 +231,168 @@ def parse_clas_lf(texto):
 
     equipos.sort(key=lambda equipo: equipo["pos"])
     return equipos
+
+def parse_partidos_eu(html):
+    """Extrae partidos de EuroLeague Women del HTML oficial de FIBA.
+
+    Devuelve una lista vacía si FIBA todavía no incluye los partidos
+    concretos en el HTML descargado.
+    """
+    partidos = []
+    ids_encontrados = set()
+
+    nombres = {
+        "ZARAG": "Casademont Zaragoza",
+        "KIB": "Kibirkstis-TOKS",
+        "BLA": "Basket Landes",
+        "ATHIN": "Athinaikos Qualco",
+        "SCH": "Beretta Famila Schio",
+        "KKZCZ": "KKZ Crvena Zvezda",
+        "GALA": "Galatasaray Cagdas Faktoring",
+        "MEC": "Kangoeroes Basket Mechelen",
+        "FENER": "Fenerbahce",
+        "VBC": "Valencia Basket Club",
+        "FCB": "Flammes Carolo Basket",
+        "RAPID": "CS Rapid Bucuresti",
+        "USK": "ZVVZ USK Praha",
+        "TBB": "Tango Bourges Basket",
+        "EKSK": "Emlak Konut",
+        "UMCS": "Lotto AZS UMCS Lublin",
+    }
+
+    # Normaliza enlaces y caracteres escapados dentro del HTML o JSON.
+    contenido = unescape(html)
+    contenido = contenido.replace("\\/", "/")
+    contenido = contenido.replace("\\u002F", "/")
+    contenido = contenido.replace('\\"', '"')
+
+    # Busca enlaces de partido del tipo:
+    # 135158-ZARAG-ATHIN
+    patron_partido = re.compile(
+        r"(?P<id>\d{5,})-"
+        r"(?P<local>[A-Z0-9]{2,10})-"
+        r"(?P<visitante>[A-Z0-9]{2,10})",
+        re.IGNORECASE
+    )
+
+    for encontrado in patron_partido.finditer(contenido):
+        partido_id = encontrado.group("id")
+        local_codigo = encontrado.group("local").upper()
+        visitante_codigo = encontrado.group("visitante").upper()
+
+        if partido_id in ids_encontrados:
+            continue
+
+        # Evita aceptar textos que no correspondan a equipos conocidos.
+        if (
+            local_codigo not in nombres
+            or visitante_codigo not in nombres
+        ):
+            continue
+
+        ids_encontrados.add(partido_id)
+
+        inicio = max(0, encontrado.start() - 1500)
+        final = min(len(contenido), encontrado.end() + 1500)
+        fragmento = contenido[inicio:final]
+        texto_fragmento = a_texto(fragmento)
+
+        grupo_encontrado = re.search(
+            r"(?:Grupo|Group|#)\s*([A-F])",
+            texto_fragmento,
+            re.IGNORECASE
+        )
+        grupo = (
+            grupo_encontrado.group(1).upper()
+            if grupo_encontrado
+            else ""
+        )
+
+        if re.search(
+            r"Semi-Final Play-Ins",
+            texto_fragmento,
+            re.IGNORECASE
+        ):
+            fase = "Semi-Final Play-Ins"
+        elif re.search(
+            r"Quarter-Final Play-Ins",
+            texto_fragmento,
+            re.IGNORECASE
+        ):
+            fase = "Quarter-Final Play-Ins"
+        elif re.search(
+            r"Play-Ins",
+            texto_fragmento,
+            re.IGNORECASE
+        ):
+            fase = "Play-Ins"
+        elif re.search(
+            r"Final Six",
+            texto_fragmento,
+            re.IGNORECASE
+        ):
+            fase = "Final Six"
+        elif grupo in ("E", "F"):
+            fase = "Segunda ronda"
+        elif grupo in ("A", "B", "C", "D"):
+            fase = "Primera ronda"
+        else:
+            fase = ""
+
+        if re.search(
+            r"En vivo|Live",
+            texto_fragmento,
+            re.IGNORECASE
+        ):
+            estado = "En vivo"
+        elif re.search(
+            r"Terminado|Final|Finished",
+            texto_fragmento,
+            re.IGNORECASE
+        ):
+            estado = "Finalizado"
+        else:
+            estado = "Programado"
+
+        marcador = re.search(
+            rf"{re.escape(local_codigo)}\s+(\d{{1,3}})"
+            rf".{{0,150}}?"
+            rf"{re.escape(visitante_codigo)}\s+(\d{{1,3}})",
+            texto_fragmento,
+            re.IGNORECASE | re.DOTALL
+        )
+
+        puntos_local = (
+            int(marcador.group(1))
+            if marcador
+            else None
+        )
+        puntos_visitante = (
+            int(marcador.group(2))
+            if marcador
+            else None
+        )
+
+        partidos.append({
+            "id": partido_id,
+            "fase": fase,
+            "grupo": grupo,
+            "local": nombres.get(local_codigo, local_codigo),
+            "visitante": nombres.get(
+                visitante_codigo,
+                visitante_codigo
+            ),
+            "codigo_local": local_codigo,
+            "codigo_visitante": visitante_codigo,
+            "puntos_local": puntos_local,
+            "puntos_visitante": puntos_visitante,
+            "estado": estado,
+            "periodo": "",
+            "reloj": ""
+        })
+
+    return partidos
+
 def parse_clas_eu(texto):
     """Clasificación EuroLeague Women.
 
