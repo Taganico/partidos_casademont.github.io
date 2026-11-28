@@ -824,6 +824,8 @@ def main():
             f"Play-Ins={'Play-Ins' in texto_partidos_eu}"
         )
         print(f"DEBUG TEXTO PARTIDOS EU: {texto_partidos_eu[:1000]}")
+        
+        print(f"DEBUG RSC EU: self.__next_f.push={'self.__next_f.push' in html_partidos_eu} id135158={'135158' in html_partidos_eu}")
     except Exception as error:
         print(
             f"Partidos EU: error ({error})",
