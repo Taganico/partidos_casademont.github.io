@@ -812,6 +812,8 @@ def main():
         )
     try:
         html_partidos_eu = descargar(URL_PARTIDOS_EU)
+        partidos_eu = parse_partidos_eu(html_partidos_eu)
+        print(f"Partidos EU detectados: {len(partidos_eu)}")
         texto_partidos_eu = a_texto(html_partidos_eu)
 
         print(
