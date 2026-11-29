@@ -21,6 +21,15 @@ MANUAL = AQUI / "manual.json"
 URL_ACB = "https://www.acb.com/es/liga/equipos/casademont-zaragoza-16/partidos"
 URL_CLAS_ACB = "https://as.com/resultados/baloncesto/acb/2026_2027/clasificacion/"
 URL_LF = "https://www.feb.es/lfendesa/resultados.aspx"
+URL_LF_ELPAIS = (
+    "https://elpais.com/deportes/resultados/"
+    "baloncesto/liga_femenina/2026_2027/calendario/"
+)
+
+URL_LF_FLASHSCORE = (
+    "https://www.flashscore.es/baloncesto/"
+    "espana/liga-femenina/resultados/"
+)
 URL_CLAS_LF = "https://www.feb.es/lfendesa/clasificacion.aspx"
 URL_CLAS_EU = "https://www.fiba.basketball/es/events/euroleague-women-26-27/standings"
 URL_PARTIDOS_EU = "https://www.fiba.basketball/es/events/euroleague-women-26-27/games"
@@ -85,87 +94,87 @@ class FormularioJornadasFEB(HTMLParser):
             elif tag == "select":
                 self.select_actual = None
 
-def descargar_lf_todas_jornadas():
-    pagina_inicial = descargar(URL_LF)
+def descargar_lf_multifuente():
+    """
+    Obtiene el calendario completo de Liga Femenina.
 
-    formulario = FormularioJornadasFEB()
-    formulario.feed(pagina_inicial)
+    Orden:
+    1. EL PAÍS: fuente principal.
+    2. Flashscore: fuente de respaldo.
 
-    selector_jornada = None
-    jornadas = []
+    ACB y FEB no se modifican.
+    """
+    fuentes_lf = (
+        (
+            "EL PAÍS",
+            URL_LF_ELPAIS,
+            (
+                "Jornada 1",
+                "Casademont Zaragoza",
+            ),
+        ),
+        (
+            "Flashscore",
+            URL_LF_FLASHSCORE,
+            (
+                "Jornada",
+                "Zaragoza",
+            ),
+        ),
+    )
 
-    for nombre_select, opciones in formulario.selects.items():
-        opciones_jornada = [
-            (valor, texto)
-            for valor, texto in opciones
-            if re.search(r"\bJornada\s+\d+\b", texto, re.IGNORECASE)
-        ]
+    errores = []
 
-        if opciones_jornada:
-            selector_jornada = nombre_select
-            jornadas = opciones_jornada
-            break
-
-    if not selector_jornada or not jornadas:
-        print(
-            "LF: no se encontró el selector de jornadas; "
-            "se utilizará la jornada mostrada por FEB"
-        )
-        return a_texto(pagina_inicial)
-
-    textos_jornadas = []
-    jornadas_procesadas = set()
-
-    for valor_jornada, texto_jornada in jornadas:
-        if not valor_jornada or valor_jornada in jornadas_procesadas:
-            continue
-
-        jornadas_procesadas.add(valor_jornada)
-
-        datos = dict(formulario.ocultos)
-        datos["__EVENTTARGET"] = selector_jornada
-        datos["__EVENTARGUMENT"] = ""
-        datos[selector_jornada] = valor_jornada
-
-        peticion = urllib.request.Request(
-            URL_LF,
-            data=urllib.parse.urlencode(datos).encode("utf-8"),
-            headers={
-                "User-Agent": "Mozilla/5.0",
-                "Content-Type": "application/x-www-form-urlencoded"
-            }
-        )
-
+    for nombre_fuente, url, comprobaciones in fuentes_lf:
         try:
-            with urllib.request.urlopen(
-                peticion,
-                timeout=30
-            ) as respuesta:
-                html_jornada = respuesta.read().decode(
-                    "utf-8",
-                    "replace"
-                )
+            html = descargar(url)
+            texto = a_texto(html)
 
-            texto_jornada_completo = a_texto(html_jornada)
+            texto_comprobacion = texto.lower()
 
-            if EQ.lower() in texto_jornada_completo.lower():
-                textos_jornadas.append(
-                    texto_jornada_completo
+            contenido_valido = all(
+                comprobacion.lower() in texto_comprobacion
+                for comprobacion in comprobaciones
+            )
+
+            if not contenido_valido:
+                errores.append(
+                    f"{nombre_fuente}: contenido incompleto"
                 )
+                continue
+
+            cantidad_jornadas = len(
+                set(
+                    re.findall(
+                        r"\bJornada\s+(\d+)\b",
+                        texto,
+                        re.IGNORECASE
+                    )
+                )
+            )
+
+            print(
+                f"LF: fuente seleccionada: {nombre_fuente}; "
+                f"{cantidad_jornadas} jornadas detectadas"
+            )
+
+            return nombre_fuente, texto
 
         except Exception as error:
+            errores.append(
+                f"{nombre_fuente}: {error}"
+            )
+
             print(
-                f"LF: no se pudo leer {texto_jornada}: "
+                f"LF: error consultando {nombre_fuente}: "
                 f"{error}",
                 file=sys.stderr
             )
 
-    print(
-        f"LF: {len(jornadas_procesadas)} jornadas consultadas; "
-        f"{len(textos_jornadas)} jornadas con Casademont encontradas"
+    raise RuntimeError(
+        "No se pudo obtener Liga Femenina. "
+        + " | ".join(errores)
     )
-
-    return "\n".join(textos_jornadas)
 def buscar_directo_en_fuentes(fuentes):
     """
     Prueba las fuentes en orden y devuelve el primer marcador válido.
@@ -251,53 +260,185 @@ def parse_acb(texto):
 
     return resultados
 
+def parse_lf(texto, fuente="EL PAÍS"):
+    """
+    Extrae los partidos de Casademont Zaragoza desde EL PAÍS
+    o desde Flashscore.
 
-def parse_lf(texto):
-    """Lee fecha, hora y marcador de Casademont desde la web oficial FEB."""
-    partidos_feb = []
+    Devuelve la misma estructura utilizada por aplicar():
+    fecha, hora, resultado y bloque del partido.
+    """
+    partidos_lf = []
 
-    patron = re.compile(
-        r"D[ií]a:\s*(\d{2}/\d{2}/\d{4})\s*/\s*Hora:\s*(\d{1,2}:\d{2})"
-        r"(.*?)(?=D[ií]a:\s*\d{2}/\d{2}/\d{4}\s*/\s*Hora:|$)",
+    texto = re.sub(r"\s+", " ", texto).strip()
+
+    nombres_casademont = (
+        "Casademont Zaragoza Femenino",
+        "Casademont Zaragoza",
+        "Zaragoza F",
+        "Zaragoza",
+    )
+
+    meses = {
+        "ene": "01",
+        "feb": "02",
+        "mar": "03",
+        "abr": "04",
+        "may": "05",
+        "jun": "06",
+        "jul": "07",
+        "ago": "08",
+        "sep": "09",
+        "oct": "10",
+        "nov": "11",
+        "dic": "12",
+    }
+
+    patron_jornadas = re.compile(
+        r"\bJornada\s+(\d+)\b"
+        r"(.*?)"
+        r"(?=\bJornada\s+\d+\b|$)",
         re.IGNORECASE | re.DOTALL
     )
 
-    for coincidencia in patron.finditer(texto):
-        fecha_feb = coincidencia.group(1)
-        hora_feb = coincidencia.group(2)
-        bloque = coincidencia.group(3)
+    for coincidencia_jornada in patron_jornadas.finditer(texto):
+        numero_jornada = int(
+            coincidencia_jornada.group(1)
+        )
+        bloque_jornada = coincidencia_jornada.group(2)
 
-        if EQ.lower() not in bloque.lower():
-            continue
-
-        marcador = re.search(
-            r"(\d{1,3})\s*-\s*(\d{1,3})",
-            bloque
+        contiene_casademont = any(
+            nombre.lower() in bloque_jornada.lower()
+            for nombre in nombres_casademont
         )
 
-        dia, mes, ano = fecha_feb.split("/")
+        if not contiene_casademont:
+            continue
 
-        partido = {
-            "d": f"{ano}-{mes}-{dia}",
-            "t": hora_feb,
-            "res": None,
-            "bloque": bloque
-        }
+        marcador = None
+        bloque_partido = None
+
+        for coincidencia_marcador in re.finditer(
+            r"(\d{1,3})\s*-\s*(\d{1,3})",
+            bloque_jornada
+        ):
+            inicio = max(
+                0,
+                coincidencia_marcador.start() - 100
+            )
+            final = min(
+                len(bloque_jornada),
+                coincidencia_marcador.end() + 100
+            )
+
+            contexto = bloque_jornada[inicio:final]
+
+            if any(
+                nombre.lower() in contexto.lower()
+                for nombre in nombres_casademont
+            ):
+                marcador = coincidencia_marcador
+                bloque_partido = contexto
+                break
+
+        fecha_iso = None
+        hora = "00:00"
+
+        coincidencia_fecha = re.search(
+            r"\b(\d{1,2})"
+            r"(?:\s*-\s*\d{1,2})?"
+            r"\s+"
+            r"(Ene|Feb|Mar|Abr|May|Jun|Jul|Ago|Sep|Oct|Nov|Dic)"
+            r"\b",
+            bloque_jornada,
+            re.IGNORECASE
+        )
+
+        if coincidencia_fecha:
+            dia = int(coincidencia_fecha.group(1))
+            mes_texto = coincidencia_fecha.group(2).lower()
+            mes = meses.get(mes_texto[:3])
+
+            if mes:
+                numero_mes = int(mes)
+
+                if numero_mes >= 9:
+                    ano = 2026
+                else:
+                    ano = 2027
+
+                fecha_iso = (
+                    f"{ano}-{numero_mes:02d}-{dia:02d}"
+                )
+
+        coincidencia_hora = re.search(
+            r"\b([01]?\d|2[0-3]):([0-5]\d)\b",
+            bloque_jornada
+        )
+
+        if coincidencia_hora:
+            hora = (
+                f"{int(coincidencia_hora.group(1)):02d}:"
+                f"{coincidencia_hora.group(2)}"
+            )
+
+        resultado = None
 
         if marcador:
             puntos_local = int(marcador.group(1))
             puntos_visitante = int(marcador.group(2))
 
-            if puntos_local != 0 or puntos_visitante != 0:
-                partido["res"] = (
-                    puntos_local,
-                    puntos_visitante
+            resultado = (
+                puntos_local,
+                puntos_visitante
+            )
+
+        if not bloque_partido:
+            posicion_casademont = -1
+
+            for nombre in nombres_casademont:
+                posicion_casademont = (
+                    bloque_jornada.lower().find(
+                        nombre.lower()
+                    )
                 )
 
-        partidos_feb.append(partido)
+                if posicion_casademont >= 0:
+                    break
 
-    return partidos_feb
+            if posicion_casademont >= 0:
+                inicio = max(
+                    0,
+                    posicion_casademont - 100
+                )
+                final = min(
+                    len(bloque_jornada),
+                    posicion_casademont + 200
+                )
 
+                bloque_partido = bloque_jornada[
+                    inicio:final
+                ]
+            else:
+                bloque_partido = bloque_jornada[:300]
+
+        partido = {
+            "d": fecha_iso,
+            "t": hora,
+            "res": resultado,
+            "bloque": bloque_partido,
+            "jornada": numero_jornada,
+            "fuente": fuente,
+        }
+
+        partidos_lf.append(partido)
+
+    print(
+        f"LF: {len(partidos_lf)} partidos de "
+        f"Casademont extraídos desde {fuente}"
+    )
+
+    return partidos_lf
 def parse_clas_acb(texto):
     """Clasificación completa de Liga ACB desde AS."""
     equipos = []
@@ -993,10 +1134,13 @@ def main():
     for nombre, url, parser, competicion in fuentes_resultados:
         try:
             if nombre == "LF":
-                texto_web = descargar_lf_todas_jornadas()
-            else:
-                texto_web = a_texto(descargar(url))
-
+                fuente_lf, texto_web = descargar_lf_multifuente()
+                resultados = parser(
+                    texto_web,
+                    fuente_lf
+                )
+        else:
+            texto_web = a_texto(descargar(url))
             resultados = parser(texto_web)
             print(
                 f"{nombre}: {len(resultados)} "
