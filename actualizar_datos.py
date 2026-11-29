@@ -257,13 +257,11 @@ def parse_partidos_eu(html):
         "UMCS": "Lotto AZS UMCS Lublin",
     }
 
-    # Convierte el contenido RSC escapado en texto interpretable.
     contenido = unescape(html)
     contenido = contenido.replace("\\/", "/")
     contenido = contenido.replace("\\u002F", "/")
     contenido = contenido.replace('\\"', '"')
 
-    # Localiza cada aparición de gameId dentro del payload RSC.
     coincidencias = list(
         re.finditer(
             r'"gameId"\s*:\s*(\d+)',
@@ -283,7 +281,10 @@ def parse_partidos_eu(html):
         if indice + 1 < len(coincidencias):
             final = coincidencias[indice + 1].start()
         else:
-            final = min(len(contenido), encontrado.start() + 8000)
+            final = min(
+                len(contenido),
+                encontrado.start() + 8000
+            )
 
         fragmento = contenido[inicio:final]
 
@@ -306,7 +307,167 @@ def parse_partidos_eu(html):
         if not equipo_a or not equipo_b:
             continue
 
-        local_codigo = equipo_a.group(1).
+        local_codigo = equipo_a.group(1).upper()
+        visitante_codigo = equipo_b.group(1).upper()
+
+        if (
+            local_codigo not in nombres
+            or visitante_codigo not in nombres
+        ):
+            continue
+
+        puntos_local_encontrados = re.search(
+            r'"teamAScore"\s*:\s*(null|\d+)',
+            fragmento,
+            re.IGNORECASE
+        )
+
+        puntos_visitante_encontrados = re.search(
+            r'"teamBScore"\s*:\s*(null|\d+)',
+            fragmento,
+            re.IGNORECASE
+        )
+
+        puntos_local = None
+        puntos_visitante = None
+
+        if (
+            puntos_local_encontrados
+            and puntos_local_encontrados.group(1).lower() != "null"
+        ):
+            puntos_local = int(
+                puntos_local_encontrados.group(1)
+            )
+
+        if (
+            puntos_visitante_encontrados
+            and puntos_visitante_encontrados.group(1).lower() != "null"
+        ):
+            puntos_visitante = int(
+                puntos_visitante_encontrados.group(1)
+            )
+
+        directo_encontrado = re.search(
+            r'"isLive"\s*:\s*(true|false)',
+            fragmento,
+            re.IGNORECASE
+        )
+
+        en_directo = (
+            directo_encontrado is not None
+            and directo_encontrado.group(1).lower() == "true"
+        )
+
+        periodo_encontrado = re.search(
+            r'"currentPeriod"\s*:\s*"([^"]*)"',
+            fragmento,
+            re.IGNORECASE
+        )
+
+        reloj_encontrado = re.search(
+            r'"chrono"\s*:\s*"([^"]*)"',
+            fragmento,
+            re.IGNORECASE
+        )
+
+        periodo = (
+            periodo_encontrado.group(1)
+            if periodo_encontrado
+            else ""
+        )
+
+        reloj = (
+            reloj_encontrado.group(1)
+            if reloj_encontrado
+            else ""
+        )
+
+        if en_directo:
+            estado = "En vivo"
+        elif (
+            puntos_local is not None
+            and puntos_visitante is not None
+        ):
+            estado = "Finalizado"
+        else:
+            estado = "Programado"
+
+        texto_fragmento = a_texto(fragmento)
+
+        grupo_encontrado = re.search(
+            r"(?:Grupo|Group|#)\s*([A-F])",
+            texto_fragmento,
+            re.IGNORECASE
+        )
+
+        grupo = (
+            grupo_encontrado.group(1).upper()
+            if grupo_encontrado
+            else ""
+        )
+
+        if re.search(
+            r"Semi-Final Play-Ins",
+            texto_fragmento,
+            re.IGNORECASE
+        ):
+            fase = "Semi-Final Play-Ins"
+
+        elif re.search(
+            r"Quarter-Final Play-Ins",
+            texto_fragmento,
+            re.IGNORECASE
+        ):
+            fase = "Quarter-Final Play-Ins"
+
+        elif re.search(
+            r"Play-Ins",
+            texto_fragmento,
+            re.IGNORECASE
+        ):
+            fase = "Play-Ins"
+
+        elif re.search(
+            r"Final Six",
+            texto_fragmento,
+            re.IGNORECASE
+        ):
+            fase = "Final Six"
+
+        elif grupo in ("E", "F"):
+            fase = "Segunda ronda"
+
+        elif grupo in ("A", "B", "C", "D"):
+            fase = "Primera ronda"
+
+        else:
+            fase = ""
+
+        ids_encontrados.add(partido_id)
+
+        partidos.append({
+            "id": partido_id,
+            "fase": fase,
+            "grupo": grupo,
+            "local": nombres.get(
+                local_codigo,
+                equipo_a.group(2)
+            ),
+            "visitante": nombres.get(
+                visitante_codigo,
+                equipo_b.group(2)
+            ),
+            "codigo_local": local_codigo,
+            "codigo_visitante": visitante_codigo,
+            "puntos_local": puntos_local,
+            "puntos_visitante": puntos_visitante,
+            "estado": estado,
+            "periodo": periodo,
+            "reloj": reloj
+        })
+
+    return partidos
+
 def parse_clas_eu(texto):
     """Clasificación EuroLeague Women.
 
@@ -316,8 +477,6 @@ def parse_clas_eu(texto):
 
     equipos = []
 
-    # Localiza filas del tipo:
-    # 1 . ZARAG ( 1 ) 5 / 0 10
     patron = re.compile(
         r"(\d{1,2})\s*\.\s*"
         r"([A-ZÀ-Ü0-9]+)"
@@ -352,8 +511,8 @@ def parse_clas_eu(texto):
         pp = int(encontrado.group(4))
         pts = int(encontrado.group(5))
 
-        # Busca el último "Grupo X" anterior al equipo.
         texto_anterior = texto[:encontrado.start()]
+
         grupos_encontrados = re.findall(
             r"Grupo\s+([A-F])",
             texto_anterior,
@@ -372,13 +531,11 @@ def parse_clas_eu(texto):
         else:
             continue
 
-        # Evita duplicados dentro de la misma fase y grupo,
-        # pero permite que un equipo vuelva a aparecer
-        # posteriormente en la Segunda ronda.
         if any(
             e["fase"] == fase
             and e["grupo"] == grupo
-            and e["equipo"].lower() == nombres.get(codigo, codigo).lower()
+            and e["equipo"].lower()
+            == nombres.get(codigo, codigo).lower()
             for e in equipos
         ):
             continue
@@ -411,6 +568,7 @@ def parse_clas_eu(texto):
     )
 
     return equipos
+
 def aplicar(partidos, competicion, resultados):
     cambios = 0
 
