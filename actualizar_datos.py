@@ -132,6 +132,7 @@ def parse_lf(texto):
         re.IGNORECASE | re.DOTALL
     )
 
+       print("DEBUG LF BLOQUES DIA/HORA:", len(list(patron.finditer(texto)))) 
     for coincidencia in patron.finditer(texto):
         fecha_feb = coincidencia.group(1)
         hora_feb = coincidencia.group(2)
