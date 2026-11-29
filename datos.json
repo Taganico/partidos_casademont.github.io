@@ -1,5 +1,5 @@
 {
- "actualizado": "28/11/2026 01:56",
+ "actualizado": "29/11/2026 02:04",
  "posiciones": [
   [
    "Liga ACB",
@@ -96,8 +96,9 @@
    "riv": "Basket Landes",
    "c": "EU",
    "j": 1,
-   "res": "76-75 (PR)",
-   "bal": "Victoria"
+   "res": "76-75",
+   "bal": "Victoria",
+   "pr": true
   },
   {
    "d": "2026-10-17",
@@ -276,8 +277,9 @@
    "riv": "Athinaikos",
    "c": "EU",
    "j": 5,
-   "res": null,
-   "bal": null
+   "res": "91-82",
+   "bal": null,
+   "pr": true
   },
   {
    "d": "2026-11-29",
@@ -300,8 +302,9 @@
    "riv": "Kibirkstis-MRU",
    "c": "EU",
    "j": 6,
-   "res": null,
-   "bal": null
+   "res": "0-0",
+   "bal": null,
+   "pr": false
   },
   {
    "d": "2026-12-05",
