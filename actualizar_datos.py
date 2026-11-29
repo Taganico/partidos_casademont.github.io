@@ -972,25 +972,43 @@ def main():
                 f"{puntos_local}-{puntos_visitante}"
             )
 
-            if partido_json.get("res") != nuevo_resultado:
+            if partido_fiba["codigo_local"] == "ZARAG":
+                victoria = puntos_local > puntos_visitante
+            else:
+                victoria = puntos_visitante > puntos_local
+
+            nuevo_balance = (
+                "Victoria" if victoria else "Derrota"
+            )
+
+            nueva_prorroga = (
+                partido_fiba["periodo"]
+                .upper()
+                .startswith("OT")
+            )
+
+            if (
+                partido_json.get("res") != nuevo_resultado
+                or partido_json.get("bal") != nuevo_balance
+                or partido_json.get("pr") != nueva_prorroga
+            ):
                 partido_json["res"] = nuevo_resultado
-
-                if partido_fiba["codigo_local"] == "ZARAG":
-                    victoria = puntos_local > puntos_visitante
-                else:
-                    victoria = puntos_visitante > puntos_local
-
-                partido_json["bal"] = (
-                    "Victoria" if victoria else "Derrota"
-                )
-              
-                partido_json["pr"] = (
-                    partido_fiba["periodo"]
-                    .upper()
-                    .startswith("OT")
-                )
+                partido_json["bal"] = nuevo_balance
+                partido_json["pr"] = nueva_prorroga
 
                 cambios += 1
+
+                print(
+                    "EU actualizado: "
+                    f"J{partido_json.get('j')} "
+                    f"{partido_fiba['local']} "
+                    f"{nuevo_resultado} "
+                    f"{partido_fiba['visitante']} "
+                    f"{nuevo_balance}"
+                )
+
+
+            
 
                 print(
                     "EU actualizado: "
