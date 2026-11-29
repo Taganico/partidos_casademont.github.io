@@ -68,23 +68,22 @@ def descargar(url):
             self.texto_option = []
 
         def handle_data(self, data):
-        if self.option_actual is not None:
-            self.texto_option.append(data)
+            if self.option_actual is not None:
+                self.texto_option.append(data)
 
         def handle_endtag(self, tag):
-        if tag == "option" and self.select_actual:
-            texto = " ".join(self.texto_option).strip()
+            if tag == "option" and self.select_actual:
+                texto = " ".join(self.texto_option).strip()
 
-            self.selects[self.select_actual].append(
+                self.selects[self.select_actual].append(
                 (self.option_actual, texto)
-            )
+                )
 
-            self.option_actual = None
-            self.texto_option = []
+                self.option_actual = None
+                self.texto_option = []
 
-        elif tag == "select":
-            self.select_actual = None
-
+            elif tag == "select":
+                self.select_actual = None
 
 def descargar_lf_todas_jornadas():
     pagina_inicial = descargar(URL_LF)
