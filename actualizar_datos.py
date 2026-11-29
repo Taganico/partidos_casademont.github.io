@@ -920,7 +920,9 @@ def main():
 
             if puntos_local is None or puntos_visitante is None:
                 continue
-
+            if puntos_local == 0 and puntos_visitante == 0:
+            continue
+            
             nuevo_resultado = (
                 f"{puntos_local}-{puntos_visitante}"
             )
