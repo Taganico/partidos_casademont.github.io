@@ -865,6 +865,7 @@ def main():
     for nombre, url, parser, competicion in fuentes_resultados:
         try:
             texto_web = a_texto(descargar(url))
+            if nombre == "LF": print("DEBUG TEXTO LF:", texto_web[:5000]) 
             resultados = parser(texto_web)
             if nombre == "LF": print("DEBUG RESULTADOS LF:", resultados)
             print(
