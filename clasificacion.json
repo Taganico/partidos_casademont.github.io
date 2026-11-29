@@ -1,5 +1,5 @@
 {
- "actualizado": "29/11/2026 13:50",
+ "actualizado": "29/11/2026 16:25",
  "ACB": [
   {
    "pos": 1,
@@ -186,15 +186,25 @@
   {
    "pos": 1,
    "equipo": "CASADEMONT ZARAGOZA",
-   "pj": 8,
-   "pg": 8,
+   "pj": 9,
+   "pg": 9,
    "pp": 0,
-   "pf": 651,
-   "pc": 486,
-   "dif": 165
+   "pf": 725,
+   "pc": 555,
+   "dif": 170
   },
   {
    "pos": 2,
+   "equipo": "VALENCIA B.C.",
+   "pj": 9,
+   "pg": 8,
+   "pp": 1,
+   "pf": 747,
+   "pc": 567,
+   "dif": 180
+  },
+  {
+   "pos": 3,
    "equipo": "AZULMARINO MALLORCA PALMA",
    "pj": 9,
    "pg": 8,
@@ -204,24 +214,14 @@
    "dif": 152
   },
   {
-   "pos": 3,
-   "equipo": "VALENCIA B.C.",
-   "pj": 8,
-   "pg": 7,
-   "pp": 1,
-   "pf": 666,
-   "pc": 513,
-   "dif": 153
-  },
-  {
    "pos": 4,
    "equipo": "HOZONO GLOBAL JAIRIS",
-   "pj": 8,
+   "pj": 9,
    "pg": 7,
-   "pp": 1,
-   "pf": 592,
-   "pc": 500,
-   "dif": 92
+   "pp": 2,
+   "pf": 661,
+   "pc": 574,
+   "dif": 87
   },
   {
    "pos": 5,
@@ -236,12 +236,12 @@
   {
    "pos": 6,
    "equipo": "IMPULSO 360 ESTEPONA",
-   "pj": 8,
+   "pj": 9,
    "pg": 5,
-   "pp": 3,
-   "pf": 548,
-   "pc": 524,
-   "dif": 24
+   "pp": 4,
+   "pf": 602,
+   "pc": 605,
+   "dif": -3
   },
   {
    "pos": 7,
