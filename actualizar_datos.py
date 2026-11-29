@@ -137,7 +137,7 @@ def parse_lf(texto):
         fecha_feb = coincidencia.group(1)
         hora_feb = coincidencia.group(2)
         bloque = coincidencia.group(3)
-
+    print("DEBUG LF BLOQUE:", fecha_feb, hora_feb, bloque[:250])
         if EQ.lower() not in bloque.lower():
             continue
 
