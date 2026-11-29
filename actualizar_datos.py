@@ -864,7 +864,7 @@ def main():
         try:
             texto_web = a_texto(descargar(url))
             resultados = parser(texto_web)
-            if nombre == "LF": print("DEBUG CASADEMONT LF:", texto_web[texto_web.upper().find("CASADEMONT ZARAGOZA")-500:texto_web.upper().find("CASADEMONT ZARAGOZA")+1000])
+            if nombre == "LF": print("DEBUG RESULTADOS LF:", resultados)
             print(
                 f"{nombre}: {len(resultados)} "
                 "resultados leídos"
