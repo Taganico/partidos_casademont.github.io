@@ -645,6 +645,8 @@ def aplicar(partidos, competicion, resultados):
                 bloque = dato.get("bloque", "")
                 local_esperado = partido.get("loc", "")
                 visitante_esperado = partido.get("vis", "")
+                if "HOZONO" in bloque.upper():
+                    print("DEBUG HOZONO:", repr(local_esperado), repr(visitante_esperado), "BLOQUE:", bloque[:150])
                 if local_esperado.lower() not in bloque.lower():
                     continue
                 if visitante_esperado.lower() not in bloque.lower():
