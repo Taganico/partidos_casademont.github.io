@@ -39,16 +39,16 @@ def descargar(url):
     with urllib.request.urlopen(req, timeout=30) as respuesta:
         return respuesta.read().decode("utf-8", "replace")
         class FormularioJornadasFEB(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.ocultos = {}
-        self.selects = {}
-        self.select_actual = None
-        self.option_actual = None
-        self.texto_option = []
+            def __init__(self):
+                super().__init__()
+                self.ocultos = {}
+                self.selects = {}
+                self.select_actual = None
+                self.option_actual = None
+                self.texto_option = []
 
-    def handle_starttag(self, tag, attrs):
-        atributos = dict(attrs)
+            def handle_starttag(self, tag, attrs):
+                atributos = dict(attrs)
 
         if tag == "input":
             nombre = atributos.get("name")
@@ -67,11 +67,11 @@ def descargar(url):
             self.option_actual = atributos.get("value", "")
             self.texto_option = []
 
-    def handle_data(self, data):
+        def handle_data(self, data):
         if self.option_actual is not None:
             self.texto_option.append(data)
 
-    def handle_endtag(self, tag):
+        def handle_endtag(self, tag):
         if tag == "option" and self.select_actual:
             texto = " ".join(self.texto_option).strip()
 
