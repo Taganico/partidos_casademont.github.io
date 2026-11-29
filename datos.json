@@ -1,5 +1,5 @@
 {
- "actualizado": "29/11/2026 02:04",
+ "actualizado": "29/11/2026 03:15",
  "posiciones": [
   [
    "Liga ACB",
@@ -302,7 +302,7 @@
    "riv": "Kibirkstis-MRU",
    "c": "EU",
    "j": 6,
-   "res": "0-0",
+   "res": null,
    "bal": null,
    "pr": false
   },
