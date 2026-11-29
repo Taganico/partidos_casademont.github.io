@@ -826,6 +826,8 @@ def main():
         print(f"DEBUG TEXTO PARTIDOS EU: {texto_partidos_eu[:1000]}")
         
         print(f"DEBUG RSC EU: self.__next_f.push={'self.__next_f.push' in html_partidos_eu} id135158={'135158' in html_partidos_eu}")
+        pos_135158 = html_partidos_eu.find("135158")
+        print(f"DEBUG 135158: {html_partidos_eu[max(0,pos_135158-250):pos_135158+500]}")
     except Exception as error:
         print(
             f"Partidos EU: error ({error})",
