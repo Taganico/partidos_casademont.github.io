@@ -1,3 +1,5 @@
+import urllib.parse
+from html.parser import HTMLParser
 #!/usr/bin/env python3
 """Actualiza resultados y clasificaciones del Casademont Zaragoza."""
 
@@ -36,6 +38,135 @@ def descargar(url):
     )
     with urllib.request.urlopen(req, timeout=30) as respuesta:
         return respuesta.read().decode("utf-8", "replace")
+        class FormularioJornadasFEB(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ocultos = {}
+        self.selects = {}
+        self.select_actual = None
+        self.option_actual = None
+        self.texto_option = []
+
+    def handle_starttag(self, tag, attrs):
+        atributos = dict(attrs)
+
+        if tag == "input":
+            nombre = atributos.get("name")
+            tipo = atributos.get("type", "").lower()
+
+            if nombre and tipo == "hidden":
+                self.ocultos[nombre] = atributos.get("value", "")
+
+        elif tag == "select":
+            self.select_actual = atributos.get("name")
+
+            if self.select_actual:
+                self.selects.setdefault(self.select_actual, [])
+
+        elif tag == "option" and self.select_actual:
+            self.option_actual = atributos.get("value", "")
+            self.texto_option = []
+
+    def handle_data(self, data):
+        if self.option_actual is not None:
+            self.texto_option.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "option" and self.select_actual:
+            texto = " ".join(self.texto_option).strip()
+
+            self.selects[self.select_actual].append(
+                (self.option_actual, texto)
+            )
+
+            self.option_actual = None
+            self.texto_option = []
+
+        elif tag == "select":
+            self.select_actual = None
+
+
+def descargar_lf_todas_jornadas():
+    pagina_inicial = descargar(URL_LF)
+
+    formulario = FormularioJornadasFEB()
+    formulario.feed(pagina_inicial)
+
+    selector_jornada = None
+    jornadas = []
+
+    for nombre_select, opciones in formulario.selects.items():
+        opciones_jornada = [
+            (valor, texto)
+            for valor, texto in opciones
+            if re.search(r"\bJornada\s+\d+\b", texto, re.IGNORECASE)
+        ]
+
+        if opciones_jornada:
+            selector_jornada = nombre_select
+            jornadas = opciones_jornada
+            break
+
+    if not selector_jornada or not jornadas:
+        print(
+            "LF: no se encontró el selector de jornadas; "
+            "se utilizará la jornada mostrada por FEB"
+        )
+        return a_texto(pagina_inicial)
+
+    textos_jornadas = []
+    jornadas_procesadas = set()
+
+    for valor_jornada, texto_jornada in jornadas:
+        if not valor_jornada or valor_jornada in jornadas_procesadas:
+            continue
+
+        jornadas_procesadas.add(valor_jornada)
+
+        datos = dict(formulario.ocultos)
+        datos["__EVENTTARGET"] = selector_jornada
+        datos["__EVENTARGUMENT"] = ""
+        datos[selector_jornada] = valor_jornada
+
+        peticion = urllib.request.Request(
+            URL_LF,
+            data=urllib.parse.urlencode(datos).encode("utf-8"),
+            headers={
+                "User-Agent": "Mozilla/5.0",
+                "Content-Type": "application/x-www-form-urlencoded"
+            }
+        )
+
+        try:
+            with urllib.request.urlopen(
+                peticion,
+                timeout=30
+            ) as respuesta:
+                html_jornada = respuesta.read().decode(
+                    "utf-8",
+                    "replace"
+                )
+
+            texto_jornada_completo = a_texto(html_jornada)
+
+            if EQ.lower() in texto_jornada_completo.lower():
+                textos_jornadas.append(
+                    texto_jornada_completo
+                )
+
+        except Exception as error:
+            print(
+                f"LF: no se pudo leer {texto_jornada}: "
+                f"{error}",
+                file=sys.stderr
+            )
+
+    print(
+        f"LF: {len(jornadas_procesadas)} jornadas consultadas; "
+        f"{len(textos_jornadas)} jornadas con Casademont encontradas"
+    )
+
+    return "\n".join(textos_jornadas)
 def buscar_directo_en_fuentes(fuentes):
     """
     Prueba las fuentes en orden y devuelve el primer marcador válido.
@@ -132,12 +263,10 @@ def parse_lf(texto):
         re.IGNORECASE | re.DOTALL
     )
 
-    print("DEBUG LF BLOQUES DIA/HORA:", len(list(patron.finditer(texto)))) 
     for coincidencia in patron.finditer(texto):
         fecha_feb = coincidencia.group(1)
         hora_feb = coincidencia.group(2)
         bloque = coincidencia.group(3)
-        print("DEBUG LF BLOQUE:", fecha_feb, hora_feb, bloque[:250])
 
         if EQ.lower() not in bloque.lower():
             continue
@@ -864,10 +993,12 @@ def main():
 
     for nombre, url, parser, competicion in fuentes_resultados:
         try:
-            texto_web = a_texto(descargar(url))
-            if nombre == "LF": print("DEBUG TEXTO LF:", texto_web[:5000]) 
-            resultados = parser(texto_web)
-            if nombre == "LF": print("DEBUG RESULTADOS LF:", resultados)
+    if nombre == "LF":
+        texto_web = descargar_lf_todas_jornadas()
+    else:
+        texto_web = a_texto(descargar(url))
+
+    resultados = parser(texto_web)
             print(
                 f"{nombre}: {len(resultados)} "
                 "resultados leídos"
