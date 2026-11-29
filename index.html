@@ -134,7 +134,7 @@ function tick(){
     set("cd-d",d);set("cd-h","--");set("cd-m","--");set("cd-s","--");return;}
   let ms=m.inst-Date.now();
   const live=document.getElementById("cdlive"),grid=document.getElementById("cdgrid");
-  if(ms<=0){if(live)live.style.display="block";if(grid)grid.style.display="none";return}
+  if(ms<=0 && ms>-7200000){if(live)live.style.display="block";if(grid)grid.style.display="none";return;}
   if(live)live.style.display="none";if(grid)grid.style.display="grid";
   const s=Math.floor(ms/1000);
   set("cd-d",Math.floor(s/86400));set("cd-h",z(Math.floor(s%86400/3600)));set("cd-m",z(Math.floor(s%3600/60)));set("cd-s",z(s%60));
