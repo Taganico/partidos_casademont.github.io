@@ -992,12 +992,12 @@ def main():
 
     for nombre, url, parser, competicion in fuentes_resultados:
         try:
-    if nombre == "LF":
-        texto_web = descargar_lf_todas_jornadas()
-    else:
-        texto_web = a_texto(descargar(url))
+            if nombre == "LF":
+                texto_web = descargar_lf_todas_jornadas()
+            else:
+                texto_web = a_texto(descargar(url))
 
-    resultados = parser(texto_web)
+            resultados = parser(texto_web)
             print(
                 f"{nombre}: {len(resultados)} "
                 "resultados leídos"
