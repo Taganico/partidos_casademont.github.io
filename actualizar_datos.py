@@ -956,6 +956,15 @@ def main():
 
             # Evitar el 0-0 provisional de FIBA
             if puntos_local == 0 and puntos_visitante == 0:
+                if partido_json.get("res") == "0-0":
+                    partido_json["res"] = None
+                    partido_json["bal"] = None
+                    partido_json["pr"] = False
+                    cambios += 1
+                    print(
+                        "EU limpiado 0-0: "
+                        f"J{partido_json.get('j')}"
+                    )
                 continue
 
             # Partido finalizado
@@ -966,6 +975,15 @@ def main():
             if partido_json.get("res") != nuevo_resultado:
                 partido_json["res"] = nuevo_resultado
 
+                if partido_fiba["codigo_local"] == "ZARAG":
+                    victoria = puntos_local > puntos_visitante
+                else:
+                    victoria = puntos_visitante > puntos_local
+
+                partido_json["bal"] = (
+                    "Victoria" if victoria else "Derrota"
+                )
+              
                 partido_json["pr"] = (
                     partido_fiba["periodo"]
                     .upper()
