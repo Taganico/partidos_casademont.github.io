@@ -54,7 +54,7 @@ class FormularioJornadasFEB(HTMLParser):
             nombre = atributos.get("name")
             tipo = atributos.get("type", "").lower()
 
-        if nombre and tipo == "hidden":
+            if nombre and tipo == "hidden":
                 self.ocultos[nombre] = atributos.get("value", "")
 
         elif tag == "select":
