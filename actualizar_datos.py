@@ -912,17 +912,53 @@ def main():
             calendario_zaragoza_eu,
             partidos_zaragoza_eu
         ):
-            if partido_fiba["estado"] != "Finalizado":
-                continue
-
             puntos_local = partido_fiba["puntos_local"]
             puntos_visitante = partido_fiba["puntos_visitante"]
 
             if puntos_local is None or puntos_visitante is None:
                 continue
+
+            # PARTIDO EN DIRECTO
+            if partido_fiba["estado"] == "En vivo":
+                nuevo_directo = {
+                    "activo": True,
+                    "local": partido_fiba["local"],
+                    "visitante": partido_fiba["visitante"],
+                    "puntos_local": puntos_local,
+                    "puntos_visitante": puntos_visitante,
+                    "periodo": partido_fiba.get("periodo", ""),
+                    "reloj": partido_fiba.get("reloj", "")
+                }
+
+                if partido_json.get("directo") != nuevo_directo:
+                    partido_json["directo"] = nuevo_directo
+                    cambios += 1
+
+                    print(
+                        "EU EN DIRECTO: "
+                        f"{partido_fiba['periodo']} "
+                        f"{partido_fiba['reloj']} "
+                        f"{partido_fiba['local']} "
+                        f"{puntos_local}-{puntos_visitante} "
+                        f"{partido_fiba['visitante']}"
+                    )
+
+                continue
+
+            # Ya no esta en directo
+            if partido_json.get("directo"):
+                partido_json.pop("directo", None)
+                cambios += 1
+
+            # Partido programado
+            if partido_fiba["estado"] != "Finalizado":
+                continue
+
+            # Evitar el 0-0 provisional de FIBA
             if puntos_local == 0 and puntos_visitante == 0:
                 continue
-            
+
+            # Partido finalizado
             nuevo_resultado = (
                 f"{puntos_local}-{puntos_visitante}"
             )
@@ -931,7 +967,9 @@ def main():
                 partido_json["res"] = nuevo_resultado
 
                 partido_json["pr"] = (
-                    partido_fiba["periodo"].upper().startswith("OT")
+                    partido_fiba["periodo"]
+                    .upper()
+                    .startswith("OT")
                 )
 
                 cambios += 1
@@ -943,6 +981,8 @@ def main():
                     f"{nuevo_resultado} "
                     f"{partido_fiba['visitante']}"
                 )
+
+                
         texto_partidos_eu = a_texto(html_partidos_eu)
 
         print(
