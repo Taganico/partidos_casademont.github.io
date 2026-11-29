@@ -123,14 +123,13 @@ def parse_acb(texto):
 
 
 def parse_lf(texto):
-    """Lee fecha, hora y marcador desde la web oficial de la FEB."""
+    """Lee fecha, hora y marcador de Casademont desde la web oficial FEB."""
     partidos_feb = []
 
     patron = re.compile(
-        r"Día:\s*(\d{2}/\d{2}/\d{4})\s*/\s*"
-        r"Hora:\s*(\d{1,2}:\d{2})\s+"
-        r"(.*?)(?=Día:\s*\d{2}/\d{2}/\d{4}|$)",
-        re.IGNORECASE
+        r"D[ií]a:\s*(\d{2}/\d{2}/\d{4})\s*/\s*Hora:\s*(\d{1,2}:\d{2})"
+        r"(.*?)(?=D[ií]a:\s*\d{2}/\d{2}/\d{4}\s*/\s*Hora:|$)",
+        re.IGNORECASE | re.DOTALL
     )
 
     for coincidencia in patron.finditer(texto):
@@ -159,7 +158,6 @@ def parse_lf(texto):
             puntos_local = int(marcador.group(1))
             puntos_visitante = int(marcador.group(2))
 
-            # En FEB, 00-00 significa que el partido aún no se ha jugado.
             if puntos_local != 0 or puntos_visitante != 0:
                 partido["res"] = (
                     puntos_local,
