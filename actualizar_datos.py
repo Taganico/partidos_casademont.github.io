@@ -886,6 +886,9 @@ def main():
         html_partidos_eu = descargar(URL_PARTIDOS_EU)
         partidos_eu = parse_partidos_eu(html_partidos_eu)
         print(f"Partidos EU detectados: {len(partidos_eu)}")
+        for p in partidos_eu:
+            if p["codigo_local"] == "ZARAG" or p["codigo_visitante"] == "ZARAG":
+                print(f"DEBUG ZARAG PARTIDO: {p}")
         texto_partidos_eu = a_texto(html_partidos_eu)
 
         print(
