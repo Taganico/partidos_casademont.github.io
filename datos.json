@@ -1,5 +1,5 @@
 {
- "actualizado": "29/11/2026 03:15",
+ "actualizado": "29/11/2026 03:24",
  "posiciones": [
   [
    "Liga ACB",
@@ -134,7 +134,8 @@
    "c": "EU",
    "j": 2,
    "res": "78-89",
-   "bal": "Victoria"
+   "bal": "Victoria",
+   "pr": false
   },
   {
    "d": "2026-10-25",
@@ -170,7 +171,8 @@
    "c": "EU",
    "j": 3,
    "res": "77-55",
-   "bal": "Victoria"
+   "bal": "Victoria",
+   "pr": false
   },
   {
    "d": "2026-10-31",
@@ -206,7 +208,8 @@
    "c": "EU",
    "j": 4,
    "res": "69-70",
-   "bal": "Victoria"
+   "bal": "Victoria",
+   "pr": false
   },
   {
    "d": "2026-11-06",
@@ -278,7 +281,7 @@
    "c": "EU",
    "j": 5,
    "res": "91-82",
-   "bal": null,
+   "bal": "Victoria",
    "pr": true
   },
   {
