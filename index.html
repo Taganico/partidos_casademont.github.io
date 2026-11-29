@@ -96,8 +96,22 @@ function resCard(m){
   const ext=(m.res&&m.res.match(/\(.*\)/))?m.res.match(/\(.*\)/)[0]:"";
   const [a,b]=(m.res||"").replace(/\s*\(.*\)/,"").split("-");
   const code=m.bal==="Victoria"?"V":m.bal==="Derrota"?"D":"P";
-  const body=m.res?`<div class="score">${a} - ${b} <small style="font-size:11px;color:var(--mut)">${ext}</small></div>`:`<div class="tbc">Resultado pendiente</div>`;
-  return `<div class="card c${m.c}"><div class="res"><div style="min-width:0"><div class="meta2">${cap(fmtDate(m))} &middot; Jornada ${m.j}</div><div class="vs2">${esc(m.loc)} <small>-</small> ${esc(m.vis)}</div><div class="meta2">${ctag(m)}${oppLine(m)}</div></div><div style="text-align:right"><div style="display:flex;gap:8px;align-items:center;justify-content:flex-end">${body}<div class="badge ${code}">${code==="P"?"?":code}</div></div><div class="meta2">${m.res?"Local - Visitante":""}</div></div></div></div>`;
+  const live=m.directo&&m.directo.activo;
+
+  const body=live
+    ? `<div>
+         <div style="color:#C0392B;font-size:12px;font-weight:900;margin-bottom:3px">
+           🔴 EN DIRECTO · ${esc(m.directo.periodo||"")} · ${esc(m.directo.reloj||"")}
+         </div>
+         <div class="score">
+           ${m.directo.puntos_local} - ${m.directo.puntos_visitante}
+         </div>
+       </div>`
+    :m.res
+      ? `<div class="score">${a} - ${b} <small style="font-size:11px;color:var(--mut)">${ext}</small></div>`
+      : `<div class="tbc">Resultado pendiente</div>`;
+  
+  return `<div class="card c${m.c}"><div class="res"><div style="min-width:0"><div class="meta2">${cap(fmtDate(m))} &middot; Jornada ${m.j}</div><div class="vs2">${esc(m.loc)} <small>-</small> ${esc(m.vis)}</div><div class="meta2">${ctag(m)}${oppLine(m)}</div></div><div style="text-align:right"><div style="display:flex;gap:8px;align-items:center;justify-content:flex-end">${body}${live?"":`<div class="badge ${code}">${code==="P"?"?":code}</div>`}</div><div class="meta2">${m.res?"Local - Visitante":""}</div></div></div></div>`;
 }
 const calCard=m=>m.res?resCard(m).replace('class="card ','class="card past '):nextCard(m);
 function homeNext(){return DATA.filter(m=>m.upcoming&&m.isHome&&filt(m)).sort((a,b)=>a.s-b.s)[0]}
