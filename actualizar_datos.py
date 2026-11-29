@@ -22,6 +22,9 @@ URL_LF = "https://www.feb.es/lfendesa/resultados.aspx"
 URL_CLAS_LF = "https://www.feb.es/lfendesa/clasificacion.aspx"
 URL_CLAS_EU = "https://www.fiba.basketball/es/events/euroleague-women-26-27/standings"
 URL_PARTIDOS_EU = "https://www.fiba.basketball/es/events/euroleague-women-26-27/games"
+URL_FLASH_ACB = "https://www.flashscore.es/baloncesto/espana/liga-endesa/"
+URL_FLASH_LF = "https://www.flashscore.es/baloncesto/espana/liga-femenina/"
+URL_FLASH_EU = "https://www.flashscore.es/baloncesto/europa/euroliga-femenina/"
 
 EQ = "Casademont Zaragoza"
 
@@ -33,8 +36,57 @@ def descargar(url):
     )
     with urllib.request.urlopen(req, timeout=30) as respuesta:
         return respuesta.read().decode("utf-8", "replace")
+def buscar_directo_en_fuentes(fuentes):
+    """
+    Prueba las fuentes en orden y devuelve el primer marcador válido.
 
+    Cada elemento de fuentes debe contener:
+    (nombre_fuente, url, funcion_parser)
+    """
+    for nombre_fuente, url, parser in fuentes:
+        try:
+            html = descargar(url)
+            directo = parser(html)
 
+            if directo:
+                directo["fuente"] = nombre_fuente
+                return directo
+
+            print(
+                f"Directo: {nombre_fuente} no encontró "
+                f"un partido válido de Casademont Zaragoza"
+            )
+
+        except Exception as error:
+            print(
+                f"Directo: error consultando {nombre_fuente}: {error}",
+                file=sys.stderr
+            )
+
+    return None
+def parse_flashscore_directo(html):
+    """
+    Primer filtro para Flashscore.
+    Comprueba que la página contiene información de Zaragoza.
+    Todavía no modifica datos.json.
+    """
+    texto = a_texto(html)
+
+    nombres_zaragoza = (
+        "Casademont Zaragoza",
+        "Basket Zaragoza",
+        "Zaragoza F",
+        "Zaragoza"
+    )
+
+    if not any(nombre.lower() in texto.lower() for nombre in nombres_zaragoza):
+        return None
+
+    return {
+        "estado": "detectado",
+        "equipo": "Casademont Zaragoza",
+        "texto_encontrado": True
+    }
 def a_texto(html):
     html = re.sub(
         r"(?is)<(script|style).*?</\1>",
@@ -791,6 +843,18 @@ def main():
     partidos = datos["partidos"]
     cambios = 0
 
+    fuentes_directo_flashscore = (
+        ("Flashscore ACB", URL_FLASH_ACB, parse_flashscore_directo),
+        ("Flashscore LF", URL_FLASH_LF, parse_flashscore_directo),
+        ("Flashscore EU", URL_FLASH_EU, parse_flashscore_directo),
+    )
+
+    directo_prueba = buscar_directo_en_fuentes(
+        fuentes_directo_flashscore
+    )
+
+    print(f"PRUEBA DIRECTO: {directo_prueba}")
+    
     fuentes_resultados = (
         ("ACB", URL_ACB, parse_acb, "ACB"),
         ("LF", URL_LF, parse_lf, "LF")
