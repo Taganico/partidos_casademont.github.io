@@ -889,6 +889,58 @@ def main():
         for p in partidos_eu:
             if p["codigo_local"] == "ZARAG" or p["codigo_visitante"] == "ZARAG":
                 print(f"DEBUG ZARAG PARTIDO: {p}")
+                partidos_zaragoza_eu = sorted(
+            [
+                p for p in partidos_eu
+                if (
+                    p["codigo_local"] == "ZARAG"
+                    or p["codigo_visitante"] == "ZARAG"
+                )
+            ],
+            key=lambda p: int(p["id"])
+        )
+
+        calendario_zaragoza_eu = sorted(
+            [
+                p for p in partidos
+                if p.get("c") == "EU"
+            ],
+            key=lambda p: int(p.get("j", 0))
+        )
+
+        for partido_json, partido_fiba in zip(
+            calendario_zaragoza_eu,
+            partidos_zaragoza_eu
+        ):
+            if partido_fiba["estado"] != "Finalizado":
+                continue
+
+            puntos_local = partido_fiba["puntos_local"]
+            puntos_visitante = partido_fiba["puntos_visitante"]
+
+            if puntos_local is None or puntos_visitante is None:
+                continue
+
+            nuevo_resultado = (
+                f"{puntos_local}-{puntos_visitante}"
+            )
+
+            if partido_json.get("res") != nuevo_resultado:
+                partido_json["res"] = nuevo_resultado
+
+                partido_json["pr"] = (
+                    partido_fiba["periodo"].upper().startswith("OT")
+                )
+
+                cambios += 1
+
+                print(
+                    "EU actualizado: "
+                    f"J{partido_json.get('j')} "
+                    f"{partido_fiba['local']} "
+                    f"{nuevo_resultado} "
+                    f"{partido_fiba['visitante']}"
+                )
         texto_partidos_eu = a_texto(html_partidos_eu)
 
         print(
