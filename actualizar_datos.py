@@ -1265,31 +1265,6 @@ for nombre, url, parser, competicion in fuentes_resultados:
             file=sys.stderr
         )
 
-        except Exception as error:
-            print(
-                f"LF: respaldo Flashscore no disponible ({error})",
-                file=sys.stderr
-            )
-            else:
-                texto_web = a_texto(descargar(url))
-                resultados = parser(texto_web)
-
-            print(
-                f"{nombre}: {len(resultados)} "
-                "resultados leídos"
-            )
-
-            cambios += aplicar(
-                partidos,
-                competicion,
-                resultados
-            )
-
-        except Exception as error:
-            print(
-                f"{nombre}: no se pudo actualizar ({error})",
-                file=sys.stderr
-            )
     cambios += aplicar_manual(partidos)
 
     if CLASIFICACION.exists():
