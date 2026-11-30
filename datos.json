@@ -1,5 +1,5 @@
 {
- "actualizado": "30/11/2026 03:09",
+ "actualizado": "30/11/2026 11:00",
  "posiciones": [
   [
    "Liga ACB",
@@ -293,8 +293,9 @@
    "riv": "Hozono Global Jairis",
    "c": "LF",
    "j": 9,
-   "res": null,
-   "bal": null
+   "res": "74-69",
+   "bal": "Victoria",
+   "fuente_resultado": "FEB"
   },
   {
    "d": "2026-12-02",
@@ -774,8 +775,8 @@
    "riv": "Durán Maquinaria Ensino",
    "c": "LF",
    "j": 29,
-  "res": null,
-  "bal": null
+   "res": null,
+   "bal": null
   },
   {
    "d": "2027-04-17",
