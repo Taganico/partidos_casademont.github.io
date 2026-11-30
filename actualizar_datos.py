@@ -2622,7 +2622,7 @@ def main():
             )
             cambios += 1
 
-              if puntos_local is None or puntos_visitante is None:
+            if puntos_local is None or puntos_visitante is None:
                 continue
             
             # PARTIDO EN DIRECTO
