@@ -1256,8 +1256,7 @@ def main():
         ("LF", URL_LF, parse_lf, "LF"),
     )
     for nombre, url, parser, competicion in fuentes_resultados:
-        try:
-
+    try:
         if nombre == "LF":
             fuente_lf, texto_web = descargar_lf_multifuente()
             resultados = parser(texto_web, fuente_lf)
