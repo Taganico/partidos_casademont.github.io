@@ -454,7 +454,26 @@ def parse_flashscore_directo(html):
     else:
         puntos_local = None
         puntos_visitante = None
+        
+    # Evitar falsos "EN DIRECTO" o "FINAL"
+    # cuando no hemos conseguido extraer un marcador.
+    if (
+        estado == "directo"
+        and (
+            puntos_local is None
+            or puntos_visitante is None
+        )
+    ):
+        estado = "detectado"
 
+    if (
+        estado == "finalizado"
+        and (
+            puntos_local is None
+            or puntos_visitante is None
+        )
+    ):
+        estado = "detectado"
     resultado = {
         "estado": estado,
         "equipo": "Casademont Zaragoza",
