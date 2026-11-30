@@ -2045,20 +2045,7 @@ def main():
             if local == 0 and visitante == 0:
                 continue
 
-            partido["res"] = (
-                f"{local}-{visitante}"
-            )
-
-            if partido.get("cond") == "Local":
-                gana = local > visitante
-            else:
-                gana = visitante > local
-
-            partido["bal"] = (
-                "Victoria"
-                if gana
-                else "Derrota"
-            )
+     
 
                         # PROTECCIÓN DE FECHA
             # La búsqueda de resultados NO modifica la fecha
@@ -2092,18 +2079,20 @@ def main():
                         f"se conserva {fecha_calendario}"
                     )
                     continue
-                    
+
             partido["res"] = (
-                f"{puntos_local}-{puntos_visitante}"
+                f"{local}-{visitante}"
             )
 
             if partido.get("cond") == "Local":
-                gana = puntos_local > puntos_visitante
+                gana = local > visitante
             else:
-                gana = puntos_visitante > puntos_local
+                gana = visitante > local
 
             partido["bal"] = (
-                "Victoria" if gana else "Derrota"
+                "Victoria"
+                if gana
+                else "Derrota"
             )
             
             nueva_hora = resultado.get("t")
