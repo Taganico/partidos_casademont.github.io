@@ -1193,11 +1193,6 @@ def main():
     fuentes_resultados = (
         ("ACB", URL_ACB, parse_acb, "ACB"),
         ("LF", URL_LF, parse_lf, "LF"),
-    )
-fuentes_resultados = (
-    ("ACB", URL_ACB, parse_acb, "ACB"),
-    ("LF", URL_LF, parse_lf, "LF"),
-)
 
 for nombre, url, parser, competicion in fuentes_resultados:
     try:
