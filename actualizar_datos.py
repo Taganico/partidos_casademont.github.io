@@ -273,10 +273,18 @@ def normalizar_lf(nombre):
             "casademont zaragoza",
         "zaragoza f":
             "casademont zaragoza",
-
+        "stadium casablanca":
+            "casademont zaragoza",
+        "stadium casablanca zaragoza":
+            "casademont zaragoza",
+        "cb stadium casablanca":
+            "casademont zaragoza",
+        
         "hozono jairis f":
             "hozono global jairis",
         "hozono jairis":
+            "hozono global jairis",
+                "cb jairis":
             "hozono global jairis",
 
         "idk gipuzkoa f":
