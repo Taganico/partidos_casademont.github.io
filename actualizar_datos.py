@@ -1024,107 +1024,195 @@ def aplicar(partidos, competicion, resultados):
     # -----------------------------------------
     if competicion == "LF":
 
+        import unicodedata
+
+        def normalizar_equipo(nombre):
+            nombre = unicodedata.normalize(
+                "NFKD",
+                nombre or ""
+            )
+            nombre = "".join(
+                caracter
+                for caracter in nombre
+                if not unicodedata.combining(caracter)
+            )
+            nombre = nombre.casefold()
+            nombre = re.sub(r"[^a-z0-9]+", " ", nombre)
+            return re.sub(r"\s+", " ", nombre).strip()
+
         for partido in partidos:
 
-            if partido["c"] != "LF":
+            if partido.get("c") != "LF":
                 continue
 
-            rival = partido.get("riv", "")
+            local_esperado = partido.get("loc", "")
+            visitante_esperado = partido.get("vis", "")
+            fecha_esperada = partido.get("d")
 
-            if not rival:
+            if (
+                not local_esperado
+                or not visitante_esperado
+                or not fecha_esperada
+            ):
                 continue
+
+            local_normalizado = normalizar_equipo(
+                local_esperado
+            )
+            visitante_normalizado = normalizar_equipo(
+                visitante_esperado
+            )
+
+            coincidencia_valida = None
 
             for dato in resultados:
 
+                fecha_fuente = dato.get("d")
                 bloque = dato.get("bloque", "")
-                local_esperado = partido.get("loc", "")
-                visitante_esperado = partido.get("vis", "")
-                if "HOZONO" in bloque.upper():
-                    print("DEBUG HOZONO:", repr(local_esperado), repr(visitante_esperado), "BLOQUE:", bloque[:150])
-                if local_esperado.lower() not in bloque.lower():
+
+                if not fecha_fuente or not bloque:
                     continue
-                if visitante_esperado.lower() not in bloque.lower():
+
+                # VALIDACIÓN 1:
+                # La fecha debe ser exactamente la del calendario 2026/27.
+                # Así se impide utilizar el mismo enfrentamiento
+                # de una temporada anterior.
+                if fecha_fuente != fecha_esperada:
                     continue
-                    
-            # ------------------------------------------------
-            # EVITAR CONFUNDIR IDA Y VUELTA CONTRA EL MISMO RIVAL
-            # ------------------------------------------------
-            fecha_feb = dato.get("d")
-            fecha_actual = partido.get("d")
 
-            if fecha_feb and fecha_actual:
-                from datetime import datetime
+                bloque_normalizado = normalizar_equipo(
+                    bloque
+                )
 
-                try:
-                    f_feb = datetime.strptime(fecha_feb, "%Y-%m-%d")
-                    f_actual = datetime.strptime(fecha_actual, "%Y-%m-%d")
+                # VALIDACIÓN 2:
+                # Deben aparecer los dos equipos.
+                if local_normalizado not in bloque_normalizado:
+                    continue
 
-                    diferencia_dias = abs((f_feb - f_actual).days)
+                if visitante_normalizado not in bloque_normalizado:
+                    continue
 
-                    # Una modificación real de calendario puede mover
-                    # un partido unos días, pero no varios meses.
-                    if diferencia_dias > 14:
-                        continue
+                # VALIDACIÓN 3:
+                # Los equipos deben aparecer en el orden correcto:
+                # primero local y después visitante.
+                posicion_local = bloque_normalizado.find(
+                    local_normalizado
+                )
+                posicion_visitante = bloque_normalizado.find(
+                    visitante_normalizado
+                )
 
-                except ValueError:
-                    pass
-                # -----------------------------
-                # ACTUALIZAR FECHA
-                # -----------------------------
-                nueva_fecha = dato.get("d")
+                if posicion_local >= posicion_visitante:
+                    continue
 
-                if nueva_fecha and partido.get("d") != nueva_fecha:
-                    print(
-                        f"LF J{partido['j']}: "
-                        f"fecha {partido.get('d')} -> {nueva_fecha}"
-                    )
-
-                    partido["d"] = nueva_fecha
-                    cambios += 1
-
-                # -----------------------------
-                # ACTUALIZAR HORA
-                # -----------------------------
-                nueva_hora = dato.get("t")
-
-                if nueva_hora and partido.get("t") != nueva_hora:
-                    print(
-                        f"LF J{partido['j']}: "
-                        f"hora {partido.get('t')} -> {nueva_hora}"
-                    )
-
-                    partido["t"] = nueva_hora
-                    cambios += 1
-
-                # -----------------------------
-                # ACTUALIZAR RESULTADO
-                # -----------------------------
+                # VALIDACIÓN 4:
+                # Solo se considera válido un marcador con
+                # dos valores numéricos y distinto de 0-0.
                 marcador = dato.get("res")
 
-                if marcador and not partido.get("res"):
+                if marcador is not None:
 
-                    local, visitante = marcador
+                    if (
+                        not isinstance(marcador, (tuple, list))
+                        or len(marcador) != 2
+                    ):
+                        continue
 
-                    partido["res"] = f"{local}-{visitante}"
+                    try:
+                        puntos_local = int(marcador[0])
+                        puntos_visitante = int(marcador[1])
+                    except (TypeError, ValueError):
+                        continue
 
-                    if partido["cond"] == "Local":
-                        gana = local > visitante
+                    if (
+                        puntos_local == 0
+                        and puntos_visitante == 0
+                    ):
+                        marcador = None
                     else:
-                        gana = visitante > local
+                        marcador = (
+                            puntos_local,
+                            puntos_visitante
+                        )
 
-                    partido["bal"] = (
-                        "Victoria" if gana else "Derrota"
+                coincidencia_valida = {
+                    "d": fecha_fuente,
+                    "t": dato.get("t"),
+                    "res": marcador,
+                    "fuente": dato.get(
+                        "fuente_resultado",
+                        "FEB"
                     )
+                }
 
-                    print(
-                        f"LF J{partido['j']}: "
-                        f"resultado {local}-{visitante}"
-                    )
-
-                    cambios += 1
-
-                # Ya hemos encontrado este partido
                 break
+
+            if coincidencia_valida is None:
+                print(
+                    f"LF J{partido.get('j')}: "
+                    f"sin coincidencia estricta para "
+                    f"{local_esperado} - "
+                    f"{visitante_esperado} "
+                    f"el {fecha_esperada}"
+                )
+                continue
+
+            nueva_hora = coincidencia_valida.get("t")
+
+            if (
+                nueva_hora
+                and partido.get("t") != nueva_hora
+            ):
+                print(
+                    f"LF J{partido.get('j')}: "
+                    f"hora {partido.get('t')} -> "
+                    f"{nueva_hora}"
+                )
+                partido["t"] = nueva_hora
+                cambios += 1
+
+            marcador = coincidencia_valida.get("res")
+
+            if marcador is None:
+                print(
+                    f"LF J{partido.get('j')}: "
+                    "partido localizado, pero sin "
+                    "resultado oficial confirmado"
+                )
+                continue
+
+            # No sobrescribir un resultado que ya existe.
+            if partido.get("res"):
+                continue
+
+            puntos_local, puntos_visitante = marcador
+
+            partido["res"] = (
+                f"{puntos_local}-{puntos_visitante}"
+            )
+
+            if partido.get("cond") == "Local":
+                gana = puntos_local > puntos_visitante
+            else:
+                gana = puntos_visitante > puntos_local
+
+            partido["bal"] = (
+                "Victoria" if gana else "Derrota"
+            )
+
+            partido["fuente_resultado"] = (
+                coincidencia_valida["fuente"]
+            )
+
+            print(
+                f"LF J{partido.get('j')}: "
+                f"{local_esperado} "
+                f"{puntos_local}-{puntos_visitante} "
+                f"{visitante_esperado} "
+                f"[{coincidencia_valida['fuente']}]"
+            )
+
+            cambios += 1
 
         return cambios
 
@@ -1261,7 +1349,7 @@ def main():
                 fuente_lf, texto_web = descargar_lf_multifuente()
                 resultados = parser(texto_web, fuente_lf)
 
-            if fuente_lf == "EL PAÍS":
+            if False and fuente_lf == "EL PAÍS":    
                 try:
                     texto_feb = a_texto(
                         descargar(URL_LF)
