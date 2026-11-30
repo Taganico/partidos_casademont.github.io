@@ -2622,9 +2622,6 @@ def main():
             )
             cambios += 1
 
-        if puntos_local is None or puntos_visitante is None:
-            continue
-            
         # PARTIDO EN DIRECTO
         if partido_fiba["estado"] == "En vivo":
             nuevo_directo = {
