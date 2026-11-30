@@ -2448,6 +2448,118 @@ def main():
         html_partidos_eu = descargar(URL_PARTIDOS_EU)
         partidos_eu = parse_partidos_eu(html_partidos_eu)
         print(f"Partidos EU detectados: {len(partidos_eu)}")
+
+def estado_directo_eu(partido):
+    """
+    Genera el estado visual del partido de EuroLeague Women.
+    No modifica datos.json.
+    """
+
+    ahora = datetime.now(
+        ZoneInfo("Europe/Madrid")
+    )
+
+    es_directo = partido.get("isLive") is True
+
+    periodo = partido.get("currentPeriod")
+    reloj = partido.get("chrono")
+
+    local = partido.get("local", "")
+    visitante = partido.get("visitante", "")
+
+    puntos_local = partido.get("puntos_local")
+    puntos_visitante = partido.get("puntos_visitante")
+
+    estado_fiba = str(
+        partido.get("estado", "")
+    ).casefold()
+
+    # =========================
+    # EN DIRECTO
+    # =========================
+    if (
+        es_directo
+        and puntos_local is not None
+        and puntos_visitante is not None
+    ):
+        return {
+            "tipo": "directo",
+            "texto": "🔴 EN DIRECTO",
+            "periodo": periodo,
+            "reloj": reloj,
+            "local": local,
+            "visitante": visitante,
+            "puntos_local": puntos_local,
+            "puntos_visitante": puntos_visitante
+        }
+
+    # =========================
+    # FINAL
+    # =========================
+    if (
+        estado_fiba in (
+            "final",
+            "finalizado",
+            "finished"
+        )
+        and puntos_local is not None
+        and puntos_visitante is not None
+    ):
+        return {
+            "tipo": "final",
+            "texto": "✅ FINAL",
+            "periodo": periodo,
+            "reloj": reloj,
+            "local": local,
+            "visitante": visitante,
+            "puntos_local": puntos_local,
+            "puntos_visitante": puntos_visitante
+        }
+
+    # =========================
+    # HOY
+    # =========================
+    fecha = partido.get("fecha")
+    hora = partido.get("hora")
+
+    if fecha:
+        try:
+            fecha_partido = datetime.strptime(
+                fecha,
+                "%Y-%m-%d"
+            ).date()
+
+            if fecha_partido == ahora.date():
+                return {
+                    "tipo": "hoy",
+                    "texto": (
+                        f"🕒 HOY · {hora}"
+                        if hora
+                        else "🕒 HOY"
+                    ),
+                    "local": local,
+                    "visitante": visitante
+                }
+
+        except ValueError:
+            pass
+
+    return None
+
+
+        for p in partidos_eu:
+            if (
+                p.get("codigo_local") == "ZARAG"
+                or p.get("codigo_visitante") == "ZARAG"
+            ):
+                estado_visual = estado_directo_eu(p)
+
+                if estado_visual:
+                    print(
+                        "ESTADO EU:",
+                        estado_visual
+                    )
+                    
         for p in partidos_eu:
             if p["codigo_local"] == "ZARAG" or p["codigo_visitante"] == "ZARAG":
                 print(f"DEBUG ZARAG PARTIDO: {p}")
