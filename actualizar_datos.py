@@ -1131,33 +1131,31 @@ def main():
         ("LF", URL_LF, parse_lf, "LF")
     )
 
-    for nombre, url, parser, competicion in fuentes_resultados:
-        try:
-            if nombre == "LF":
-                fuente_lf, texto_web = descargar_lf_multifuente()
-                resultados = parser(
-                    texto_web,
-                    fuente_lf
-                )
+for nombre, url, parser, competicion in fuentes_resultados:
+    try:
+        if nombre == "LF":
+            fuente_lf, texto_web = descargar_lf_multifuente()
+            resultados = parser(texto_web, fuente_lf)
         else:
             texto_web = a_texto(descargar(url))
             resultados = parser(texto_web)
-            print(
-                f"{nombre}: {len(resultados)} "
-                "resultados leídos"
-            )
 
-            cambios += aplicar(
-                partidos,
-                competicion,
-                resultados
-            )
+        print(
+            f"{nombre}: {len(resultados)} "
+            "resultados leídos"
+        )
 
-        except Exception as error:
-            print(
-                f"{nombre}: no se pudo actualizar ({error})",
-                file=sys.stderr
-            )
+        cambios += aplicar(
+            partidos,
+            competicion,
+            resultados
+        )
+
+    except Exception as error:
+        print(
+            f"{nombre}: no se pudo actualizar ({error})",
+            file=sys.stderr
+        )
 
     cambios += aplicar_manual(partidos)
 
