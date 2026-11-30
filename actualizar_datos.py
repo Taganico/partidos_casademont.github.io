@@ -21,6 +21,21 @@ MANUAL = AQUI / "manual.json"
 URL_ACB = "https://www.acb.com/es/liga/equipos/casademont-zaragoza-16/partidos"
 URL_CLAS_ACB = "https://as.com/resultados/baloncesto/acb/2026_2027/clasificacion/"
 URL_LF = "https://www.feb.es/lfendesa/resultados.aspx"
+URL_LF_FEB_2026 = (
+    "https://www.feb.es/competiciones/"
+    "resultados/lfendesa/4/2026"
+)
+
+URL_LF_ELPAIS = (
+    "https://elpais.com/deportes/resultados/"
+    "baloncesto/liga_femenina/2026_2027/"
+    "calendario/"
+)
+
+URL_LF_AS = (
+    "https://as.com/resultados/baloncesto/"
+    "liga_femenina/"
+)
 URL_LF_ELPAIS = (
     "https://elpais.com/deportes/resultados/"
     "baloncesto/liga_femenina/2026_2027/calendario/"
@@ -235,7 +250,404 @@ def a_texto(html):
     html = re.sub(r"<[^>]+>", " ", html)
     return re.sub(r"\s+", " ", unescape(html)).strip()
 
+def normalizar_lf(nombre):
+    import unicodedata
 
+    nombre = unicodedata.normalize(
+        "NFKD",
+        nombre or ""
+    )
+
+    nombre = "".join(
+        caracter
+        for caracter in nombre
+        if not unicodedata.combining(caracter)
+    )
+
+    nombre = nombre.casefold()
+    nombre = re.sub(r"[^a-z0-9]+", " ", nombre)
+    nombre = re.sub(r"\s+", " ", nombre).strip()
+
+    alias = {
+        "casademont zaragoza femenino":
+            "casademont zaragoza",
+        "zaragoza f":
+            "casademont zaragoza",
+
+        "hozono jairis f":
+            "hozono global jairis",
+        "hozono jairis":
+            "hozono global jairis",
+
+        "idk gipuzkoa f":
+            "mirai euskotren",
+        "idk euskotren":
+            "mirai euskotren",
+
+        "ensino f":
+            "duran maquinaria ensino",
+        "duran maquinaria ensino":
+            "duran maquinaria ensino",
+
+        "leganes basket fem":
+            "innova tsn leganes",
+        "leganes f":
+            "innova tsn leganes",
+
+        "estudiantes femenino":
+            "movistar estudiantes",
+        "estudiantes f":
+            "movistar estudiantes",
+
+        "perfumerias avenida":
+            "meins avenida",
+
+        "lointek gernika bizkaia":
+            "inversus gernika bizkaia",
+        "gernika bizkaia f":
+            "inversus gernika bizkaia",
+
+        "cab estepona":
+            "impulso 360 estepona",
+        "union estepona f":
+            "impulso 360 estepona",
+
+        "spar girona":
+            "spar girona",
+        "uni girona f":
+            "spar girona",
+
+        "cadí la seu":
+            "cadi la seu",
+        "cadi la seu f":
+            "cadi la seu",
+
+        "kutxabank araski":
+            "kutxabank araski",
+        "araski f":
+            "kutxabank araski",
+
+        "baxi ferrol f":
+            "baxi ferrol",
+
+        "celta f":
+            "celta femxa zorka",
+
+        "valencia basket f":
+            "valencia basket"
+    }
+
+    return alias.get(nombre, nombre)
+
+
+def fecha_temporada_lf(dia, mes):
+    dia = int(dia)
+    mes = int(mes)
+
+    # Temporada 2026/27:
+    # octubre-diciembre pertenecen a 2026;
+    # enero-junio pertenecen a 2027.
+    ano = 2026 if mes >= 7 else 2027
+
+    return f"{ano:04d}-{mes:02d}-{dia:02d}"
+
+
+def marcador_lf_valido(local, visitante):
+    try:
+        local = int(local)
+        visitante = int(visitante)
+    except (TypeError, ValueError):
+        return None
+
+    if local == 0 and visitante == 0:
+        return None
+
+    if (
+        local < 20
+        or visitante < 20
+        or local > 200
+        or visitante > 200
+    ):
+        return None
+
+    return local, visitante
+
+
+def crear_candidato_lf(
+    fecha,
+    hora,
+    local,
+    visitante,
+    puntos_local,
+    puntos_visitante,
+    fuente
+):
+    marcador = marcador_lf_valido(
+        puntos_local,
+        puntos_visitante
+    )
+
+    if marcador is None:
+        return None
+
+    local_normalizado = normalizar_lf(local)
+    visitante_normalizado = normalizar_lf(
+        visitante
+    )
+
+    if (
+        "casademont zaragoza"
+        not in (
+            local_normalizado,
+            visitante_normalizado
+        )
+    ):
+        return None
+
+    return {
+        "d": fecha,
+        "t": hora,
+        "loc": local_normalizado,
+        "vis": visitante_normalizado,
+        "res": marcador,
+        "bloque": (
+            f"{local_normalizado} "
+            f"{visitante_normalizado}"
+        ),
+        "fuente_resultado": fuente
+    }
+
+
+def parse_lf_feb_2026(texto):
+    candidatos = []
+
+    patron = re.compile(
+        r"([A-ZÁÉÍÓÚÜÑ0-9 .()'/-]+?)\s*-\s*"
+        r"([A-ZÁÉÍÓÚÜÑ0-9 .()'/-]+?)\s+"
+        r"(\d{1,3})\s*-\s*(\d{1,3})\s+"
+        r"(\d{2})/(\d{2})/(\d{4})\s+"
+        r"(\d{1,2}:\d{2})",
+        re.IGNORECASE
+    )
+
+    for encontrado in patron.finditer(texto):
+        candidato = crear_candidato_lf(
+            fecha=(
+                f"{encontrado.group(7)}-"
+                f"{encontrado.group(6)}-"
+                f"{encontrado.group(5)}"
+            ),
+            hora=encontrado.group(8),
+            local=encontrado.group(1).strip(),
+            visitante=encontrado.group(2).strip(),
+            puntos_local=encontrado.group(3),
+            puntos_visitante=encontrado.group(4),
+            fuente="FEB"
+        )
+
+        if candidato is not None:
+            candidatos.append(candidato)
+
+    return candidatos
+
+
+def parse_lf_secundaria(texto, fuente):
+    candidatos = []
+
+    patron = re.compile(
+        r"([A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9 .()'/-]+?)\s+"
+        r"(\d{1,3})\s*-\s*(\d{1,3})\s+"
+        r"([A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9 .()'/-]+?)"
+        r"(?=\s+(?:S-|D-|L-|M-|X-|J-|V-|\d{1,2}/|"
+        r"Jornada|$))",
+        re.IGNORECASE
+    )
+
+    for encontrado in patron.finditer(texto):
+        bloque = encontrado.group(0)
+
+        fecha_encontrada = re.search(
+            r"(\d{1,2})[/-](\d{1,2})"
+            r"(?:[/-](\d{2,4}))?",
+            bloque
+        )
+
+        if fecha_encontrada is None:
+            continue
+
+        dia = int(fecha_encontrada.group(1))
+        mes = int(fecha_encontrada.group(2))
+        ano_texto = fecha_encontrada.group(3)
+
+        if ano_texto:
+            ano = int(ano_texto)
+
+            if ano < 100:
+                ano += 2000
+
+            fecha = f"{ano:04d}-{mes:02d}-{dia:02d}"
+        else:
+            fecha = fecha_temporada_lf(
+                dia,
+                mes
+            )
+
+        candidato = crear_candidato_lf(
+            fecha=fecha,
+            hora=None,
+            local=encontrado.group(1).strip(),
+            visitante=encontrado.group(4).strip(),
+            puntos_local=encontrado.group(2),
+            puntos_visitante=encontrado.group(3),
+            fuente=fuente
+        )
+
+        if candidato is not None:
+            candidatos.append(candidato)
+
+    return candidatos
+
+
+def descargar_resultados_lf():
+    fuentes = (
+        (
+            "FEB",
+            URL_LF_FEB_2026,
+            _2026
+        ),
+        (
+            "EL PAÍS",
+            URL_LF_ELPAIS,
+            lambda texto: parse_lf_secundaria(
+                texto,
+                "EL PAÍS"
+            )
+        ),
+        (
+            "AS",
+            URL_LF_AS,
+            lambda texto: parse_lf_secundaria(
+                texto,
+                "AS"
+            )
+        )
+    )
+
+    resultados_por_fuente = []
+
+    for nombre, url, parser in fuentes:
+        try:
+            texto = a_texto(descargar(url))
+            candidatos = parser(texto)
+
+            print(
+                f"LF {nombre}: "
+                f"{len(candidatos)} candidatos"
+            )
+
+            resultados_por_fuente.append(
+                (nombre, candidatos)
+            )
+
+        except Exception as error:
+            print(
+                f"LF {nombre}: "
+                f"fuente no disponible ({error})",
+                file=sys.stderr
+            )
+
+    return resultados_por_fuente
+
+
+def buscar_resultado_lf(
+    partido,
+    resultados_por_fuente
+):
+    fecha_esperada = partido.get("d")
+    local_esperado = normalizar_lf(
+        partido.get("loc", "")
+    )
+    visitante_esperado = normalizar_lf(
+        partido.get("vis", "")
+    )
+
+    if (
+        not fecha_esperada
+        or not local_esperado
+        or not visitante_esperado
+    ):
+        return None
+
+    fecha_base = datetime.strptime(
+        fecha_esperada,
+        "%Y-%m-%d"
+    ).date()
+
+    for fuente, candidatos in resultados_por_fuente:
+        coincidencias = []
+
+        for candidato in candidatos:
+            if candidato.get("loc") != local_esperado:
+                continue
+
+            if (
+                candidato.get("vis")
+                != visitante_esperado
+            ):
+                continue
+
+            try:
+                fecha_candidata = datetime.strptime(
+                    candidato["d"],
+                    "%Y-%m-%d"
+                ).date()
+            except (KeyError, ValueError):
+                continue
+
+            diferencia = abs(
+                (fecha_candidata - fecha_base).days
+            )
+
+            if diferencia > 1:
+                continue
+
+            if marcador_lf_valido(
+                *candidato.get("res", ())
+            ) is None:
+                continue
+
+            coincidencias.append(candidato)
+
+        # Solo se acepta una coincidencia inequívoca.
+        if len(coincidencias) == 1:
+            resultado = coincidencias[0]
+
+            print(
+                f"LF J{partido.get('j')}: "
+                f"validado en {fuente}: "
+                f"{resultado['loc']} "
+                f"{resultado['res'][0]}-"
+                f"{resultado['res'][1]} "
+                f"{resultado['vis']}"
+            )
+
+            return resultado
+
+        if len(coincidencias) > 1:
+            print(
+                f"LF J{partido.get('j')}: "
+                f"{len(coincidencias)} coincidencias "
+                f"en {fuente}; resultado rechazado"
+            )
+
+    print(
+        f"LF J{partido.get('j')}: "
+        "resultado pendiente, ninguna fuente "
+        "lo ha confirmado de forma inequívoca"
+    )
+
+    return None
+    
 def parse_acb(texto):
     """Resultados ACB: {jornada: (local, visitante)}."""
     resultados = {}
@@ -1014,7 +1426,201 @@ def parse_clas_eu(texto):
     )
 
     return equipos
+def normalizar_nombre(nombre):
+    import unicodedata
 
+    nombre = unicodedata.normalize(
+        "NFKD",
+        nombre or ""
+    )
+
+    nombre = "".join(
+        caracter
+        for caracter in nombre
+        if not unicodedata.combining(caracter)
+    )
+
+    nombre = nombre.casefold()
+    nombre = re.sub(r"[^a-z0-9]+", " ", nombre)
+
+    return re.sub(r"\s+", " ", nombre).strip()
+
+
+def convertir_fecha(fecha):
+    if not fecha:
+        return None
+
+    for formato in (
+        "%Y-%m-%d",
+        "%d/%m/%Y",
+        "%d-%m-%Y"
+    ):
+        try:
+            return datetime.strptime(
+                fecha,
+                formato
+            ).date()
+        except ValueError:
+            continue
+
+    return None
+
+
+def marcador_valido(marcador):
+    if (
+        not isinstance(marcador, (tuple, list))
+        or len(marcador) != 2
+    ):
+        return None
+
+    try:
+        puntos_local = int(marcador[0])
+        puntos_visitante = int(marcador[1])
+    except (TypeError, ValueError):
+        return None
+
+    if puntos_local < 1 and puntos_visitante < 1:
+        return None
+
+    if puntos_local > 250 or puntos_visitante > 250:
+        return None
+
+    return puntos_local, puntos_visitante
+
+
+def buscar_coincidencia_estricta(
+    partido,
+    candidatos,
+    fuente,
+    tolerancia_dias=1
+):
+    local_esperado = normalizar_nombre(
+        partido.get("loc", "")
+    )
+    visitante_esperado = normalizar_nombre(
+        partido.get("vis", "")
+    )
+    fecha_esperada = convertir_fecha(
+        partido.get("d")
+    )
+
+    if (
+        not local_esperado
+        or not visitante_esperado
+        or fecha_esperada is None
+    ):
+        return None
+
+    coincidencias = []
+
+    for candidato in candidatos:
+        fecha_candidata = convertir_fecha(
+            candidato.get("d")
+        )
+
+        if fecha_candidata is None:
+            continue
+
+        diferencia_dias = abs(
+            (fecha_candidata - fecha_esperada).days
+        )
+
+        if diferencia_dias > tolerancia_dias:
+            continue
+
+        bloque = normalizar_nombre(
+            candidato.get("bloque", "")
+        )
+
+        if local_esperado not in bloque:
+            continue
+
+        if visitante_esperado not in bloque:
+            continue
+
+        posicion_local = bloque.find(
+            local_esperado
+        )
+        posicion_visitante = bloque.find(
+            visitante_esperado
+        )
+
+        if posicion_local >= posicion_visitante:
+            continue
+
+        marcador = marcador_valido(
+            candidato.get("res")
+        )
+
+        if marcador is None:
+            continue
+
+        coincidencias.append({
+            "d": fecha_candidata.isoformat(),
+            "t": candidato.get("t"),
+            "res": marcador,
+            "fuente": fuente,
+            "diferencia_dias": diferencia_dias,
+            "bloque": candidato.get("bloque", "")
+        })
+
+    # Si hay más de una coincidencia válida,
+    # no se elige ninguna automáticamente.
+    if len(coincidencias) != 1:
+        if len(coincidencias) > 1:
+            print(
+                f"{partido.get('c')} "
+                f"J{partido.get('j')}: "
+                f"{len(coincidencias)} coincidencias "
+                f"en {fuente}; resultado rechazado"
+            )
+
+        return None
+
+    return coincidencias[0]
+
+
+def buscar_por_prioridad(
+    partido,
+    fuentes
+):
+    """
+    fuentes:
+    [
+        ("FEB", candidatos_feb),
+        ("FIBA", candidatos_fiba),
+        ("FLASHSCORE", candidatos_flashscore)
+    ]
+    """
+
+    for nombre_fuente, candidatos in fuentes:
+        if not candidatos:
+            continue
+
+        coincidencia = buscar_coincidencia_estricta(
+            partido,
+            candidatos,
+            nombre_fuente,
+            tolerancia_dias=1
+        )
+
+        if coincidencia is not None:
+            print(
+                f"{partido.get('c')} "
+                f"J{partido.get('j')}: "
+                f"resultado validado en "
+                f"{nombre_fuente}"
+            )
+
+            return coincidencia
+
+    print(
+        f"{partido.get('c')} "
+        f"J{partido.get('j')}: "
+        "sin resultado confirmado"
+    )
+
+    return None
 def aplicar(partidos, competicion, resultados):
     cambios = 0
 
@@ -1155,6 +1761,32 @@ def aplicar(partidos, competicion, resultados):
                     f"{visitante_esperado} "
                     f"el {fecha_esperada}"
                 )
+
+                # Diagnóstico: mostrar candidatos de la fuente
+                # que contienen alguno de los dos equipos.
+                for candidato in resultados:
+                    bloque_candidato = normalizar_equipo(
+                        candidato.get("bloque", "")
+                    )
+
+                    aparece_local = (
+                        local_normalizado
+                        in bloque_candidato
+                    )
+                    aparece_visitante = (
+                        visitante_normalizado
+                        in bloque_candidato
+                    )
+
+                    if aparece_local or aparece_visitante:
+                        print(
+                            "  CANDIDATO LF: "
+                            f"fecha={candidato.get('d')} | "
+                            f"hora={candidato.get('t')} | "
+                            f"resultado={candidato.get('res')} | "
+                            f"bloque={candidato.get('bloque', '')[:180]}"
+                        )
+
                 continue
 
             nueva_hora = coincidencia_valida.get("t")
@@ -1339,83 +1971,127 @@ def main():
 
     print(f"PRUEBA DIRECTO: {directo_prueba}")
         
-    fuentes_resultados = (
-        ("ACB", URL_ACB, parse_acb, "ACB"),
-        ("LF", URL_LF, parse_lf, "LF"),
-    )
-    for nombre, url, parser, competicion in fuentes_resultados:
-        try:
-            if nombre == "LF":
-                fuente_lf, texto_web = descargar_lf_multifuente()
-                resultados = parser(texto_web, fuente_lf)
+    # =====================================================
+    # ACB
+    # Fuente oficial ACB
+    # =====================================================
 
-            if False and fuente_lf == "EL PAÍS":    
-                try:
-                    texto_feb = a_texto(
-                        descargar(URL_LF)
-                    )
+    try:
+        texto_web = a_texto(
+            descargar(URL_ACB)
+        )
 
-                    resultados_feb = parse_lf_feb_respaldo(
-                        texto_feb
-                    )
+        resultados_acb = parse_acb(
+            texto_web
+        )
 
-                    completados_feb = 0
+        print(
+            f"ACB: {len(resultados_acb)} "
+            "resultados leídos"
+        )
 
-                    for dato in resultados:
-                        if dato.get("res") is not None:
-                            continue
+        cambios += aplicar(
+            partidos,
+            "ACB",
+            resultados_acb
+        )
 
-                        jornada = dato.get("jornada")
-                        bloque = dato.get("bloque", "").lower()
+    except Exception as error:
+        print(
+            f"ACB: no se pudo actualizar ({error})",
+            file=sys.stderr
+        )
 
-                        for respaldo in resultados_feb:
-                            bloque_feb = respaldo.get(
-                                "bloque", ""
-                            ).lower()
 
-                            if (
-                                "casademont zaragoza" in bloque
-                                and
-                                "casademont zaragoza" in bloque_feb
-                                and
-                                respaldo.get("res") is not None
-                            ):
-                                dato["res"] = respaldo["res"]
-                                dato["fuente_resultado"] = "FEB"
-                                completados_feb += 1
-                                break
+    # =====================================================
+    # LIGA FEMENINA
+    # Prioridad:
+    # 1. FEB oficial
+    # 2. EL PAÍS
+    # 3. AS
+    # =====================================================
 
-                    print(
-                        f"LF: {completados_feb} resultados "
-                        "pendientes completados con FEB"
-                    )
+    try:
+        resultados_lf_por_fuente = (
+            descargar_resultados_lf()
+        )
 
-                except Exception as error:
-                    print(
-                        f"LF: respaldo FEB no disponible ({error})",
-                        file=sys.stderr
-                    )
+        for partido in partidos:
 
+            if partido.get("c") != "LF":
+                continue
+
+            # No sobrescribir resultados ya confirmados.
+            if partido.get("res"):
+                continue
+
+            resultado = buscar_resultado_lf(
+                partido,
+                resultados_lf_por_fuente
+            )
+
+            if resultado is None:
+                continue
+
+            marcador = resultado.get("res")
+
+            if (
+                not isinstance(marcador, (tuple, list))
+                or len(marcador) != 2
+            ):
+                continue
+
+            try:
+                local = int(marcador[0])
+                visitante = int(marcador[1])
+            except (TypeError, ValueError):
+                continue
+
+            if local == 0 and visitante == 0:
+                continue
+
+            partido["res"] = (
+                f"{local}-{visitante}"
+            )
+
+            if partido.get("cond") == "Local":
+                gana = local > visitante
             else:
-                texto_web = a_texto(descargar(url))
-                resultados = parser(texto_web)
-    
+                gana = visitante > local
+
+            partido["bal"] = (
+                "Victoria"
+                if gana
+                else "Derrota"
+            )
+
+            nueva_hora = resultado.get("t")
+
+            if nueva_hora:
+                partido["t"] = nueva_hora
+
+            partido["fuente_resultado"] = (
+                resultado.get(
+                    "fuente_resultado",
+                    "DESCONOCIDA"
+                )
+            )
+
+            cambios += 1
+
             print(
-                f"{nombre}: {len(resultados)} "
-                "resultados leídos"
+                f"LF J{partido.get('j')}: "
+                f"{partido.get('loc')} "
+                f"{local}-{visitante} "
+                f"{partido.get('vis')} "
+                f"[{partido['fuente_resultado']}]"
             )
-    
-            cambios += aplicar(
-                partidos,
-                competicion,
-                resultados
-            )
-    
-        except Exception as error:
-            print(
-                f"{nombre}: no se pudo actualizar ({error})",
-                file=sys.stderr
-            )
+
+    except Exception as error:
+        print(
+            f"LF: no se pudo actualizar ({error})",
+            file=sys.stderr
+        )
     
     cambios += aplicar_manual(partidos)
 
