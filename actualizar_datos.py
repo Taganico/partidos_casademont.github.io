@@ -62,6 +62,95 @@ def descargar(url):
     )
     with urllib.request.urlopen(req, timeout=30) as respuesta:
         return respuesta.read().decode("utf-8", "replace")
+def consultar_directo_sofascore():
+    hoy = datetime.now(
+        ZoneInfo("Europe/Madrid")
+    ).strftime("%Y-%m-%d")
+
+    url = (
+        "https://www.sofascore.com/api/v1/"
+        f"sport/basketball/scheduled-events/{hoy}"
+    )
+
+    try:
+        respuesta = descargar(url)
+        datos_sofascore = json.loads(respuesta)
+
+        eventos = datos_sofascore.get("events", [])
+
+        encontrados = []
+
+        for evento in eventos:
+            local = (
+                evento.get("homeTeam", {})
+                .get("name", "")
+            )
+
+            visitante = (
+                evento.get("awayTeam", {})
+                .get("name", "")
+            )
+
+            nombres = (
+                f"{local} {visitante}"
+            ).lower()
+
+            if not any(
+                nombre in nombres
+                for nombre in (
+                    "casademont",
+                    "zaragoza",
+                    "stadium casablanca"
+                )
+            ):
+                continue
+
+            estado = evento.get(
+                "status", {}
+            )
+
+            marcador_local = evento.get(
+                "homeScore", {}
+            ).get("current")
+
+            marcador_visitante = evento.get(
+                "awayScore", {}
+            ).get("current")
+
+            periodo = evento.get(
+                "lastPeriod"
+            )
+
+            partido = {
+                "id": evento.get("id"),
+                "local": local,
+                "visitante": visitante,
+                "estado": estado.get("type"),
+                "descripcion_estado":
+                    estado.get("description"),
+                "local_puntos": marcador_local,
+                "visitante_puntos":
+                    marcador_visitante,
+                "periodo": periodo
+            }
+
+            encontrados.append(partido)
+
+        print(
+            "SOFASCORE DIRECTO:",
+            encontrados
+        )
+
+        return encontrados
+
+    except Exception as error:
+        print(
+            f"SOFASCORE: prueba no disponible "
+            f"({error})",
+            file=sys.stderr
+        )
+
+        return []        
 class FormularioJornadasFEB(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -1953,7 +2042,9 @@ def main():
 
     partidos = datos["partidos"]
     cambios = 0
-
+    
+    directo_sofascore = consultar_directo_sofascore()
+    
     fuentes_directo_flashscore = (
         ("Flashscore ACB", URL_FLASH_ACB, parse_flashscore_directo),
         ("Flashscore LF", URL_FLASH_LF, parse_flashscore_directo),
