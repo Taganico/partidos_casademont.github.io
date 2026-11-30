@@ -2595,9 +2595,36 @@ def main():
             puntos_local = partido_fiba["puntos_local"]
             puntos_visitante = partido_fiba["puntos_visitante"]
 
-            if puntos_local is None or puntos_visitante is None:
-                continue
+        # ESTADO VISUAL FIBA
+        estado_visual = estado_directo_eu(
+            partido_fiba
+        )
 
+        if estado_visual:
+            nuevo_estado = {
+                "tipo": estado_visual.get("tipo"),
+                "texto": estado_visual.get("texto"),
+                "periodo": estado_visual.get("periodo", ""),
+                "reloj": estado_visual.get("reloj", "")
+            }
+
+            if (
+                partido_json.get("estado_visual")
+                != nuevo_estado
+            ):
+                partido_json["estado_visual"] = nuevo_estado
+                cambios += 1
+
+        elif partido_json.get("estado_visual"):
+            partido_json.pop(
+                "estado_visual",
+                None
+            )
+            cambios += 1
+
+              if puntos_local is None or puntos_visitante is None:
+                continue
+            
             # PARTIDO EN DIRECTO
             if partido_fiba["estado"] == "En vivo":
                 nuevo_directo = {
