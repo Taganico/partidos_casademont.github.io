@@ -521,7 +521,7 @@ def descargar_resultados_lf():
         (
             "FEB",
             URL_LF_FEB_2026,
-            _2026
+            parse_lf_feb_2026
         ),
         (
             "EL PAÍS",
