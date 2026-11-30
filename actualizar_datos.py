@@ -1262,56 +1262,56 @@ def main():
                 resultados = parser(texto_web, fuente_lf)
     
             if fuente_lf == "EL PAÍS":
-                    try:
-                        texto_feb = a_texto(
-                            descargar(URL_LF)
-                        )
+                try:
+                    texto_feb = a_texto(
+                    descargar(URL_LF)
+                    )
                 
-                        resultados_feb = parse_lf_feb_respaldo(
-                            texto_feb
-                        )
+                    resultados_feb = parse_lf_feb_respaldo(
+                    texto_feb
+                    )
                 
-                        completados_feb = 0
+                    completados_feb = 0
                 
-                        for dato in resultados:
-                            if dato.get("res") is not None:
-                                continue
+                for dato in resultados:
+                if dato.get("res") is not None:
+                continue
                 
-                            jornada = dato.get("jornada")
-                            bloque = dato.get("bloque", "").lower()
+                    jornada = dato.get("jornada")
+                    bloque = dato.get("bloque", "").lower()
                 
-                            for respaldo in resultados_feb:
-                                bloque_feb = respaldo.get(
-                                    "bloque", ""
-                                ).lower()
+                for respaldo in resultados_feb:
+                    bloque_feb = respaldo.get(
+                        "bloque", ""
+                        ).lower()
                 
-                                if (
-                                    "casademont zaragoza" in bloque
-                                    and
-                                    "casademont zaragoza" in bloque_feb
-                                    and
-                                    respaldo.get("res") is not None
-                                ):
-                                    dato["res"] = respaldo["res"]
-                                    dato["fuente_resultado"] = "FEB"
-                                    completados_feb += 1
-                                    break
+                if (
+                    "casademont zaragoza" in bloque
+                and
+                    "casademont zaragoza" in bloque_feb
+                and
+                    respaldo.get("res") is not None
+                    ):
+                        dato["res"] = respaldo["res"]
+                        dato["fuente_resultado"] = "FEB"
+                        completados_feb += 1
+                break
                 
-                        print(
-                            f"LF: {completados_feb} resultados "
-                            "pendientes completados con FEB"
-                        )
+                print(
+                    f"LF: {completados_feb} resultados "
+                    "pendientes completados con FEB"
+                    )
                 
-                    except Exception as error:
-                        print(
-                            f"LF: respaldo FEB no disponible ({error})",
-                            file=sys.stderr
+                except Exception as error:
+                    print(
+                    f"LF: respaldo FEB no disponible ({error})",
+                    file=sys.stderr
                         )
     
-                    except Exception as error:
-                        print(
-                            f"LF: respaldo Flashscore no disponible ({error})",
-                            file=sys.stderr
+            except Exception as error:
+                    print(
+                    f"LF: respaldo Flashscore no disponible ({error})",
+                    file=sys.stderr
                         )
     
             else:
