@@ -2652,22 +2652,23 @@ def main():
             partido_json.pop("directo", None)
             cambios += 1
 
-            # Partido programado
-            if partido_fiba["estado"] != "Finalizado":
-                continue   
-            # Evitar el 0-0 provisional de FIBA
-            if puntos_local == 0 and puntos_visitante == 0:
-                if partido_json.get("res") == "0-0":
-                    partido_json["res"] = None
-                    partido_json["bal"] = None
-                    partido_json["pr"] = False
-                    cambios += 1
-                    print(
-                        "EU limpiado 0-0: "
-                        f"J{partido_json.get('j')}"
-                    )
-                continue
+        # Partido programado
+        if partido_fiba["estado"] != "Finalizado":
+            pass
 
+        # Evitar el 0-0 provisional de FIBA
+        if puntos_local == 0 and puntos_visitante == 0:
+            if partido_json.get("res") == "0-0":
+                partido_json["res"] = None
+                partido_json["bal"] = None
+                partido_json["pr"] = False
+                cambios += 1
+
+                print(
+                    "EU limpiado 0-0: "
+                    f"J{partido_json.get('j')}"
+                )
+            
             # Partido finalizado
             nuevo_resultado = (
                 f"{puntos_local}-{puntos_visitante}"
