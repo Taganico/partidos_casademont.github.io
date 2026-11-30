@@ -1195,49 +1195,75 @@ def main():
         ("LF", URL_LF, parse_lf, "LF"),
     )
 
-    for nombre, url, parser, competicion in fuentes_resultados:
-        try:
-if nombre == "LF":
-    fuente_lf, texto_web = descargar_lf_multifuente()
-    resultados = parser(texto_web, fuente_lf)
+for nombre, url, parser, competicion in fuentes_resultados:
+    try:
+        if nombre == "LF":
+            fuente_lf, texto_web = descargar_lf_multifuente()
+            resultados = parser(texto_web, fuente_lf)
 
-    if fuente_lf == "EL PAÍS":
-        try:
-            texto_flashscore = a_texto(
-                descargar(URL_LF_FLASHSCORE)
-            )
+            if fuente_lf == "EL PAÍS":
+                try:
+                    texto_flashscore = a_texto(
+                        descargar(URL_LF_FLASHSCORE)
+                    )
 
-            resultados_flashscore = parser(
-                texto_flashscore,
-                "Flashscore"
-            )
+                    resultados_flashscore = parser(
+                        texto_flashscore,
+                        "Flashscore"
+                    )
 
-            flash_por_jornada = {
-                dato.get("jornada"): dato
-                for dato in resultados_flashscore
-                if dato.get("jornada") is not None
-            }
+                    flash_por_jornada = {
+                        dato.get("jornada"): dato
+                        for dato in resultados_flashscore
+                        if dato.get("jornada") is not None
+                    }
 
-            completados_flashscore = 0
+                    completados_flashscore = 0
 
-            for dato in resultados:
-                jornada = dato.get("jornada")
-                respaldo = flash_por_jornada.get(jornada)
+                    for dato in resultados:
+                        jornada = dato.get("jornada")
+                        respaldo = flash_por_jornada.get(jornada)
 
-                if (
-                    dato.get("res") is None
-                    and respaldo
-                    and respaldo.get("res") is not None
-                ):
-                    dato["res"] = respaldo["res"]
-                    dato["fuente_resultado"] = "Flashscore"
-                    completados_flashscore += 1
+                        if (
+                            dato.get("res") is None
+                            and respaldo
+                            and respaldo.get("res") is not None
+                        ):
+                            dato["res"] = respaldo["res"]
+                            dato["fuente_resultado"] = "Flashscore"
+                            completados_flashscore += 1
 
-            print(
-                "LF: "
-                f"{completados_flashscore} resultados pendientes "
-                "completados con Flashscore"
-            )
+                    print(
+                        f"LF: {completados_flashscore} resultados "
+                        "pendientes completados con Flashscore"
+                    )
+
+                except Exception as error:
+                    print(
+                        f"LF: respaldo Flashscore no disponible ({error})",
+                        file=sys.stderr
+                    )
+
+        else:
+            texto_web = a_texto(descargar(url))
+            resultados = parser(texto_web)
+
+        print(
+            f"{nombre}: {len(resultados)} "
+            "resultados leídos"
+        )
+
+        cambios += aplicar(
+            partidos,
+            competicion,
+            resultados
+        )
+
+    except Exception as error:
+        print(
+            f"{nombre}: no se pudo actualizar ({error})",
+            file=sys.stderr
+        )
 
         except Exception as error:
             print(
