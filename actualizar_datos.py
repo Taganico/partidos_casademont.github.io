@@ -1819,19 +1819,6 @@ def aplicar(partidos, competicion, resultados):
 
             puntos_local, puntos_visitante = marcador
 
-            partido["res"] = (
-                f"{puntos_local}-{puntos_visitante}"
-            )
-
-            if partido.get("cond") == "Local":
-                gana = puntos_local > puntos_visitante
-            else:
-                gana = puntos_visitante > puntos_local
-
-            partido["bal"] = (
-                "Victoria" if gana else "Derrota"
-            )
-
             partido["fuente_resultado"] = (
                 coincidencia_valida["fuente"]
             )
@@ -2065,6 +2052,52 @@ def main():
                 else "Derrota"
             )
 
+                        # PROTECCIÓN DE FECHA
+            # La búsqueda de resultados NO modifica la fecha
+            # almacenada en datos.json.
+            #
+            # La fecha de la fuente se utiliza únicamente
+            # para validar que corresponde al mismo partido.
+            fecha_calendario = partido.get("d")
+            fecha_fuente = resultado.get("d")
+
+            if fecha_fuente and fecha_calendario:
+                diferencia_fecha = abs(
+                    (
+                        datetime.strptime(
+                            fecha_fuente,
+                            "%Y-%m-%d"
+                        ).date()
+                        -
+                        datetime.strptime(
+                            fecha_calendario,
+                            "%Y-%m-%d"
+                        ).date()
+                    ).days
+                )
+
+                if diferencia_fecha > 1:
+                    print(
+                        f"LF J{partido.get('j')}: "
+                        f"fecha de fuente rechazada "
+                        f"{fecha_fuente}; "
+                        f"se conserva {fecha_calendario}"
+                    )
+                    continue
+                    
+            partido["res"] = (
+                f"{puntos_local}-{puntos_visitante}"
+            )
+
+            if partido.get("cond") == "Local":
+                gana = puntos_local > puntos_visitante
+            else:
+                gana = puntos_visitante > puntos_local
+
+            partido["bal"] = (
+                "Victoria" if gana else "Derrota"
+            )
+            
             nueva_hora = resultado.get("t")
 
             if nueva_hora:
