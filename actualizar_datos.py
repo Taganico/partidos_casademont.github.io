@@ -2647,8 +2647,6 @@ def main():
                 f"{partido_fiba['visitante']}"
             )
 
-            continue
-
         # Ya no está en directo
         if partido_json.get("directo"):
             partido_json.pop("directo", None)
