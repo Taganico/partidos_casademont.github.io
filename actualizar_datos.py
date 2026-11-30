@@ -262,84 +262,156 @@ def parse_acb(texto):
 
 def parse_lf(texto, fuente="EL PAÍS"):
     """
-    Extrae los partidos de Casademont Zaragoza desde EL PAÍS
-    o desde Flashscore.
+    Extrae un único partido de Casademont Zaragoza por jornada.
 
-    Devuelve la misma estructura utilizada por aplicar():
-    fecha, hora, resultado y bloque del partido.
+    Compatible con:
+    - EL PAÍS como fuente principal.
+    - Flashscore como fuente de respaldo.
+
+    No modifica ACB, FEB ni EuroLeague Women.
     """
-    partidos_lf = []
-
     texto = re.sub(r"\s+", " ", texto).strip()
 
     nombres_casademont = (
         "Casademont Zaragoza Femenino",
         "Casademont Zaragoza",
         "Zaragoza F",
-        "Zaragoza",
     )
 
     meses = {
-        "ene": "01",
-        "feb": "02",
-        "mar": "03",
-        "abr": "04",
-        "may": "05",
-        "jun": "06",
-        "jul": "07",
-        "ago": "08",
-        "sep": "09",
-        "oct": "10",
-        "nov": "11",
-        "dic": "12",
+        "ene": 1,
+        "feb": 2,
+        "mar": 3,
+        "abr": 4,
+        "may": 5,
+        "jun": 6,
+        "jul": 7,
+        "ago": 8,
+        "sep": 9,
+        "oct": 10,
+        "nov": 11,
+        "dic": 12,
     }
 
     patron_jornadas = re.compile(
-        r"\bJornada\s+(\d+)\b"
+        r"\bJornada\s+(\d{1,2})\b"
         r"(.*?)"
-        r"(?=\bJornada\s+\d+\b|$)",
+        r"(?=\bJornada\s+\d{1,2}\b|$)",
         re.IGNORECASE | re.DOTALL
     )
 
+    partidos_por_jornada = {}
+
     for coincidencia_jornada in patron_jornadas.finditer(texto):
-        numero_jornada = int(
-            coincidencia_jornada.group(1)
-        )
-        bloque_jornada = coincidencia_jornada.group(2)
+        numero_jornada = int(coincidencia_jornada.group(1))
 
-        contiene_casademont = any(
-            nombre.lower() in bloque_jornada.lower()
-            for nombre in nombres_casademont
-        )
-
-        if not contiene_casademont:
+        if numero_jornada < 1 or numero_jornada > 30:
             continue
 
-        marcador = None
-        bloque_partido = None
+        bloque_jornada = coincidencia_jornada.group(2)
 
-        for coincidencia_marcador in re.finditer(
-            r"(\d{1,3})\s*-\s*(\d{1,3})",
-            bloque_jornada
-        ):
-            inicio = max(
-                0,
-                coincidencia_marcador.start() - 100
-            )
-            final = min(
-                len(bloque_jornada),
-                coincidencia_marcador.end() + 100
-            )
+        apariciones_casademont = []
 
-            contexto = bloque_jornada[inicio:final]
-
-            if any(
-                nombre.lower() in contexto.lower()
-                for nombre in nombres_casademont
+        for nombre_equipo in nombres_casademont:
+            for coincidencia_equipo in re.finditer(
+                re.escape(nombre_equipo),
+                bloque_jornada,
+                re.IGNORECASE
             ):
-                marcador = coincidencia_marcador
-                bloque_partido = contexto
-                break
+                apariciones_casademont.append(
+                    (
+                        coincidencia_equipo.start(),
+                        coincidencia_equipo.end()
+                    )
+                )
+
+        if not apariciones_casademont:
+            continue
+
+        marcadores = list(
+            re.finditer(
+                r"(?<!\d)"
+                r"(\d{1,3})\s*-\s*(\d{1,3})"
+                r"(?!\d)",
+                bloque_jornada
+            )
+        )
+
+        mejor_marcador = None
+        mejor_aparicion = None
+        mejor_distancia = None
+
+        for marcador in marcadores:
+            centro_marcador = (
+                marcador.start() + marcador.end()
+            ) // 2
+
+            for inicio_equipo, final_equipo in apariciones_casademont:
+                centro_equipo = (
+                    inicio_equipo + final_equipo
+                ) // 2
+
+                distancia = abs(
+                    centro_marcador - centro_equipo
+                )
+
+                if (
+                    mejor_distancia is None
+                    or distancia < mejor_distancia
+                ):
+                    mejor_distancia = distancia
+                    mejor_marcador = marcador
+                    mejor_aparicion = (
+                        inicio_equipo,
+                        final_equipo
+                    )
+
+        if mejor_marcador is not None:
+            inicio_contexto = max(
+                0,
+                min(
+                    mejor_marcador.start(),
+                    mejor_aparicion[0]
+                ) - 140
+            )
+
+            final_contexto = min(
+                len(bloque_jornada),
+                max(
+                    mejor_marcador.end(),
+                    mejor_aparicion[1]
+                ) + 140
+            )
+
+            bloque_partido = bloque_jornada[
+                inicio_contexto:final_contexto
+            ]
+
+            resultado = (
+                int(mejor_marcador.group(1)),
+                int(mejor_marcador.group(2))
+            )
+
+        else:
+            inicio_equipo, final_equipo = (
+                apariciones_casademont[0]
+            )
+
+            inicio_contexto = max(
+                0,
+                inicio_equipo - 180
+            )
+
+            final_contexto = min(
+                len(bloque_jornada),
+                final_equipo + 180
+            )
+
+            bloque_partido = bloque_jornada[
+                inicio_contexto:final_contexto
+            ]
+
+            resultado = None
 
         fecha_iso = None
         hora = "00:00"
@@ -356,24 +428,26 @@ def parse_lf(texto, fuente="EL PAÍS"):
 
         if coincidencia_fecha:
             dia = int(coincidencia_fecha.group(1))
-            mes_texto = coincidencia_fecha.group(2).lower()
-            mes = meses.get(mes_texto[:3])
+            clave_mes = coincidencia_fecha.group(2)[
+                :3
+            ].lower()
+            numero_mes = meses.get(clave_mes)
 
-            if mes:
-                numero_mes = int(mes)
-
+            if numero_mes:
                 if numero_mes >= 9:
                     ano = 2026
                 else:
                     ano = 2027
 
                 fecha_iso = (
-                    f"{ano}-{numero_mes:02d}-{dia:02d}"
+                    f"{ano}-"
+                    f"{numero_mes:02d}-"
+                    f"{dia:02d}"
                 )
 
         coincidencia_hora = re.search(
             r"\b([01]?\d|2[0-3]):([0-5]\d)\b",
-            bloque_jornada
+            bloque_partido
         )
 
         if coincidencia_hora:
@@ -381,46 +455,6 @@ def parse_lf(texto, fuente="EL PAÍS"):
                 f"{int(coincidencia_hora.group(1)):02d}:"
                 f"{coincidencia_hora.group(2)}"
             )
-
-        resultado = None
-
-        if marcador:
-            puntos_local = int(marcador.group(1))
-            puntos_visitante = int(marcador.group(2))
-
-            resultado = (
-                puntos_local,
-                puntos_visitante
-            )
-
-        if not bloque_partido:
-            posicion_casademont = -1
-
-            for nombre in nombres_casademont:
-                posicion_casademont = (
-                    bloque_jornada.lower().find(
-                        nombre.lower()
-                    )
-                )
-
-                if posicion_casademont >= 0:
-                    break
-
-            if posicion_casademont >= 0:
-                inicio = max(
-                    0,
-                    posicion_casademont - 100
-                )
-                final = min(
-                    len(bloque_jornada),
-                    posicion_casademont + 200
-                )
-
-                bloque_partido = bloque_jornada[
-                    inicio:final
-                ]
-            else:
-                bloque_partido = bloque_jornada[:300]
 
         partido = {
             "d": fecha_iso,
@@ -431,14 +465,44 @@ def parse_lf(texto, fuente="EL PAÍS"):
             "fuente": fuente,
         }
 
-        partidos_lf.append(partido)
+        partido_anterior = partidos_por_jornada.get(
+            numero_jornada
+        )
+
+        if partido_anterior is None:
+            partidos_por_jornada[
+                numero_jornada
+            ] = partido
+
+        elif (
+            partido_anterior.get("res") is None
+            and partido.get("res") is not None
+        ):
+            partidos_por_jornada[
+                numero_jornada
+            ] = partido
+
+        elif (
+            partido_anterior.get("d") is None
+            and partido.get("d") is not None
+        ):
+            partidos_por_jornada[
+                numero_jornada
+            ] = partido
+
+    partidos_lf = [
+        partidos_por_jornada[numero_jornada]
+        for numero_jornada in sorted(
+            partidos_por_jornada
+        )
+    ]
 
     print(
-        f"LF: {len(partidos_lf)} partidos de "
-        f"Casademont extraídos desde {fuente}"
+        f"LF: {len(partidos_lf)} partidos únicos "
+        f"de Casademont extraídos desde {fuente}"
     )
 
-    return partidos_lf
+       return partidos_lf
 def parse_clas_acb(texto):
     """Clasificación completa de Liga ACB desde AS."""
     equipos = []
