@@ -2654,8 +2654,7 @@ def main():
 
             # Partido programado
             if partido_fiba["estado"] != "Finalizado":
-                continue
-
+     
             # Evitar el 0-0 provisional de FIBA
             if puntos_local == 0 and puntos_visitante == 0:
                 if partido_json.get("res") == "0-0":
