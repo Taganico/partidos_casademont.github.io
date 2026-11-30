@@ -1261,7 +1261,7 @@ def main():
                 fuente_lf, texto_web = descargar_lf_multifuente()
                 resultados = parser(texto_web, fuente_lf)
     
-               if fuente_lf == "EL PAÍS":
+            if fuente_lf == "EL PAÍS":
                     try:
                         texto_feb = a_texto(
                             descargar(URL_LF)
