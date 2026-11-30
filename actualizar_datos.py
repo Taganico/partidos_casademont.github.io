@@ -2239,6 +2239,7 @@ def estado_directo_eu(partido):
     # =========================
     # FINAL
     # =========================
+    
     if (
         estado_fiba in (
             "final",
@@ -2247,6 +2248,10 @@ def estado_directo_eu(partido):
         )
         and puntos_local is not None
         and puntos_visitante is not None
+        and not (
+            puntos_local == 0
+            and puntos_visitante == 0
+        )
     ):
         return {
             "tipo": "final",
