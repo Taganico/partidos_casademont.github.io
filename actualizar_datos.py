@@ -348,7 +348,11 @@ def parse_flashscore_directo(html):
     inicio = max(0, posicion - 300)
     final = min(len(texto), posicion + 500)
     bloque = texto[inicio:final]
-
+    
+    print(
+        "DEBUG FLASHSCORE BLOQUE:",
+        repr(bloque)
+    )
     # Estados posibles encontrados en el texto.
     bloque_minusculas = bloque.casefold()
 
