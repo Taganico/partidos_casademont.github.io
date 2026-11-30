@@ -2651,40 +2651,70 @@ def main():
         if partido_json.get("directo"):
             partido_json.pop("directo", None)
             cambios += 1
+        # ==================================================
+        # BLINDAJE RESULTADOS FIBA EUROLeague Women
+        # ==================================================
 
-        # Partido programado
-        if partido_fiba["estado"] != "Finalizado":
-            pass
+        es_finalizado = (
+            partido_fiba.get("estado") == "Finalizado"
+        )
 
-        # Evitar el 0-0 provisional de FIBA
-        if puntos_local == 0 and puntos_visitante == 0:
-            if partido_json.get("res") == "0-0":
+        marcador_valido = (
+            puntos_local is not None
+            and puntos_visitante is not None
+            and not (
+                puntos_local == 0
+                and puntos_visitante == 0
+            )
+        )
+
+        # Si FIBA devuelve 0-0, nunca se acepta como resultado.
+        if (
+            puntos_local == 0
+            and puntos_visitante == 0
+        ):
+            if (
+                partido_json.get("res") == "0-0"
+                or partido_json.get("bal") is not None
+            ):
                 partido_json["res"] = None
                 partido_json["bal"] = None
                 partido_json["pr"] = False
                 cambios += 1
 
                 print(
-                    "EU limpiado 0-0: "
+                    "EU: 0-0 provisional rechazado "
                     f"J{partido_json.get('j')}"
                 )
-            
-            # Partido finalizado
+
+        # Solo guardar resultado cuando FIBA confirma
+        # partido finalizado Y existe marcador real.
+        if es_finalizado and marcador_valido:
+
             nuevo_resultado = (
                 f"{puntos_local}-{puntos_visitante}"
             )
 
             if partido_fiba["codigo_local"] == "ZARAG":
-                victoria = puntos_local > puntos_visitante
+                victoria = (
+                    puntos_local > puntos_visitante
+                )
             else:
-                victoria = puntos_visitante > puntos_local
+                victoria = (
+                    puntos_visitante > puntos_local
+                )
 
             nuevo_balance = (
-                "Victoria" if victoria else "Derrota"
+                "Victoria"
+                if victoria
+                else "Derrota"
             )
 
             nueva_prorroga = (
-                partido_fiba["periodo"]
+                partido_fiba.get(
+                    "periodo",
+                    ""
+                )
                 .upper()
                 .startswith("OT")
             )
@@ -2697,7 +2727,6 @@ def main():
                 partido_json["res"] = nuevo_resultado
                 partido_json["bal"] = nuevo_balance
                 partido_json["pr"] = nueva_prorroga
-
                 cambios += 1
 
                 print(
@@ -2708,7 +2737,6 @@ def main():
                     f"{partido_fiba['visitante']} "
                     f"{nuevo_balance}"
                 )
-
 
             
 
