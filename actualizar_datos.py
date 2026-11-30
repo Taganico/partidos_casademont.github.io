@@ -2622,40 +2622,40 @@ def main():
             )
             cambios += 1
 
-            if puntos_local is None or puntos_visitante is None:
-                continue
+        if puntos_local is None or puntos_visitante is None:
+            continue
             
-            # PARTIDO EN DIRECTO
-            if partido_fiba["estado"] == "En vivo":
-                nuevo_directo = {
-                    "activo": True,
-                    "local": partido_fiba["local"],
-                    "visitante": partido_fiba["visitante"],
-                    "puntos_local": puntos_local,
-                    "puntos_visitante": puntos_visitante,
-                    "periodo": partido_fiba.get("periodo", ""),
-                    "reloj": partido_fiba.get("reloj", "")
-                }
+        # PARTIDO EN DIRECTO
+        if partido_fiba["estado"] == "En vivo":
+            nuevo_directo = {
+                "activo": True,
+                "local": partido_fiba["local"],
+                "visitante": partido_fiba["visitante"],
+                "puntos_local": puntos_local,
+                "puntos_visitante": puntos_visitante,
+                "periodo": partido_fiba.get("periodo", ""),
+                "reloj": partido_fiba.get("reloj", "")
+            }
 
-                if partido_json.get("directo") != nuevo_directo:
-                    partido_json["directo"] = nuevo_directo
-                    cambios += 1
-
-                    print(
-                        "EU EN DIRECTO: "
-                        f"{partido_fiba['periodo']} "
-                        f"{partido_fiba['reloj']} "
-                        f"{partido_fiba['local']} "
-                        f"{puntos_local}-{puntos_visitante} "
-                        f"{partido_fiba['visitante']}"
-                    )
-
-                continue
-
-            # Ya no esta en directo
-            if partido_json.get("directo"):
-                partido_json.pop("directo", None)
+            if partido_json.get("directo") != nuevo_directo:
+                partido_json["directo"] = nuevo_directo
                 cambios += 1
+
+            print(
+                "EU EN DIRECTO: "
+                f"{partido_fiba['periodo']} "
+                f"{partido_fiba['reloj']} "
+                f"{partido_fiba['local']} "
+                f"{puntos_local}-{puntos_visitante} "
+                f"{partido_fiba['visitante']}"
+            )
+
+            continue
+
+        # Ya no está en directo
+        if partido_json.get("directo"):
+            partido_json.pop("directo", None)
+            cambios += 1
 
             # Partido programado
             if partido_fiba["estado"] != "Finalizado":
