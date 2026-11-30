@@ -502,7 +502,7 @@ def parse_lf(texto, fuente="EL PAÍS"):
         f"de Casademont extraídos desde {fuente}"
     )
 
-       return partidos_lf
+    return partidos_lf
 def parse_clas_acb(texto):
     """Clasificación completa de Liga ACB desde AS."""
     equipos = []
