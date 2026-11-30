@@ -503,6 +503,67 @@ def parse_lf(texto, fuente="EL PAÍS"):
     )
 
     return partidos_lf
+
+def parse_lf_feb_respaldo(texto):
+    """
+    Extrae de FEB los resultados de Casademont Zaragoza
+    de la jornada que FEB muestra actualmente.
+    """
+    resultados_feb = []
+
+    texto = re.sub(r"\s+", " ", texto).strip()
+
+    patron_partidos = re.compile(
+        r"D[ií]a:\s*(\d{2}/\d{2}/\d{4})"
+        r"\s*/\s*Hora:\s*(\d{1,2}:\d{2})"
+        r"(.*?)"
+        r"(?=D[ií]a:\s*\d{2}/\d{2}/\d{4}"
+        r"\s*/\s*Hora:|$)",
+        re.IGNORECASE | re.DOTALL
+    )
+
+    for coincidencia in patron_partidos.finditer(texto):
+        fecha_feb = coincidencia.group(1)
+        hora_feb = coincidencia.group(2)
+        bloque = coincidencia.group(3)
+
+        if "casademont zaragoza" not in bloque.lower():
+            continue
+
+        marcador = re.search(
+            r"(?<!\d)"
+            r"(\d{1,3})\s*-\s*(\d{1,3})"
+            r"(?!\d)",
+            bloque
+        )
+
+        if marcador is None:
+            continue
+
+        puntos_local = int(marcador.group(1))
+        puntos_visitante = int(marcador.group(2))
+
+        dia, mes, ano = fecha_feb.split("/")
+
+        partido = {
+            "d": f"{ano}-{mes}-{dia}",
+            "t": hora_feb,
+            "res": (
+                puntos_local,
+                puntos_visitante
+            ),
+            "bloque": bloque,
+            "fuente": "FEB",
+        }
+
+        resultados_feb.append(partido)
+
+    print(
+        f"LF: {len(resultados_feb)} resultados "
+        "de Casademont encontrados en FEB"
+    )
+
+    return resultados_feb
 def parse_clas_acb(texto):
     """Clasificación completa de Liga ACB desde AS."""
     equipos = []
@@ -1200,41 +1261,51 @@ def main():
                 fuente_lf, texto_web = descargar_lf_multifuente()
                 resultados = parser(texto_web, fuente_lf)
     
-                if fuente_lf == "EL PAÍS":
+               if fuente_lf == "EL PAÍS":
                     try:
-                        texto_flashscore = a_texto(
-                            descargar(URL_LF_FLASHSCORE)
+                        texto_feb = a_texto(
+                            descargar(URL_LF)
                         )
-    
-                        resultados_flashscore = parser(
-                            texto_flashscore,
-                            "Flashscore"
+                
+                        resultados_feb = parse_lf_feb_respaldo(
+                            texto_feb
                         )
-    
-                        flash_por_jornada = {
-                            dato.get("jornada"): dato
-                            for dato in resultados_flashscore
-                            if dato.get("jornada") is not None
-                        }
-    
-                        completados_flashscore = 0
-    
+                
+                        completados_feb = 0
+                
                         for dato in resultados:
+                            if dato.get("res") is not None:
+                                continue
+                
                             jornada = dato.get("jornada")
-                            respaldo = flash_por_jornada.get(jornada)
-    
-                            if (
-                                dato.get("res") is None
-                                and respaldo
-                                and respaldo.get("res") is not None
-                            ):
-                                dato["res"] = respaldo["res"]
-                                dato["fuente_resultado"] = "Flashscore"
-                                completados_flashscore += 1
-    
+                            bloque = dato.get("bloque", "").lower()
+                
+                            for respaldo in resultados_feb:
+                                bloque_feb = respaldo.get(
+                                    "bloque", ""
+                                ).lower()
+                
+                                if (
+                                    "casademont zaragoza" in bloque
+                                    and
+                                    "casademont zaragoza" in bloque_feb
+                                    and
+                                    respaldo.get("res") is not None
+                                ):
+                                    dato["res"] = respaldo["res"]
+                                    dato["fuente_resultado"] = "FEB"
+                                    completados_feb += 1
+                                    break
+                
                         print(
-                            f"LF: {completados_flashscore} resultados "
-                            "pendientes completados con Flashscore"
+                            f"LF: {completados_feb} resultados "
+                            "pendientes completados con FEB"
+                        )
+                
+                    except Exception as error:
+                        print(
+                            f"LF: respaldo FEB no disponible ({error})",
+                            file=sys.stderr
                         )
     
                     except Exception as error:
