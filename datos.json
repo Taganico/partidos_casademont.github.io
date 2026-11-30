@@ -306,8 +306,8 @@
    "riv": "Kibirkstis-MRU",
    "c": "EU",
    "j": 6,
-   "res": "0-0",
-   "bal": "Derrota",
+   "res": null,
+   "bal": null,
    "pr": false
   },
   {
