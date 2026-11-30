@@ -307,29 +307,172 @@ def buscar_directo_en_fuentes(fuentes):
             )
 
     return None
+
 def parse_flashscore_directo(html):
     """
-    Primer filtro para Flashscore.
-    Comprueba que la página contiene información de Zaragoza.
-    Todavía no modifica datos.json.
+    Prueba aislada de directo desde Flashscore.
+
+    Devuelve marcador, estado, periodo y reloj cuando puede
+    identificarlos con suficiente seguridad.
+
+    No modifica datos.json.
     """
+
     texto = a_texto(html)
 
     nombres_zaragoza = (
         "Casademont Zaragoza",
         "Basket Zaragoza",
         "Zaragoza F",
-        "Zaragoza"
+        "Stadium Casablanca"
     )
 
-    if not any(nombre.lower() in texto.lower() for nombre in nombres_zaragoza):
+    nombre_detectado = next(
+        (
+            nombre
+            for nombre in nombres_zaragoza
+            if nombre.casefold() in texto.casefold()
+        ),
+        None
+    )
+
+    if nombre_detectado is None:
         return None
 
-    return {
-        "estado": "detectado",
+    # Extraer una zona limitada alrededor de Zaragoza.
+    # Así evitamos utilizar otro marcador de la página.
+    posicion = texto.casefold().find(
+        nombre_detectado.casefold()
+    )
+
+    inicio = max(0, posicion - 300)
+    final = min(len(texto), posicion + 500)
+    bloque = texto[inicio:final]
+
+    # Estados posibles encontrados en el texto.
+    bloque_minusculas = bloque.casefold()
+
+    if any(
+        estado in bloque_minusculas
+        for estado in (
+            "finalizado",
+            "final",
+            "finished",
+            "after overtime"
+        )
+    ):
+        estado = "finalizado"
+
+    elif any(
+        estado in bloque_minusculas
+        for estado in (
+            "en directo",
+            "live",
+            "in progress",
+            "1er cuarto",
+            "2º cuarto",
+            "3er cuarto",
+            "4º cuarto",
+            "q1",
+            "q2",
+            "q3",
+            "q4"
+        )
+    ):
+        estado = "directo"
+
+    else:
+        estado = "detectado"
+
+    # Periodo del partido.
+    periodo = None
+
+    patrones_periodo = (
+        (r"\bQ1\b|1(?:er|º|\.?)\s*cuarto", "Q1"),
+        (r"\bQ2\b|2(?:º|\.?)\s*cuarto", "Q2"),
+        (r"\bQ3\b|3(?:er|º|\.?)\s*cuarto", "Q3"),
+        (r"\bQ4\b|4(?:º|\.?)\s*cuarto", "Q4"),
+        (r"\bOT\b|pr[oó]rroga", "PRÓRROGA")
+    )
+
+    for patron, nombre_periodo in patrones_periodo:
+        if re.search(
+            patron,
+            bloque,
+            re.IGNORECASE
+        ):
+            periodo = nombre_periodo
+            break
+
+    # Reloj del periodo, por ejemplo 06:24.
+    reloj_encontrado = re.search(
+        r"(?<!\d)([0-9]|10):[0-5][0-9](?!\d)",
+        bloque
+    )
+
+    reloj = (
+        reloj_encontrado.group(0)
+        if reloj_encontrado
+        else None
+    )
+
+    # Marcador con separador explícito:
+    # 52-47, 52 - 47, 52:47.
+    marcadores = re.findall(
+        r"(?<!\d)(\d{1,3})\s*[-:]\s*(\d{1,3})(?!\d)",
+        bloque
+    )
+
+    marcadores_validos = []
+
+    for puntos_local, puntos_visitante in marcadores:
+        puntos_local = int(puntos_local)
+        puntos_visitante = int(puntos_visitante)
+
+        if (
+   ocal <= 250
+            and 0 <= puntos_visitante <= 250
+            and not (
+                puntos_local == 0
+                and puntos_visitante == 0
+            )
+        ):
+            marcador = (
+                puntos_local,
+                puntos_visitante
+            )
+
+            if marcador not in marcadores_validos:
+                marcadores_validos.append(marcador)
+
+    # Por seguridad, solo aceptar el marcador si hay
+    # exactamente uno en la zona del partido.
+    if len(marcadores_validos) == 1:
+        puntos_local, puntos_visitante = (
+            marcadores_validos[0]
+        )
+    else:
+        puntos_local = None
+        puntos_visitante = None
+
+    resultado = {
+        "estado": estado,
         "equipo": "Casademont Zaragoza",
+        "nombre_detectado": nombre_detectado,
+        "puntos_local": puntos_local,
+        "puntos_visitante": puntos_visitante,
+        "periodo": periodo,
+        "reloj": reloj,
         "texto_encontrado": True
     }
+
+    print(
+        "FLASHSCORE DIRECTO:",
+        resultado
+    )
+
+    return resultado
+
 def a_texto(html):
     html = re.sub(
         r"(?is)<(script|style).*?</\1>",
