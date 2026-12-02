@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Buscar competiciones Basketball API
+      - name: Probar ACB Zaragoza
         env:
           BASKETBALL_API_KEY: ${{ secrets.BASKETBALL_API_KEY }}
         run: |
@@ -27,7 +27,8 @@ jobs:
           import os, json, urllib.request
 
           key = os.environ["BASKETBALL_API_KEY"]
-          url = "https://api.basketballapi.net/v1/competitions"
+
+          url = "https://api.basketballapi.net/v1/results/yesterday?competition=cp_935A4W5H"
 
           req = urllib.request.Request(
               url,
@@ -41,44 +42,7 @@ jobs:
               with urllib.request.urlopen(req, timeout=20) as r:
                   datos = json.loads(r.read().decode("utf-8"))
 
-              competiciones = datos.get("data", [])
+              partidos = datos.get("data", [])
 
-              print("COMPETICIONES RECIBIDAS:", len(competiciones))
-              print("=== COMPETICIONES DE INTERES ===")
-
-              for c in competiciones:
-                  nombre = c.get("name", "")
-                  texto = nombre.casefold()
-                  pais = str(c.get("country", "")).casefold()
-                  genero = str(c.get("gender", "")).casefold()
-
-                  if (
-                      "acb" in texto
-                      or "euroleague" in texto
-                      or "women" in texto
-                      or "femen" in texto
-                      or pais == "es"
-                  ):
-                      print(json.dumps({
-                          "id": c.get("id"),
-                          "nombre": nombre,
-                          "pais": c.get("country"),
-                          "genero": c.get("gender"),
-                          "temporada_final": c.get("last_season"),
-                          "detalle": c.get("detail")
-                      }, ensure_ascii=False))
-
-          except Exception as e:
-              print("ERROR BASKETBALL API:", repr(e))
-          '
-
-      - run: python actualizar_datos.py
-
-      - name: Guardar cambios
-        run: |
-          git config user.name "actualizador"
-          git config user.email "actions@users.noreply.github.com"
-          git add datos.json clasificacion.json
-          git diff --cached --quiet || git commit -m "Actualizar resultados"
-          git pull --rebase origin main
-          git push origin main
+              print("=== ACB ===")
+              print
