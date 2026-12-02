@@ -23,38 +23,40 @@ jobs:
         env:
           BASKETBALL_API_KEY: ${{ secrets.BASKETBALL_API_KEY }}
         run: |
-          python - <<'PY'
-          import os
-          import json
-          import urllib.request
-          import urllib.parse
-          from datetime import datetime, timedelta, timezone
-
+          python -c '
+          import os, json, urllib.request
           key = os.environ["BASKETBALL_API_KEY"]
+          url = "https://api.basketballapi.net/v1/results/yesterday"
+          req = urllib.request.Request(
+              url,
+              headers={
+                  "Authorization": "Bearer " + key,
+                  "Accept": "application/json"
+              }
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  datos = json.loads(r.read().decode("utf-8"))
+              partidos = datos.get("data", [])
+              print("BASKETBALL API OK")
+              print("PARTIDOS RECIBIDOS:", len(partidos))
+              for p in partidos:
+                  local = p.get("home", {}).get("name", "")
+                  visitante = p.get("away", {}).get("name", "")
+                  texto = (local + " " + visitante).casefold()
+                  if "zaragoza" in texto or "casademont" in texto:
+                      print("ZARAGOZA ENCONTRADO:", json.dumps(p, ensure_ascii=False))
+          except Exception as e:
+              print("ERROR BASKETBALL API:", repr(e))
+          '
 
-          headers = {
-              "Authorization": "Bearer " + key,
-              "Accept": "application/json"
-          }
+      - run: python actualizar_datos.py
 
-          urls = [
-              "https://api.basketballapi.net/v1/results/yesterday",
-          ]
-
-          print("=== PRUEBA BASKETBALL API ===")
-
-          for url in urls:
-              try:
-                  req = urllib.request.Request(url, headers=headers)
-
-                  with urllib.request.urlopen(req, timeout=20) as r:
-                      datos = json.loads(r.read().decode("utf-8"))
-
-                  partidos = datos.get("data", [])
-
-                  print("Partidos recibidos:", len(partidos))
-
-                  encontrados = []
-
-                  for p in partidos:
-                      local = p.get("home", {}).get
+      - name: Guardar cambios
+        run: |
+          git config user.name "actualizador"
+          git config user.email "actions@users.noreply.github.com"
+          git add datos.json clasificacion.json
+          git diff --cached --quiet || git commit -m "Actualizar resultados"
+          git pull --rebase origin main
+          git push origin main
