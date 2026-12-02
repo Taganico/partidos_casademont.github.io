@@ -1,5 +1,5 @@
 {
- "actualizado": "02/12/2026 17:56",
+ "actualizado": "02/12/2026 20:47",
  "posiciones": [
   [
    "Liga ACB",
@@ -306,9 +306,15 @@
    "riv": "Kibirkstis-MRU",
    "c": "EU",
    "j": 6,
-   "res": null,
-   "bal": null,
-   "pr": false
+   "res": "79-84",
+   "bal": "Victoria",
+   "pr": false,
+   "estado_visual": {
+    "tipo": "final",
+    "texto": "✅ FINAL",
+    "periodo": null,
+    "reloj": null
+   }
   },
   {
    "d": "2026-12-05",
