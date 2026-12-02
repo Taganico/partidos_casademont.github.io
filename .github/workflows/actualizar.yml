@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Probar Basketball API Zaragoza
+      - name: Buscar competiciones Basketball API
         env:
           BASKETBALL_API_KEY: ${{ secrets.BASKETBALL_API_KEY }}
         run: |
@@ -27,59 +27,49 @@ jobs:
           import os, json, urllib.request
 
           key = os.environ["BASKETBALL_API_KEY"]
+          url = "https://api.basketballapi.net/v1/competitions"
 
-          urls = [
-              "https://api.basketballapi.net/v1/results/yesterday",
-              "https://api.basketballapi.net/v1/results/today",
-              "https://api.basketballapi.net/v1/results/tomorrow"
-          ]
+          req = urllib.request.Request(
+              url,
+              headers={
+                  "Authorization": "Bearer " + key,
+                  "Accept": "application/json"
+              }
+          )
 
-          headers = {
-              "Authorization": "Bearer " + key,
-              "Accept": "application/json"
-          }
+          try:
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  datos = json.loads(r.read().decode("utf-8"))
 
-          encontrados = []
+              competiciones = datos.get("data", [])
 
-          for url in urls:
-              print("CONSULTANDO:", url)
+              print("COMPETICIONES RECIBIDAS:", len(competiciones))
+              print("=== COMPETICIONES DE INTERES ===")
 
-              try:
-                  req = urllib.request.Request(url, headers=headers)
+              for c in competiciones:
+                  nombre = c.get("name", "")
+                  texto = nombre.casefold()
+                  pais = str(c.get("country", "")).casefold()
+                  genero = str(c.get("gender", "")).casefold()
 
-                  with urllib.request.urlopen(req, timeout=20) as r:
-                      datos = json.loads(r.read().decode("utf-8"))
+                  if (
+                      "acb" in texto
+                      or "euroleague" in texto
+                      or "women" in texto
+                      or "femen" in texto
+                      or pais == "es"
+                  ):
+                      print(json.dumps({
+                          "id": c.get("id"),
+                          "nombre": nombre,
+                          "pais": c.get("country"),
+                          "genero": c.get("gender"),
+                          "temporada_final": c.get("last_season"),
+                          "detalle": c.get("detail")
+                      }, ensure_ascii=False))
 
-                  partidos = datos.get("data", [])
-                  print("PARTIDOS:", len(partidos))
-
-                  for p in partidos:
-                      local = p.get("home", {}).get("name", "")
-                      visitante = p.get("away", {}).get("name", "")
-                      texto = (local + " " + visitante).casefold()
-
-                      if "zaragoza" in texto or "casademont" in texto:
-                          encontrados.append(p)
-
-              except Exception as e:
-                  print("ERROR:", url, repr(e))
-
-          print("=== ZARAGOZA ENCONTRADOS ===")
-
-          if encontrados:
-              for p in encontrados:
-                  print(json.dumps({
-                      "id": p.get("id"),
-                      "competicion": p.get("competition", {}).get("name"),
-                      "estado": p.get("status"),
-                      "local": p.get("home", {}).get("name"),
-                      "visitante": p.get("away", {}).get("name"),
-                      "puntos_local": p.get("home_score"),
-                      "puntos_visitante": p.get("away_score"),
-                      "inicio": p.get("tip_off")
-                  }, ensure_ascii=False))
-          else:
-              print("NINGUN ZARAGOZA ENCONTRADO")
+          except Exception as e:
+              print("ERROR BASKETBALL API:", repr(e))
           '
 
       - run: python actualizar_datos.py
