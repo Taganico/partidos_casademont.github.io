@@ -1,19 +1,60 @@
 name: Actualizar resultados
+
 on:
   schedule:
-    - cron: "*/10 * * * *"   
+    - cron: "*/10 * * * *"
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   actualizar:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Probar evento Sofascore
+        run: |
+          python - <<'PY'
+          import urllib.request
+          import json
+
+          url = "https://www.sofascore.com/api/v1/event/17227057"
+
+          req = urllib.request.Request(
+              url,
+              headers={
+                  "User-Agent": "Mozilla/5.0",
+                  "Accept": "application/json"
+              }
+          )
+
+          try:
+              with urllib.request.urlopen(req, timeout=15) as r:
+                  datos = json.loads(r.read().decode("utf-8"))
+
+              evento = datos.get("event", datos)
+
+              print("=== SOFASCORE EVENTO 17227057 ===")
+              print("LOCAL:", evento.get("homeTeam", {}).get("name"))
+              print("VISITANTE:", evento.get("awayTeam", {}).get("name"))
+              print("ESTADO:", evento.get("status"))
+              print("MARCADOR LOCAL:", evento.get("homeScore"))
+              print("MARCADOR VISITANTE:", evento.get("awayScore"))
+              print("PERIODO:", evento.get("lastPeriod"))
+
+          except Exception as e:
+              print("ERROR SOFASCORE EVENTO:", repr(e))
+          PY
+
       - run: python actualizar_datos.py
+
       - name: Guardar cambios
         run: |
           git config user.name "actualizador"
