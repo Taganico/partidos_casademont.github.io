@@ -2386,12 +2386,10 @@ def main():
 # 3. Flashscore
 # ============================================================
 
-partidos = datos["partidos"]
-cambios = 0
-directo_sportsapi = consultar_directo_sportsapi()
+    directo_sportsapi = consultar_directo_sportsapi()
 
-directo_sofascore = None
-directo_prueba = None
+    directo_sofascore = None
+    directo_prueba = None
 
 if directo_sportsapi:
     directo_prueba = directo_sportsapi
