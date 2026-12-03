@@ -35,7 +35,10 @@ jobs:
           print('CASADEMONT EN DIRECTO:',len(encontrados));
           [print('CASADEMONT:',json.dumps(p,ensure_ascii=False)) for p in encontrados]"
 
-      - run: python actualizar_datos.py
+         - name: Ejecutar actualizar_datos.py
+        env:
+          SPORTS_API_KEY: ${{ secrets.SPORTS_API_KEY }}
+        run: python actualizar_datos.py
 
       - name: Guardar cambios
         run: |
