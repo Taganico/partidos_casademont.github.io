@@ -2378,38 +2378,37 @@ def main():
     partidos = datos["partidos"]
     cambios = 0
     
-# ============================================================
-# MARCADOR EN DIRECTO
-# Prioridad:
-# 1. SportsAPI
-# 2. Sofascore
-# 3. Flashscore
-# ============================================================
+    # ============================================================
+    # MARCADOR EN DIRECTO
+    # Prioridad:
+    # 1. SportsAPI
+    # 2. Sofascore
+    # 3. Flashscore
+    # ============================================================
 
     directo_sportsapi = consultar_directo_sportsapi()
-
     directo_sofascore = None
     directo_prueba = None
 
-if directo_sportsapi:
-    directo_prueba = directo_sportsapi
-else:
-    directo_sofascore = consultar_directo_sofascore()
-
-    if directo_sofascore:
-        directo_prueba = directo_sofascore
+    if directo_sportsapi:
+        directo_prueba = directo_sportsapi
     else:
-        fuentes_directo_flashscore = (
-            ("flashscore ACB", URL_FLASH_ACB, parse_flashscore_directo),
-            ("flashscore LF", URL_FLASH_LF, parse_flashscore_directo),
-            ("flashscore EU", URL_FLASH_EU, parse_flashscore_directo),
-        )
+        directo_sofascore = consultar_directo_sofascore()
 
-        directo_prueba = buscar_directo_en_fuentes(
-            fuentes_directo_flashscore
-        )
+        if directo_sofascore:
+            directo_prueba = directo_sofascore
+        else:
+            fuentes_directo_flashscore = (
+                ("flashscore ACB", URL_FLASH_ACB, parse_flashscore_directo),
+                ("flashscore LF", URL_FLASH_LF, parse_flashscore_directo),
+                ("flashscore EU", URL_FLASH_EU, parse_flashscore_directo),
+            )
 
-print(f"PRUEBA DIRECTO: {directo_prueba}")
+            directo_prueba = buscar_directo_en_fuentes(
+                fuentes_directo_flashscore
+            )
+
+    print(f"PRUEBA DIRECTO: {directo_prueba}"))
         
     # =====================================================
     # ACB
