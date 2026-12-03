@@ -32,10 +32,9 @@ jobs:
           ids={300284,300862};
           encontrados=[p for p in partidos if p.get('home',{}).get('id') in ids or p.get('away',{}).get('id') in ids];
           print('PARTIDOS EN DIRECTO:',len(partidos));
-          print('CASADEMONT EN DIRECTO:',len(encontrados));
-          [print('CASADEMONT:',json.dumps(p,ensure_ascii=False)) for p in encontrados]"
+          print('CASADEMONT EN DIRECTO:',len(encontrados))"
 
-         - name: Ejecutar actualizar_datos.py
+      - name: Ejecutar actualizar_datos.py
         env:
           SPORTS_API_KEY: ${{ secrets.SPORTS_API_KEY }}
         run: python actualizar_datos.py
