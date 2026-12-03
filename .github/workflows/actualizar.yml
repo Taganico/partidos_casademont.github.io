@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Probar SportsAPI directo
+      - name: Buscar Zaragoza en SportsAPI
         env:
           SPORTS_API_KEY: ${{ secrets.SPORTS_API_KEY }}
         run: >
@@ -28,8 +28,12 @@ jobs:
           url='https://api.sportsapi.app/v2/livescores?sport=basketball';
           req=urllib.request.Request(url,headers={'Authorization':'Bearer '+key,'Accept':'application/json'});
           datos=json.loads(urllib.request.urlopen(req,timeout=20).read().decode('utf-8'));
-          print('SPORTSAPI RESPUESTA:');
-          print(json.dumps(datos,ensure_ascii=False)[:15000])"
+          partidos=datos.get('data',[]);
+          print('PARTIDOS EN DIRECTO:',len(partidos));
+          encontrados=[];
+          [encontrados.append(p) for p in partidos if any(x in ((p.get('home',{}).get('name','')+' '+p.get('away',{}).get('name','')).casefold()) for x in ['zaragoza','casademont','basket zaragoza'])];
+          print('ZARAGOZA EN DIRECTO:',len(encontrados));
+          [print('>>>',p.get('home',{}).get('name'),'|',p.get('homeScore',{}).get('current'),'-',p.get('awayScore',{}).get('current'),'|',p.get('away',{}).get('name'),'|',p.get('status',{}).get('description'),'|',p.get('league',{}).get('name'),'| ID:',p.get('id')) for p in encontrados]"
 
       - run: python actualizar_datos.py
 
