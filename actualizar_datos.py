@@ -2416,31 +2416,31 @@ print(f"PRUEBA DIRECTO: {directo_prueba}")
     # Fuente oficial ACB
     # =====================================================
 
-    try:
-        texto_web = a_texto(
-            descargar(URL_ACB)
-        )
+try:
+    texto_web = a_texto(
+        descargar(URL_ACB)
+    )
 
-        resultados_acb = parse_acb(
-            texto_web
-        )
+    resultados_acb = parse_acb(
+        texto_web
+    )
 
-        print(
-            f"ACB: {len(resultados_acb)} "
-            "resultados leídos"
-        )
+    print(
+        f"ACB: {len(resultados_acb)} "
+        "resultados leídos"
+    )
 
-        cambios += aplicar(
-            partidos,
-            "ACB",
-            resultados_acb
-        )
+    cambios += aplicar(
+        partidos,
+        "ACB",
+        resultados_acb
+    )
 
-    except Exception as error:
-        print(
-            f"ACB: no se pudo actualizar ({error})",
-            file=sys.stderr
-        )
+except Exception as error:
+    print(
+        f"ACB: no se pudo actualizar ({error})",
+        file=sys.stderr
+    )
 
 
     # =====================================================
