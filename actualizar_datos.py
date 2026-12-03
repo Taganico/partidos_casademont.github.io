@@ -2408,7 +2408,7 @@ def main():
                 fuentes_directo_flashscore
             )
 
-    print(f"PRUEBA DIRECTO: {directo_prueba}"))
+    print(f"PRUEBA DIRECTO: {directo_prueba}")
         
     # =====================================================
     # ACB
