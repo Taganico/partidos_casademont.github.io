@@ -2,6 +2,7 @@ import urllib.parse
 from html.parser import HTMLParser
 #!/usr/bin/env python3
 """Actualiza resultados y clasificaciones del Casademont Zaragoza."""
+import os
 
 import argparse
 import json
@@ -62,6 +63,72 @@ def descargar(url):
     )
     with urllib.request.urlopen(req, timeout=30) as respuesta:
         return respuesta.read().decode("utf-8", "replace")
+def consultar_directo_sportsapi():
+    key = os.environ.get("SPORTS_API_KEY")
+
+    if not key:
+        print("SPORTSAPI: falta SPORTS_API_KEY")
+        return None
+
+    url = "https://api.sportsapi.app/v2/livescores?sport=basketball"
+
+    req = urllib.request.Request(
+        url,
+        headers={
+            "Authorization": "Bearer " + key,
+            "Accept": "application/json",
+        },
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=20) as respuesta:
+            datos = json.loads(
+                respuesta.read().decode("utf-8")
+            )
+    except Exception as e:
+        print("SPORTSAPI ERROR:", repr(e))
+        return None
+
+    ids_casademont = {
+        300284,  # Casademont Zaragoza
+        300862,  # Casademont Zaragoza Femenino
+    }
+
+    for partido in datos.get("data", []):
+        local = partido.get("home", {})
+        visitante = partido.get("away", {})
+
+        if (
+            local.get("id") not in ids_casademont
+            and visitante.get("id") not in ids_casademont
+        ):
+            continue
+
+        marcador_local = partido.get("homeScore", {}).get("current")
+        marcador_visitante = partido.get("awayScore", {}).get("current")
+
+        if marcador_local is None or marcador_visitante is None:
+            continue
+
+        resultado = {
+            "estado": "directo",
+            "equipo": "Casademont Zaragoza",
+            "local": local.get("name"),
+            "visitante": visitante.get("name"),
+            "puntos_local": marcador_local,
+            "puntos_visitante": marcador_visitante,
+            "periodo": partido.get("period"),
+            "reloj": partido.get("clock"),
+            "id_partido": partido.get("id"),
+            "fuente": "SportsAPI",
+        }
+
+        print("SPORTSAPI DIRECTO:", resultado)
+        return resultado
+
+    print("SPORTSAPI DIRECTO: no hay partido de Casademont")
+    return None
+
 def consultar_directo_sofascore():
     hoy = datetime.now(
         ZoneInfo("Europe/Madrid")
@@ -2311,19 +2378,38 @@ def main():
     partidos = datos["partidos"]
     cambios = 0
     
+# ============================================================
+# MARCADOR EN DIRECTO
+# Prioridad:
+# 1. SportsAPI
+# 2. Sofascore
+# 3. Flashscore
+# ============================================================
+
+directo_sportsapi = consultar_directo_sportsapi()
+
+directo_sofascore = None
+directo_prueba = None
+
+if directo_sportsapi:
+    directo_prueba = directo_sportsapi
+else:
     directo_sofascore = consultar_directo_sofascore()
-    
-    fuentes_directo_flashscore = (
-        ("Flashscore ACB", URL_FLASH_ACB, parse_flashscore_directo),
-        ("Flashscore LF", URL_FLASH_LF, parse_flashscore_directo),
-        ("Flashscore EU", URL_FLASH_EU, parse_flashscore_directo),
-    )
 
-    directo_prueba = buscar_directo_en_fuentes(
-        fuentes_directo_flashscore
-    )
+    if directo_sofascore:
+        directo_prueba = directo_sofascore
+    else:
+        fuentes_directo_flashscore = (
+            ("flashscore ACB", URL_FLASH_ACB, parse_flashscore_directo),
+            ("flashscore LF", URL_FLASH_LF, parse_flashscore_directo),
+            ("flashscore EU", URL_FLASH_EU, parse_flashscore_directo),
+        )
 
-    print(f"PRUEBA DIRECTO: {directo_prueba}")
+        directo_prueba = buscar_directo_en_fuentes(
+            fuentes_directo_flashscore
+        )
+
+print(f"PRUEBA DIRECTO: {directo_prueba}")
         
     # =====================================================
     # ACB
