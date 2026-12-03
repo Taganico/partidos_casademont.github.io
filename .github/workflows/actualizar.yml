@@ -19,18 +19,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Buscar equipos Zaragoza SportsAPI
+      - name: Buscar Zaragoza femenino SportsAPI
         env:
           SPORTS_API_KEY: ${{ secrets.SPORTS_API_KEY }}
         run: >
           python -c "import os,json,urllib.request,urllib.parse;
           key=os.environ['SPORTS_API_KEY'];
-          q=urllib.parse.quote('Zaragoza');
+          q=urllib.parse.quote('Casademont Zaragoza');
           url='https://api.sportsapi.app/v2/search?q='+q;
           req=urllib.request.Request(url,headers={'Authorization':'Bearer '+key,'Accept':'application/json'});
           datos=json.loads(urllib.request.urlopen(req,timeout=20).read().decode('utf-8'));
-          print('=== BUSQUEDA ZARAGOZA ===');
-          print(json.dumps(datos,ensure_ascii=False)[:20000])"
+          resultados=datos.get('data',[]);
+          print('RESULTADOS:',len(resultados));
+          [print('>>> TIPO:',x.get('type'),'| ID:',x.get('id'),'| NOMBRE:',x.get('name'),'| DEPORTE:',x.get('sport'),'| GENERO:',x.get('gender'),'| PAIS:',x.get('country',{}).get('name')) for x in resultados if x.get('type')=='team' and x.get('sport')=='basketball']"
 
       - name: Probar SportsAPI directo
         env:
@@ -43,18 +44,4 @@ jobs:
           datos=json.loads(urllib.request.urlopen(req,timeout=20).read().decode('utf-8'));
           partidos=datos.get('data',[]);
           encontrados=[];
-          [encontrados.append(p) for p in partidos if 'zaragoza' in ((p.get('home',{}).get('name','')+' '+p.get('away',{}).get('name','')).casefold()) or 'casademont' in ((p.get('home',{}).get('name','')+' '+p.get('away',{}).get('name','')).casefold())];
-          print('PARTIDOS EN DIRECTO:',len(partidos));
-          print('ZARAGOZA EN DIRECTO:',len(encontrados));
-          [print('>>>',json.dumps(p,ensure_ascii=False)) for p in encontrados]"
-
-      - run: python actualizar_datos.py
-
-      - name: Guardar cambios
-        run: |
-          git config user.name "actualizador"
-          git config user.email "actions@users.noreply.github.com"
-          git add datos.json clasificacion.json
-          git diff --cached --quiet || git commit -m "Actualizar resultados"
-          git pull --rebase origin main
-          git push origin main
+         
