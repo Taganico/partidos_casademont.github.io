@@ -1,5 +1,5 @@
 {
- "actualizado": "05/12/2026 17:25",
+ "actualizado": "05/12/2026 18:19",
  "ACB": [
   {
    "pos": 1,
@@ -13,6 +13,16 @@
   },
   {
    "pos": 2,
+   "equipo": "La Laguna Tenerife",
+   "pj": 10,
+   "pg": 8,
+   "pp": 2,
+   "pf": 811,
+   "pc": 731,
+   "dif": 80
+  },
+  {
+   "pos": 3,
    "equipo": "Valencia Basket",
    "pj": 9,
    "pg": 7,
@@ -20,16 +30,6 @@
    "pf": 934,
    "pc": 824,
    "dif": 110
-  },
-  {
-   "pos": 3,
-   "equipo": "La Laguna Tenerife",
-   "pj": 9,
-   "pg": 7,
-   "pp": 2,
-   "pf": 791,
-   "pc": 719,
-   "dif": 72
   },
   {
    "pos": 4,
@@ -174,12 +174,12 @@
   {
    "pos": 18,
    "equipo": "Ilerna Lleida",
-   "pj": 9,
+   "pj": 10,
    "pg": 1,
-   "pp": 8,
-   "pf": 842,
-   "pc": 950,
-   "dif": -108
+   "pp": 9,
+   "pf": 854,
+   "pc": 970,
+   "dif": -116
   }
  ],
  "LF": [
