@@ -1,5 +1,5 @@
 {
- "actualizado": "05/12/2026 18:19",
+ "actualizado": "05/12/2026 19:08",
  "ACB": [
   {
    "pos": 1,
@@ -17,9 +17,9 @@
    "pj": 10,
    "pg": 8,
    "pp": 2,
-   "pf": 811,
-   "pc": 731,
-   "dif": 80
+   "pf": 841,
+   "pc": 756,
+   "dif": 85
   },
   {
    "pos": 3,
@@ -177,9 +177,9 @@
    "pj": 10,
    "pg": 1,
    "pp": 9,
-   "pf": 854,
-   "pc": 970,
-   "dif": -116
+   "pf": 879,
+   "pc": 1000,
+   "dif": -121
   }
  ],
  "LF": [
@@ -195,6 +195,16 @@
   },
   {
    "pos": 2,
+   "equipo": "AZULMARINO MALLORCA PALMA",
+   "pj": 10,
+   "pg": 9,
+   "pp": 1,
+   "pf": 808,
+   "pc": 647,
+   "dif": 161
+  },
+  {
+   "pos": 3,
    "equipo": "VALENCIA B.C.",
    "pj": 9,
    "pg": 8,
@@ -202,16 +212,6 @@
    "pf": 747,
    "pc": 567,
    "dif": 180
-  },
-  {
-   "pos": 3,
-   "equipo": "AZULMARINO MALLORCA PALMA",
-   "pj": 9,
-   "pg": 8,
-   "pp": 1,
-   "pf": 725,
-   "pc": 573,
-   "dif": 152
   },
   {
    "pos": 4,
@@ -315,16 +315,6 @@
   },
   {
    "pos": 14,
-   "equipo": "CELTA FEMXA ZORKA",
-   "pj": 9,
-   "pg": 1,
-   "pp": 8,
-   "pf": 591,
-   "pc": 692,
-   "dif": -101
-  },
-  {
-   "pos": 15,
    "equipo": "DURÁN MAQUINARIA ENSINO",
    "pj": 9,
    "pg": 1,
@@ -332,6 +322,16 @@
    "pf": 552,
    "pc": 728,
    "dif": -176
+  },
+  {
+   "pos": 15,
+   "equipo": "CELTA FEMXA ZORKA",
+   "pj": 10,
+   "pg": 1,
+   "pp": 9,
+   "pf": 665,
+   "pc": 775,
+   "dif": -110
   },
   {
    "pos": 16,
