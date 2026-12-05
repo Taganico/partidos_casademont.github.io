@@ -1,5 +1,5 @@
 {
- "actualizado": "05/12/2026 20:05",
+ "actualizado": "05/12/2026 20:59",
  "ACB": [
   {
    "pos": 1,
@@ -53,6 +53,16 @@
   },
   {
    "pos": 6,
+   "equipo": "Surne Bilbao",
+   "pj": 10,
+   "pg": 6,
+   "pp": 4,
+   "pf": 881,
+   "pc": 884,
+   "dif": -3
+  },
+  {
+   "pos": 7,
    "equipo": "Baskonia",
    "pj": 9,
    "pg": 5,
@@ -62,7 +72,7 @@
    "dif": 57
   },
   {
-   "pos": 7,
+   "pos": 8,
    "equipo": "Unicaja",
    "pj": 9,
    "pg": 5,
@@ -72,7 +82,7 @@
    "dif": 53
   },
   {
-   "pos": 8,
+   "pos": 9,
    "equipo": "Río Breogán",
    "pj": 9,
    "pg": 5,
@@ -82,27 +92,7 @@
    "dif": 19
   },
   {
-   "pos": 9,
-   "equipo": "Surne Bilbao",
-   "pj": 10,
-   "pg": 5,
-   "pp": 5,
-   "pf": 834,
-   "pc": 850,
-   "dif": -16
-  },
-  {
    "pos": 10,
-   "equipo": "Monbus Obradoiro",
-   "pj": 10,
-   "pg": 5,
-   "pp": 5,
-   "pf": 844,
-   "pc": 895,
-   "dif": -51
-  },
-  {
-   "pos": 11,
    "equipo": "UCAM Murcia",
    "pj": 9,
    "pg": 4,
@@ -112,7 +102,7 @@
    "dif": -16
   },
   {
-   "pos": 12,
+   "pos": 11,
    "equipo": "Leyma Coruña",
    "pj": 9,
    "pg": 4,
@@ -120,6 +110,16 @@
    "pf": 853,
    "pc": 910,
    "dif": -57
+  },
+  {
+   "pos": 12,
+   "equipo": "Monbus Obradoiro",
+   "pj": 10,
+   "pg": 4,
+   "pp": 6,
+   "pf": 878,
+   "pc": 942,
+   "dif": -64
   },
   {
    "pos": 13,
@@ -226,15 +226,25 @@
   {
    "pos": 5,
    "equipo": "MIRAI EUSKOTREN",
-   "pj": 9,
-   "pg": 6,
+   "pj": 10,
+   "pg": 7,
    "pp": 3,
-   "pf": 636,
-   "pc": 591,
-   "dif": 45
+   "pf": 708,
+   "pc": 652,
+   "dif": 56
   },
   {
    "pos": 6,
+   "equipo": "BAXI FERROL",
+   "pj": 10,
+   "pg": 6,
+   "pp": 4,
+   "pf": 732,
+   "pc": 772,
+   "dif": -40
+  },
+  {
+   "pos": 7,
    "equipo": "IMPULSO 360 ESTEPONA",
    "pj": 9,
    "pg": 5,
@@ -244,7 +254,7 @@
    "dif": -3
   },
   {
-   "pos": 7,
+   "pos": 8,
    "equipo": "CADI LA SEU",
    "pj": 9,
    "pg": 5,
@@ -254,7 +264,7 @@
    "dif": -21
   },
   {
-   "pos": 8,
+   "pos": 9,
    "equipo": "INVERSUS GERNIKA BIZKAIA",
    "pj": 9,
    "pg": 5,
@@ -262,16 +272,6 @@
    "pf": 679,
    "pc": 706,
    "dif": -27
-  },
-  {
-   "pos": 9,
-   "equipo": "BAXI FERROL",
-   "pj": 9,
-   "pg": 5,
-   "pp": 4,
-   "pf": 637,
-   "pc": 688,
-   "dif": -51
   },
   {
    "pos": 10,
@@ -306,12 +306,12 @@
   {
    "pos": 13,
    "equipo": "MOVISTAR ESTUDIANTES",
-   "pj": 9,
+   "pj": 10,
    "pg": 2,
-   "pp": 7,
-   "pf": 606,
-   "pc": 687,
-   "dif": -81
+   "pp": 8,
+   "pf": 690,
+   "pc": 782,
+   "dif": -92
   },
   {
    "pos": 14,
@@ -336,12 +336,12 @@
   {
    "pos": 16,
    "equipo": "KUTXABANK ARASKI",
-   "pj": 9,
+   "pj": 10,
    "pg": 0,
-   "pp": 9,
-   "pf": 532,
-   "pc": 672,
-   "dif": -140
+   "pp": 10,
+   "pf": 593,
+   "pc": 744,
+   "dif": -151
   }
  ],
  "EU": [
