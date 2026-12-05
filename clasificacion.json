@@ -1,5 +1,5 @@
 {
- "actualizado": "05/12/2026 21:52",
+ "actualizado": "05/12/2026 22:43",
  "ACB": [
   {
    "pos": 1,
@@ -44,25 +44,35 @@
   {
    "pos": 5,
    "equipo": "Casademont Zaragoza",
-   "pj": 9,
+   "pj": 10,
    "pg": 6,
-   "pp": 3,
-   "pf": 816,
-   "pc": 785,
-   "dif": 31
+   "pp": 4,
+   "pf": 902,
+   "pc": 874,
+   "dif": 28
   },
   {
    "pos": 6,
+   "equipo": "Río Breogán",
+   "pj": 10,
+   "pg": 6,
+   "pp": 4,
+   "pf": 1038,
+   "pc": 1016,
+   "dif": 22
+  },
+  {
+   "pos": 7,
    "equipo": "Surne Bilbao",
    "pj": 10,
    "pg": 6,
    "pp": 4,
-   "pf": 881,
-   "pc": 884,
-   "dif": -3
+   "pf": 922,
+   "pc": 914,
+   "dif": 8
   },
   {
-   "pos": 7,
+   "pos": 8,
    "equipo": "Baskonia",
    "pj": 9,
    "pg": 5,
@@ -72,7 +82,7 @@
    "dif": 57
   },
   {
-   "pos": 8,
+   "pos": 9,
    "equipo": "Unicaja",
    "pj": 9,
    "pg": 5,
@@ -80,16 +90,6 @@
    "pf": 797,
    "pc": 744,
    "dif": 53
-  },
-  {
-   "pos": 9,
-   "equipo": "Río Breogán",
-   "pj": 9,
-   "pg": 5,
-   "pp": 4,
-   "pf": 949,
-   "pc": 930,
-   "dif": 19
   },
   {
    "pos": 10,
@@ -113,16 +113,6 @@
   },
   {
    "pos": 12,
-   "equipo": "Monbus Obradoiro",
-   "pj": 10,
-   "pg": 4,
-   "pp": 6,
-   "pf": 878,
-   "pc": 942,
-   "dif": -64
-  },
-  {
-   "pos": 13,
    "equipo": "FIATC Girona",
    "pj": 9,
    "pg": 4,
@@ -130,6 +120,16 @@
    "pf": 786,
    "pc": 854,
    "dif": -68
+  },
+  {
+   "pos": 13,
+   "equipo": "Monbus Obradoiro",
+   "pj": 10,
+   "pg": 4,
+   "pp": 6,
+   "pf": 908,
+   "pc": 983,
+   "dif": -75
   },
   {
    "pos": 14,
