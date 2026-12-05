@@ -1,5 +1,5 @@
 {
- "actualizado": "05/12/2026 20:59",
+ "actualizado": "05/12/2026 21:52",
  "ACB": [
   {
    "pos": 1,
@@ -195,6 +195,16 @@
   },
   {
    "pos": 2,
+   "equipo": "VALENCIA B.C.",
+   "pj": 10,
+   "pg": 9,
+   "pp": 1,
+   "pf": 835,
+   "pc": 638,
+   "dif": 197
+  },
+  {
+   "pos": 3,
    "equipo": "AZULMARINO MALLORCA PALMA",
    "pj": 10,
    "pg": 9,
@@ -202,16 +212,6 @@
    "pf": 808,
    "pc": 647,
    "dif": 161
-  },
-  {
-   "pos": 3,
-   "equipo": "VALENCIA B.C.",
-   "pj": 9,
-   "pg": 8,
-   "pp": 1,
-   "pf": 747,
-   "pc": 567,
-   "dif": 180
   },
   {
    "pos": 4,
@@ -235,6 +235,16 @@
   },
   {
    "pos": 6,
+   "equipo": "IMPULSO 360 ESTEPONA",
+   "pj": 10,
+   "pg": 6,
+   "pp": 4,
+   "pf": 668,
+   "pc": 668,
+   "dif": 0
+  },
+  {
+   "pos": 7,
    "equipo": "BAXI FERROL",
    "pj": 10,
    "pg": 6,
@@ -244,37 +254,7 @@
    "dif": -40
   },
   {
-   "pos": 7,
-   "equipo": "IMPULSO 360 ESTEPONA",
-   "pj": 9,
-   "pg": 5,
-   "pp": 4,
-   "pf": 602,
-   "pc": 605,
-   "dif": -3
-  },
-  {
    "pos": 8,
-   "equipo": "CADI LA SEU",
-   "pj": 9,
-   "pg": 5,
-   "pp": 4,
-   "pf": 571,
-   "pc": 592,
-   "dif": -21
-  },
-  {
-   "pos": 9,
-   "equipo": "INVERSUS GERNIKA BIZKAIA",
-   "pj": 9,
-   "pg": 5,
-   "pp": 4,
-   "pf": 679,
-   "pc": 706,
-   "dif": -27
-  },
-  {
-   "pos": 10,
    "equipo": "MEINS AVENIDA",
    "pj": 10,
    "pg": 5,
@@ -282,6 +262,26 @@
    "pf": 719,
    "pc": 720,
    "dif": -1
+  },
+  {
+   "pos": 9,
+   "equipo": "CADI LA SEU",
+   "pj": 10,
+   "pg": 5,
+   "pp": 5,
+   "pf": 634,
+   "pc": 658,
+   "dif": -24
+  },
+  {
+   "pos": 10,
+   "equipo": "INVERSUS GERNIKA BIZKAIA",
+   "pj": 10,
+   "pg": 5,
+   "pp": 5,
+   "pf": 750,
+   "pc": 794,
+   "dif": -44
   },
   {
    "pos": 11,
