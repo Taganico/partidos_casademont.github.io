@@ -80,7 +80,7 @@ const start=m=>{let h=0,mi=0;if(m.t){[h,mi]=m.t.split(":").map(Number)}return da
 const endOf=m=>m.t?start(m)+135*60000:dayMs(m)+864e5;
 function offMadrid(ts){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).formatToParts(new Date(ts));const g=k=>+p.find(x=>x.type===k).value;return Date.UTC(g("year"),g("month")-1,g("day"),g("hour")%24,g("minute"),g("second"))-ts}
 function instante(m){const w=start(m);let t=w-offMadrid(w);t=w-offMadrid(t);return t}
-function prep(){DATA.forEach(m=>{m.inst=instante(m);m.s=start(m);m.upcoming=!m.res&&endOf(m)>NOW;m.isHome=m.cond==="Local"})}
+function prep(){DATA.forEach(m=>{m.inst=instante(m);m.s=start(m);m.upcoming=!m.res&&!m.directo?.activo&&m.s>NOW;m.isHome=m.cond==="Local"})}
 prep();
 const fmtDate=(m,l)=>new Date(dayMs(m)).toLocaleDateString("es-ES",{timeZone:"UTC",weekday:l?"long":"short",day:"numeric",month:l?"long":"short"});
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
