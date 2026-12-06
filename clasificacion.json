@@ -1,5 +1,5 @@
 {
- "actualizado": "06/12/2026 12:13",
+ "actualizado": "06/12/2026 13:08",
  "ACB": [
   {
    "pos": 1,
@@ -33,16 +33,6 @@
   },
   {
    "pos": 4,
-   "equipo": "Barça",
-   "pj": 10,
-   "pg": 6,
-   "pp": 3,
-   "pf": 871,
-   "pc": 838,
-   "dif": 33
-  },
-  {
-   "pos": 5,
    "equipo": "Río Breogán",
    "pj": 10,
    "pg": 6,
@@ -52,7 +42,7 @@
    "dif": 25
   },
   {
-   "pos": 6,
+   "pos": 5,
    "equipo": "Casademont Zaragoza",
    "pj": 10,
    "pg": 6,
@@ -60,6 +50,16 @@
    "pf": 910,
    "pc": 885,
    "dif": 25
+  },
+  {
+   "pos": 6,
+   "equipo": "Barça",
+   "pj": 10,
+   "pg": 6,
+   "pp": 4,
+   "pf": 872,
+   "pc": 849,
+   "dif": 23
   },
   {
    "pos": 7,
@@ -93,6 +93,16 @@
   },
   {
    "pos": 10,
+   "equipo": "FIATC Girona",
+   "pj": 10,
+   "pg": 5,
+   "pp": 5,
+   "pf": 797,
+   "pc": 855,
+   "dif": -58
+  },
+  {
+   "pos": 11,
    "equipo": "UCAM Murcia",
    "pj": 9,
    "pg": 4,
@@ -102,24 +112,14 @@
    "dif": -16
   },
   {
-   "pos": 11,
+   "pos": 12,
    "equipo": "Leyma Coruña",
    "pj": 10,
    "pg": 4,
    "pp": 6,
-   "pf": 863,
-   "pc": 923,
-   "dif": -60
-  },
-  {
-   "pos": 12,
-   "equipo": "FIATC Girona",
-   "pj": 10,
-   "pg": 4,
-   "pp": 5,
-   "pf": 786,
-   "pc": 854,
-   "dif": -68
+   "pf": 865,
+   "pc": 931,
+   "dif": -66
   },
   {
    "pos": 13,
@@ -137,9 +137,9 @@
    "pj": 10,
    "pg": 4,
    "pp": 6,
-   "pf": 807,
-   "pc": 904,
-   "dif": -97
+   "pf": 815,
+   "pc": 906,
+   "dif": -91
   },
   {
    "pos": 15,
