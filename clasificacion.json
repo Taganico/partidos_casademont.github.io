@@ -1,5 +1,5 @@
 {
- "actualizado": "06/12/2026 17:49",
+ "actualizado": "06/12/2026 18:32",
  "ACB": [
   {
    "pos": 1,
@@ -33,6 +33,16 @@
   },
   {
    "pos": 4,
+   "equipo": "Baskonia",
+   "pj": 10,
+   "pg": 6,
+   "pp": 4,
+   "pf": 869,
+   "pc": 806,
+   "dif": 63
+  },
+  {
+   "pos": 5,
    "equipo": "Barça",
    "pj": 10,
    "pg": 6,
@@ -42,7 +52,7 @@
    "dif": 26
   },
   {
-   "pos": 5,
+   "pos": 6,
    "equipo": "Río Breogán",
    "pj": 10,
    "pg": 6,
@@ -52,7 +62,7 @@
    "dif": 25
   },
   {
-   "pos": 6,
+   "pos": 7,
    "equipo": "Casademont Zaragoza",
    "pj": 10,
    "pg": 6,
@@ -62,7 +72,7 @@
    "dif": 25
   },
   {
-   "pos": 7,
+   "pos": 8,
    "equipo": "Surne Bilbao",
    "pj": 10,
    "pg": 6,
@@ -70,16 +80,6 @@
    "pf": 920,
    "pc": 914,
    "dif": 6
-  },
-  {
-   "pos": 8,
-   "equipo": "Baskonia",
-   "pj": 9,
-   "pg": 5,
-   "pp": 4,
-   "pf": 829,
-   "pc": 772,
-   "dif": 57
   },
   {
    "pos": 9,
@@ -103,26 +103,16 @@
   },
   {
    "pos": 11,
-   "equipo": "Joventut Badalona",
+   "equipo": "UCAM Murcia",
    "pj": 10,
    "pg": 4,
    "pp": 6,
-   "pf": 843,
-   "pc": 836,
-   "dif": 7
+   "pf": 821,
+   "pc": 843,
+   "dif": -22
   },
   {
    "pos": 12,
-   "equipo": "UCAM Murcia",
-   "pj": 9,
-   "pg": 4,
-   "pp": 5,
-   "pf": 787,
-   "pc": 803,
-   "dif": -16
-  },
-  {
-   "pos": 13,
    "equipo": "Monbus Obradoiro",
    "pj": 10,
    "pg": 4,
@@ -132,7 +122,7 @@
    "dif": -73
   },
   {
-   "pos": 14,
+   "pos": 13,
    "equipo": "Leyma Coruña",
    "pj": 10,
    "pg": 4,
@@ -142,7 +132,7 @@
    "dif": -78
   },
   {
-   "pos": 15,
+   "pos": 14,
    "equipo": "Baxi Manresa",
    "pj": 10,
    "pg": 4,
@@ -152,14 +142,24 @@
    "dif": -79
   },
   {
+   "pos": 15,
+   "equipo": "Joventut Badalona",
+   "pj": 10,
+   "pg": 3,
+   "pp": 7,
+   "pf": 870,
+   "pc": 876,
+   "dif": -6
+  },
+  {
    "pos": 16,
    "equipo": "Recoletas Salud Burgos",
    "pj": 10,
-   "pg": 2,
-   "pp": 8,
-   "pf": 824,
-   "pc": 869,
-   "dif": -45
+   "pg": 3,
+   "pp": 7,
+   "pf": 864,
+   "pc": 896,
+   "dif": -32
   },
   {
    "pos": 17,
