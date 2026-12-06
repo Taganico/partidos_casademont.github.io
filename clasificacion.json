@@ -1,5 +1,5 @@
 {
- "actualizado": "06/12/2026 11:15",
+ "actualizado": "06/12/2026 12:13",
  "ACB": [
   {
    "pos": 1,
@@ -34,7 +34,7 @@
   {
    "pos": 4,
    "equipo": "Barça",
-   "pj": 9,
+   "pj": 10,
    "pg": 6,
    "pp": 3,
    "pf": 871,
@@ -104,17 +104,17 @@
   {
    "pos": 11,
    "equipo": "Leyma Coruña",
-   "pj": 9,
+   "pj": 10,
    "pg": 4,
-   "pp": 5,
-   "pf": 853,
-   "pc": 910,
-   "dif": -57
+   "pp": 6,
+   "pf": 863,
+   "pc": 923,
+   "dif": -60
   },
   {
    "pos": 12,
    "equipo": "FIATC Girona",
-   "pj": 9,
+   "pj": 10,
    "pg": 4,
    "pp": 5,
    "pf": 786,
@@ -133,6 +133,16 @@
   },
   {
    "pos": 14,
+   "equipo": "Baxi Manresa",
+   "pj": 10,
+   "pg": 4,
+   "pp": 6,
+   "pf": 807,
+   "pc": 904,
+   "dif": -97
+  },
+  {
+   "pos": 15,
    "equipo": "Joventut Badalona",
    "pj": 9,
    "pg": 3,
@@ -140,16 +150,6 @@
    "pf": 812,
    "pc": 814,
    "dif": -2
-  },
-  {
-   "pos": 15,
-   "equipo": "Baxi Manresa",
-   "pj": 9,
-   "pg": 3,
-   "pp": 6,
-   "pf": 794,
-   "pc": 894,
-   "dif": -100
   },
   {
    "pos": 16,
