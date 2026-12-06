@@ -120,6 +120,8 @@ def consultar_directo_sportsapi():
             "periodo": partido.get("period"),
             "reloj": partido.get("clock"),
             "id_partido": partido.get("id"),
+            "fecha": partido.get("startTimestamp"),
+            "competicion": partido.get("league", {}).get("name"),
             "fuente": "SportsAPI",
         }
 
