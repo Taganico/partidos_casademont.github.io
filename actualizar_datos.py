@@ -2413,7 +2413,6 @@ def main():
     print(f"PRUEBA DIRECTO: {directo_prueba}")
  # Guardar marcador en directo de SportsAPI
     if directo_sportsapi:
-        from datetime import datetime, timezone
         from zoneinfo import ZoneInfo
 
         fecha_api = directo_sportsapi.get("fecha")
