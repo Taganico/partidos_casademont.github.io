@@ -1,5 +1,5 @@
 {
- "actualizado": "06/12/2026 14:11",
+ "actualizado": "07/12/2026 00:28",
  "posiciones": [
   [
    "Liga ACB",
@@ -98,7 +98,8 @@
    "j": 1,
    "res": "76-75",
    "bal": "Victoria",
-   "pr": true
+   "pr": true,
+   "fiba_id": "135150"
   },
   {
    "d": "2026-10-17",
@@ -209,7 +210,8 @@
    "j": 4,
    "res": "69-70",
    "bal": "Victoria",
-   "pr": false
+   "pr": false,
+   "fiba_id": "135157"
   },
   {
    "d": "2026-11-06",
@@ -868,6 +870,190 @@
    "j": 34,
    "res": null,
    "bal": null
+  },
+  {
+   "d": "2026-10-21",
+   "t": "00:00",
+   "loc": "Athinaikos Qualco",
+   "vis": "Casademont Zaragoza",
+   "cond": "Visitante",
+   "riv": "Athinaikos Qualco",
+   "c": "EU",
+   "j": 7,
+   "res": "78-89",
+   "bal": "Victoria",
+   "pr": false,
+   "fiba_id": "135152",
+   "fase": "",
+   "grupo": "",
+   "estado_visual": {
+    "tipo": "final",
+    "texto": "FINAL",
+    "periodo": null,
+    "reloj": null
+   }
+  },
+  {
+   "d": "2026-10-29",
+   "t": "00:00",
+   "loc": "Casademont Zaragoza",
+   "vis": "Kibirkstis-TOKS",
+   "cond": "Local",
+   "riv": "Kibirkstis-TOKS",
+   "c": "EU",
+   "j": 8,
+   "res": "77-55",
+   "bal": "Victoria",
+   "pr": false,
+   "fiba_id": "135154",
+   "fase": "",
+   "grupo": "",
+   "estado_visual": {
+    "tipo": "final",
+    "texto": "FINAL",
+    "periodo": null,
+    "reloj": null
+   }
+  },
+  {
+   "d": "2026-11-25",
+   "t": "00:00",
+   "loc": "Casademont Zaragoza",
+   "vis": "Athinaikos Qualco",
+   "cond": "Local",
+   "riv": "Athinaikos Qualco",
+   "c": "EU",
+   "j": 9,
+   "res": "91-82",
+   "bal": "Victoria",
+   "pr": true,
+   "fiba_id": "135158",
+   "fase": "",
+   "grupo": "",
+   "estado_visual": {
+    "tipo": "final",
+    "texto": "FINAL",
+    "periodo": null,
+    "reloj": null
+   }
+  },
+  {
+   "d": "2026-12-02",
+   "t": "00:00",
+   "loc": "Kibirkstis-TOKS",
+   "vis": "Casademont Zaragoza",
+   "cond": "Visitante",
+   "riv": "Kibirkstis-TOKS",
+   "c": "EU",
+   "j": 10,
+   "res": "79-84",
+   "bal": "Victoria",
+   "pr": false,
+   "fiba_id": "135160",
+   "fase": "",
+   "grupo": "",
+   "estado_visual": {
+    "tipo": "final",
+    "texto": "FINAL",
+    "periodo": null,
+    "reloj": null
+   }
+  },
+  {
+   "d": "2026-12-16",
+   "t": "00:00",
+   "loc": "Casademont Zaragoza",
+   "vis": "KKZ Crvena Zvezda",
+   "cond": "Local",
+   "riv": "KKZ Crvena Zvezda",
+   "c": "EU",
+   "j": 11,
+   "res": null,
+   "bal": null,
+   "pr": false,
+   "fiba_id": "135211",
+   "fase": "Primera ronda",
+   "grupo": "A"
+  },
+  {
+   "d": "2027-01-06",
+   "t": "00:00",
+   "loc": "Galatasaray Cagdas Faktoring",
+   "vis": "Casademont Zaragoza",
+   "cond": "Visitante",
+   "riv": "Galatasaray Cagdas Faktoring",
+   "c": "EU",
+   "j": 12,
+   "res": null,
+   "bal": null,
+   "pr": false,
+   "fiba_id": "135208",
+   "fase": "Primera ronda",
+   "grupo": "A"
+  },
+  {
+   "d": "2027-01-13",
+   "t": "00:00",
+   "loc": "Casademont Zaragoza",
+   "vis": "Beretta Famila Schio",
+   "cond": "Local",
+   "riv": "Beretta Famila Schio",
+   "c": "EU",
+   "j": 13,
+   "res": null,
+   "bal": null,
+   "pr": false,
+   "fiba_id": "135221",
+   "fase": "Primera ronda",
+   "grupo": "B"
+  },
+  {
+   "d": "2027-01-20",
+   "t": "00:00",
+   "loc": "KKZ Crvena Zvezda",
+   "vis": "Casademont Zaragoza",
+   "cond": "Visitante",
+   "riv": "KKZ Crvena Zvezda",
+   "c": "EU",
+   "j": 14,
+   "res": null,
+   "bal": null,
+   "pr": false,
+   "fiba_id": "135220",
+   "fase": "Primera ronda",
+   "grupo": "A"
+  },
+  {
+   "d": "2027-01-27",
+   "t": "00:00",
+   "loc": "Casademont Zaragoza",
+   "vis": "Galatasaray Cagdas Faktoring",
+   "cond": "Local",
+   "riv": "Galatasaray Cagdas Faktoring",
+   "c": "EU",
+   "j": 15,
+   "res": null,
+   "bal": null,
+   "pr": false,
+   "fiba_id": "135217",
+   "fase": "Primera ronda",
+   "grupo": "B"
+  },
+  {
+   "d": "2027-02-02",
+   "t": "00:00",
+   "loc": "Beretta Famila Schio",
+   "vis": "Casademont Zaragoza",
+   "cond": "Visitante",
+   "riv": "Beretta Famila Schio",
+   "c": "EU",
+   "j": 16,
+   "res": null,
+   "bal": null,
+   "pr": false,
+   "fiba_id": "135212",
+   "fase": "Primera ronda",
+   "grupo": "A"
   }
  ]
 }
