@@ -2878,7 +2878,7 @@ def main():
         ]
         cambios += 1
 
-    if cambios:
+    if cambios or directo_sportsapi:
         datos["actualizado"] = datetime.now(
             ZoneInfo("Europe/Madrid")
         ).strftime("%d/%m/%Y %H:%M")
