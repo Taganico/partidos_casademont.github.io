@@ -2411,6 +2411,56 @@ def main():
             )
 
     print(f"PRUEBA DIRECTO: {directo_prueba}")
+ # Guardar marcador en directo de SportsAPI
+    if directo_sportsapi:
+        from datetime import datetime, timezone
+        from zoneinfo import ZoneInfo
+
+        fecha_api = directo_sportsapi.get("fecha")
+        local_api = directo_sportsapi.get("local", "").casefold()
+        visitante_api = directo_sportsapi.get("visitante", "").casefold()
+
+        if fecha_api:
+            fecha_partido = datetime.fromtimestamp(
+                fecha_api, timezone.utc
+            ).astimezone(
+                ZoneInfo("Europe/Madrid")
+            ).strftime("%d/%m/%Y")
+
+            candidatos = []
+
+            for partido in partidos:
+                if partido.get("res"):
+                    continue
+
+                if partido.get("d") != fecha_partido:
+                    continue
+
+                local = partido.get("loc", "").casefold()
+                visitante = partido.get("vis", "").casefold()
+
+                if (
+                    ("zaragoza" in local and "zaragoza" in local_api)
+                    or ("zaragoza" in visitante and "zaragoza" in visitante_api)
+                ):
+                    candidatos.append(partido)
+
+            if len(candidatos) == 1:
+                partido = candidatos[0]
+
+                partido["directo"] = {
+                    "activo": True,
+                    "puntos_local": directo_sportsapi["puntos_local"],
+                    "puntos_visitante": directo_sportsapi["puntos_visitante"],
+                    "periodo": directo_sportsapi.get("periodo"),
+                    "reloj": directo_sportsapi.get("reloj"),
+                    "fuente": "SportsAPI",
+                }
+
+                cambios += 1
+                print("DIRECTO GUARDADO:", partido.get("loc"), partido.get("vis"))
+            else:
+                print("DIRECTO: partido no identificado de forma única")
 
     # ==========================================
     # ACB
