@@ -9,7 +9,7 @@ import json
 import re
 import sys
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timezone
 from html import unescape
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -1633,10 +1633,40 @@ def parse_partidos_eu(html):
         else:
             fase = ""
 
+        # Fecha y hora: solo campos identificados del propio evento.
+        fecha_iso = None
+        hora_local = None
+        patrones_fecha = (
+            r'"(?:startTime|startDate|gameDateTime|dateTime|scheduledAt|tipOff|tipoff|utcDate)"\s*:\s*"(\d{4}-\d{2}-\d{2}T[^"\s]+)"',
+            r'"(?:gameDate|startDate|date)"\s*:\s*"(\d{4}-\d{2}-\d{2})"',
+        )
+        for patron_fecha in patrones_fecha:
+            fecha_match = re.search(patron_fecha, fragmento, re.IGNORECASE)
+            if not fecha_match:
+                continue
+            valor_fecha = fecha_match.group(1)
+            try:
+                if "T" in valor_fecha:
+                    dt = datetime.fromisoformat(valor_fecha.replace("Z", "+00:00"))
+                    if dt.tzinfo is None:
+                        # Sin zona horaria: no inferir una hora local.
+                        fecha_iso = dt.date().isoformat()
+                    else:
+                        dt = dt.astimezone(ZoneInfo("Europe/Madrid"))
+                        fecha_iso = dt.date().isoformat()
+                        hora_local = dt.strftime("%H:%M")
+                else:
+                    fecha_iso = datetime.strptime(valor_fecha, "%Y-%m-%d").date().isoformat()
+                break
+            except ValueError:
+                continue
+
         ids_encontrados.add(partido_id)
 
         partidos.append({
             "id": partido_id,
+            "fecha": fecha_iso,
+            "hora": hora_local,
             "fase": fase,
             "grupo": grupo,
             "local": nombres.get(
@@ -2422,7 +2452,7 @@ def main():
                 fecha_api, timezone.utc
             ).astimezone(
                 ZoneInfo("Europe/Madrid")
-            ).strftime("%d/%m/%Y")
+            ).strftime("%Y-%m-%d")
 
             candidatos = []
 
@@ -2699,189 +2729,97 @@ def main():
                         estado_visual
                     )
                     
-        for p in partidos_eu:
-            if p["codigo_local"] == "ZARAG" or p["codigo_visitante"] == "ZARAG":
-                print(f"DEBUG ZARAG PARTIDO: {p}")
-                partidos_zaragoza_eu = sorted(
-            [
-                p for p in partidos_eu
-                if (
-                    p["codigo_local"] == "ZARAG"
-                    or p["codigo_visitante"] == "ZARAG"
-                )
-            ],
-            key=lambda p: int(p["id"])
-        )
-
-        calendario_zaragoza_eu = sorted(
-            [
-                p for p in partidos
-                if p.get("c") == "EU"
-            ],
-            key=lambda p: int(p.get("j", 0))
-        )
-
-        for partido_json, partido_fiba in zip(
-            calendario_zaragoza_eu,
-            partidos_zaragoza_eu
-        ):
-            puntos_local = partido_fiba["puntos_local"]
-            puntos_visitante = partido_fiba["puntos_visitante"]
-
-        # ESTADO VISUAL FIBA
-        estado_visual = estado_directo_eu(
-            partido_fiba
-        )
-
-        if estado_visual:
-            nuevo_estado = {
-                "tipo": estado_visual.get("tipo"),
-                "texto": estado_visual.get("texto"),
-                "periodo": estado_visual.get("periodo", ""),
-                "reloj": estado_visual.get("reloj", "")
-            }
-
-            if (
-                partido_json.get("estado_visual")
-                != nuevo_estado
-            ):
-                partido_json["estado_visual"] = nuevo_estado
+        # Identificación por ID FIBA; nunca emparejar por posición de lista.
+        # Los encuentros nuevos solo se incorporan si la fecha es verificable.
+        europeos = [p for p in partidos_eu if
+                     p.get("codigo_local") == "ZARAG" or
+                     p.get("codigo_visitante") == "ZARAG"]
+        for partido_fiba in europeos:
+            partido_id = str(partido_fiba["id"])
+            fecha = partido_fiba.get("fecha")
+            local = normalizar_nombre(partido_fiba["local"])
+            visitante = normalizar_nombre(partido_fiba["visitante"])
+            candidatos_id = [p for p in partidos if p.get("c") == "EU"
+                             and str(p.get("fiba_id", "")) == partido_id]
+            candidatos_nombre = [p for p in partidos if p.get("c") == "EU"
+                                 and not p.get("fiba_id")
+                                 and normalizar_nombre(p.get("loc")) == local
+                                 and normalizar_nombre(p.get("vis")) == visitante
+                                 and (not fecha or p.get("d") == fecha)]
+            if len(candidatos_id) == 1:
+                partido_json = candidatos_id[0]
+            elif not candidatos_id and len(candidatos_nombre) == 1:
+                partido_json = candidatos_nombre[0]
+                partido_json["fiba_id"] = partido_id
                 cambios += 1
-
-        elif partido_json.get("estado_visual"):
-            partido_json.pop(
-                "estado_visual",
-                None
-            )
-            cambios += 1
-
-        # PARTIDO EN DIRECTO
-        if partido_fiba["estado"] == "En vivo":
-            nuevo_directo = {
-                "activo": True,
-                "local": partido_fiba["local"],
-                "visitante": partido_fiba["visitante"],
-                "puntos_local": puntos_local,
-                "puntos_visitante": puntos_visitante,
-                "periodo": partido_fiba.get("periodo", ""),
-                "reloj": partido_fiba.get("reloj", "")
-            }
-
-            if partido_json.get("directo") != nuevo_directo:
-                partido_json["directo"] = nuevo_directo
+            elif not candidatos_id and not candidatos_nombre and fecha:
+                # No crear sin fecha, ni si el identificador ya está en uso.
+                if any(str(p.get("fiba_id", "")) == partido_id for p in partidos):
+                    print("EU: ID duplicado rechazado", partido_id)
+                    continue
+                jornadas = [int(p.get("j") or 0) for p in partidos if p.get("c") == "EU"]
+                partido_json = {
+                    "d": fecha, "t": partido_fiba.get("hora") or "00:00",
+                    "loc": partido_fiba["local"], "vis": partido_fiba["visitante"],
+                    "cond": "Local" if partido_fiba["codigo_local"] == "ZARAG" else "Visitante",
+                    "riv": partido_fiba["visitante"] if partido_fiba["codigo_local"] == "ZARAG" else partido_fiba["local"],
+                    "c": "EU", "j": max(jornadas, default=0) + 1,
+                    "res": None, "bal": None, "pr": False,
+                    "fiba_id": partido_id, "fase": partido_fiba.get("fase"),
+                    "grupo": partido_fiba.get("grupo"),
+                }
+                partidos.append(partido_json)
                 cambios += 1
-
-            print(
-                "EU EN DIRECTO: "
-                f"{partido_fiba['periodo']} "
-                f"{partido_fiba['reloj']} "
-                f"{partido_fiba['local']} "
-                f"{puntos_local}-{puntos_visitante} "
-                f"{partido_fiba['visitante']}"
-            )
-
-        # Ya no está en directo
-        if partido_json.get("directo"):
-            partido_json.pop("directo", None)
-            cambios += 1
-        # ==================================================
-        # BLINDAJE RESULTADOS FIBA EUROLeague Women
-        # ==================================================
-
-        es_finalizado = (
-            partido_fiba.get("estado") == "Finalizado"
-        )
-
-        marcador_valido = (
-            puntos_local is not None
-            and puntos_visitante is not None
-            and not (
-                puntos_local == 0
-                and puntos_visitante == 0
-            )
-        )
-
-        # Si FIBA devuelve 0-0, nunca se acepta como resultado.
-        if (
-            puntos_local == 0
-            and puntos_visitante == 0
-        ):
-            if (
-                partido_json.get("res") == "0-0"
-                or partido_json.get("bal") is not None
-            ):
-                partido_json["res"] = None
-                partido_json["bal"] = None
-                partido_json["pr"] = False
-                cambios += 1
-
-                print(
-                    "EU: 0-0 provisional rechazado "
-                    f"J{partido_json.get('j')}"
-                )
-
-        # Solo guardar resultado cuando FIBA confirma
-        # partido finalizado Y existe marcador real.
-        if es_finalizado and marcador_valido:
-
-            nuevo_resultado = (
-                f"{puntos_local}-{puntos_visitante}"
-            )
-
-            if partido_fiba["codigo_local"] == "ZARAG":
-                victoria = (
-                    puntos_local > puntos_visitante
-                )
+                print("EU NUEVO PARTIDO:", fecha, partido_json["loc"], partido_json["vis"])
             else:
-                victoria = (
-                    puntos_visitante > puntos_local
-                )
+                print("EU SIN ASOCIAR (fecha o identidad insuficiente):",
+                      partido_id, partido_fiba["local"], partido_fiba["visitante"], fecha)
+                continue
 
-            nuevo_balance = (
-                "Victoria"
-                if victoria
-                else "Derrota"
-            )
+            puntos_local = partido_fiba.get("puntos_local")
+            puntos_visitante = partido_fiba.get("puntos_visitante")
+            en_vivo = partido_fiba.get("estado") == "En vivo"
+            if en_vivo and puntos_local is not None and puntos_visitante is not None:
+                nuevo_directo = {
+                    "activo": True, "local": partido_fiba["local"],
+                    "visitante": partido_fiba["visitante"],
+                    "puntos_local": puntos_local, "puntos_visitante": puntos_visitante,
+                    "periodo": partido_fiba.get("periodo"),
+                    "reloj": partido_fiba.get("reloj"), "fuente": "FIBA",
+                }
+                if partido_json.get("directo") != nuevo_directo:
+                    partido_json["directo"] = nuevo_directo
+                    cambios += 1
+                nuevo_estado = {"tipo": "directo", "texto": "EN DIRECTO",
+                                "periodo": partido_fiba.get("periodo"),
+                                "reloj": partido_fiba.get("reloj")}
+                if partido_json.get("estado_visual") != nuevo_estado:
+                    partido_json["estado_visual"] = nuevo_estado
+                    cambios += 1
+            else:
+                if partido_json.pop("directo", None) is not None:
+                    cambios += 1
+                if partido_json.get("estado_visual", {}).get("tipo") == "directo":
+                    partido_json.pop("estado_visual", None)
+                    cambios += 1
 
-            nueva_prorroga = (
-                partido_fiba.get(
-                    "periodo",
-                    ""
-                )
-                .upper()
-                .startswith("OT")
-            )
-
-            if (
-                partido_json.get("res") != nuevo_resultado
-                or partido_json.get("bal") != nuevo_balance
-                or partido_json.get("pr") != nueva_prorroga
-            ):
-                partido_json["res"] = nuevo_resultado
-                partido_json["bal"] = nuevo_balance
-                partido_json["pr"] = nueva_prorroga
+            # No alterar resultados anteriores ni aceptar parciales como finales.
+            finalizado = partido_fiba.get("estado") == "Finalizado"
+            valido = (puntos_local is not None and puntos_visitante is not None
+                      and not (puntos_local == 0 and puntos_visitante == 0))
+            if finalizado and valido and not partido_json.get("res"):
+                resultado = f"{puntos_local}-{puntos_visitante}"
+                gana = (puntos_local > puntos_visitante if
+                        partido_fiba["codigo_local"] == "ZARAG" else
+                        puntos_visitante > puntos_local)
+                partido_json["res"] = resultado
+                partido_json["bal"] = "Victoria" if gana else "Derrota"
+                partido_json["pr"] = str(partido_fiba.get("periodo") or "").upper().startswith("OT")
+                partido_json["estado_visual"] = {"tipo": "final", "texto": "FINAL",
+                                                 "periodo": None, "reloj": None}
                 cambios += 1
+                print("EU FINAL:", partido_id, resultado)
 
-                print(
-                    "EU actualizado: "
-                    f"J{partido_json.get('j')} "
-                    f"{partido_fiba['local']} "
-                    f"{nuevo_resultado} "
-                    f"{partido_fiba['visitante']} "
-                    f"{nuevo_balance}"
-                )
-
-            
-
-                print(
-                    "EU actualizado: "
-                    f"J{partido_json.get('j')} "
-                    f"{partido_fiba['local']} "
-                    f"{nuevo_resultado} "
-                    f"{partido_fiba['visitante']}"
-                )
-
-                
         texto_partidos_eu = a_texto(html_partidos_eu)
 
         print(
