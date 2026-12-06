@@ -1,5 +1,5 @@
 {
- "actualizado": "05/12/2026 23:30",
+ "actualizado": "06/12/2026 14:11",
  "posiciones": [
   [
    "Liga ACB",
@@ -337,8 +337,9 @@
    "riv": "Spar Girona",
    "c": "LF",
    "j": 10,
-   "res": null,
-   "bal": null
+   "res": "89-84",
+   "bal": "Victoria",
+   "fuente_resultado": "FEB"
   },
   {
    "d": "2026-12-09",

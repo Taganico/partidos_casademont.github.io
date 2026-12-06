@@ -1,15 +1,15 @@
 {
- "actualizado": "06/12/2026 13:08",
+ "actualizado": "06/12/2026 14:11",
  "ACB": [
   {
    "pos": 1,
    "equipo": "Real Madrid",
-   "pj": 9,
-   "pg": 9,
+   "pj": 10,
+   "pg": 10,
    "pp": 0,
-   "pf": 933,
-   "pc": 769,
-   "dif": 164
+   "pf": 1041,
+   "pc": 839,
+   "dif": 202
   },
   {
    "pos": 2,
@@ -33,6 +33,16 @@
   },
   {
    "pos": 4,
+   "equipo": "Barça",
+   "pj": 10,
+   "pg": 6,
+   "pp": 4,
+   "pf": 955,
+   "pc": 929,
+   "dif": 26
+  },
+  {
+   "pos": 5,
    "equipo": "Río Breogán",
    "pj": 10,
    "pg": 6,
@@ -42,7 +52,7 @@
    "dif": 25
   },
   {
-   "pos": 5,
+   "pos": 6,
    "equipo": "Casademont Zaragoza",
    "pj": 10,
    "pg": 6,
@@ -50,16 +60,6 @@
    "pf": 910,
    "pc": 885,
    "dif": 25
-  },
-  {
-   "pos": 6,
-   "equipo": "Barça",
-   "pj": 10,
-   "pg": 6,
-   "pp": 4,
-   "pf": 872,
-   "pc": 849,
-   "dif": 23
   },
   {
    "pos": 7,
@@ -97,9 +97,9 @@
    "pj": 10,
    "pg": 5,
    "pp": 5,
-   "pf": 797,
-   "pc": 855,
-   "dif": -58
+   "pf": 877,
+   "pc": 938,
+   "dif": -61
   },
   {
    "pos": 11,
@@ -113,16 +113,6 @@
   },
   {
    "pos": 12,
-   "equipo": "Leyma Coruña",
-   "pj": 10,
-   "pg": 4,
-   "pp": 6,
-   "pf": 865,
-   "pc": 931,
-   "dif": -66
-  },
-  {
-   "pos": 13,
    "equipo": "Monbus Obradoiro",
    "pj": 10,
    "pg": 4,
@@ -132,14 +122,24 @@
    "dif": -73
   },
   {
+   "pos": 13,
+   "equipo": "Leyma Coruña",
+   "pj": 10,
+   "pg": 4,
+   "pp": 6,
+   "pf": 936,
+   "pc": 1014,
+   "dif": -78
+  },
+  {
    "pos": 14,
    "equipo": "Baxi Manresa",
    "pj": 10,
    "pg": 4,
    "pp": 6,
-   "pf": 815,
-   "pc": 906,
-   "dif": -91
+   "pf": 898,
+   "pc": 977,
+   "dif": -79
   },
   {
    "pos": 15,
@@ -163,16 +163,6 @@
   },
   {
    "pos": 17,
-   "equipo": "Morabanc Andorra",
-   "pj": 9,
-   "pg": 1,
-   "pp": 8,
-   "pf": 777,
-   "pc": 862,
-   "dif": -85
-  },
-  {
-   "pos": 18,
    "equipo": "Ilerna Lleida",
    "pj": 10,
    "pg": 1,
@@ -180,18 +170,28 @@
    "pf": 920,
    "pc": 1042,
    "dif": -122
+  },
+  {
+   "pos": 18,
+   "equipo": "Morabanc Andorra",
+   "pj": 10,
+   "pg": 1,
+   "pp": 9,
+   "pf": 847,
+   "pc": 970,
+   "dif": -123
   }
  ],
  "LF": [
   {
    "pos": 1,
    "equipo": "CASADEMONT ZARAGOZA",
-   "pj": 9,
-   "pg": 9,
+   "pj": 10,
+   "pg": 10,
    "pp": 0,
-   "pf": 725,
-   "pc": 555,
-   "dif": 170
+   "pf": 814,
+   "pc": 639,
+   "dif": 175
   },
   {
    "pos": 2,
@@ -216,12 +216,12 @@
   {
    "pos": 4,
    "equipo": "HOZONO GLOBAL JAIRIS",
-   "pj": 9,
-   "pg": 7,
+   "pj": 10,
+   "pg": 8,
    "pp": 2,
-   "pf": 661,
-   "pc": 574,
-   "dif": 87
+   "pf": 745,
+   "pc": 638,
+   "dif": 107
   },
   {
    "pos": 5,
@@ -286,12 +286,12 @@
   {
    "pos": 11,
    "equipo": "SPAR GIRONA",
-   "pj": 9,
+   "pj": 10,
    "pg": 3,
-   "pp": 6,
-   "pf": 665,
-   "pc": 620,
-   "dif": 45
+   "pp": 7,
+   "pf": 749,
+   "pc": 709,
+   "dif": 40
   },
   {
    "pos": 12,
@@ -315,16 +315,6 @@
   },
   {
    "pos": 14,
-   "equipo": "DURÁN MAQUINARIA ENSINO",
-   "pj": 9,
-   "pg": 1,
-   "pp": 8,
-   "pf": 552,
-   "pc": 728,
-   "dif": -176
-  },
-  {
-   "pos": 15,
    "equipo": "CELTA FEMXA ZORKA",
    "pj": 10,
    "pg": 1,
@@ -332,6 +322,16 @@
    "pf": 665,
    "pc": 775,
    "dif": -110
+  },
+  {
+   "pos": 15,
+   "equipo": "DURÁN MAQUINARIA ENSINO",
+   "pj": 10,
+   "pg": 1,
+   "pp": 9,
+   "pf": 616,
+   "pc": 812,
+   "dif": -196
   },
   {
    "pos": 16,
