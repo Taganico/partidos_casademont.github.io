@@ -20,6 +20,7 @@ jobs:
           python-version: "3.12"
 
       - name: Comprobar directo Casademont
+        continue-on-error: true
         env:
           SPORTS_API_KEY: ${{ secrets.SPORTS_API_KEY }}
         run: >
