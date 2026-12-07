@@ -2441,6 +2441,10 @@ def main():
             )
 
     print(f"PRUEBA DIRECTO: {directo_prueba}")
+    directo_valido = bool(directo_prueba and directo_prueba.get("puntos_local") is not None and directo_prueba.get("puntos_visitante") is not None) 
+    print(f"MARCADOR DIRECTO VALIDO: {directo_valido}")
+
+    
  # Guardar marcador en directo de SportsAPI
     if directo_sportsapi:
         fecha_api = directo_sportsapi.get("fecha")
