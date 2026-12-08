@@ -2403,16 +2403,24 @@ def actualizar_acb_live(partidos):
     # ACB Live sirve de respaldo cuando el encuentro esta en juego.
     paginas = [URL_ACB, "https://live.acb.com"]
     enlaces = set()
+    # Admitir Casademont como local o visitante, y enlaces con /partidos/.
     patron = re.compile(
-        r'(?:https?://(?:www\.|live\.)?acb\.com)?/es/partidos/'
-        r'[a-z0-9-]*casademont-zaragoza[a-z0-9-]*-\d+/'
-        r'(?:resumen|previa)', re.I
+        r'(?:https?://(?:www\.|live\.)?acb\.com)?'
+        r'/(?:es/)?partidos/[a-z0-9-]+-\d+(?:/(?:resumen|previa|estadisticas))?',
+        re.I
     )
     for pagina in paginas:
         try:
             html = unescape(descargar(pagina)).replace("\\/", "/")
             for m in patron.finditer(html):
-                enlace = m.group(0)
+                enlace = m.group(0).rstrip('/').split('?', 1)[0]
+                # No aceptar partidos ajenos a Casademont.
+                if 'casademont-zaragoza' not in enlace.lower():
+                    continue
+                if not re.search(r'/\d+(?:/|$)', enlace):
+                    continue
+                if not re.search(r'/(?:resumen|previa|estadisticas)$', enlace, re.I):
+                    enlace += '/resumen'
                 enlaces.add(urljoin("https://live.acb.com", enlace))
         except Exception as error:
             print("ACB LIVE: calendario no disponible:", repr(error))
