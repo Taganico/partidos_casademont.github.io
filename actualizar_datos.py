@@ -2396,38 +2396,27 @@ def estado_directo_eu(partido):
 
 
 def actualizar_acb_live(partidos):
-    """Consulta enlaces oficiales y valida identidad, fecha y estado antes de guardar."""
+    """Consulta ACB Live y empareja fecha y equipos antes de actualizar."""
     from urllib.parse import urljoin
-
-    # El calendario del equipo es la fuente de enlaces. La portada de
-    # ACB Live sirve de respaldo cuando el encuentro esta en juego.
     paginas = [URL_ACB, "https://live.acb.com"]
     enlaces = set()
-    # Admitir Casademont como local o visitante, y enlaces con /partidos/.
     patron = re.compile(
-        r'(?:https?://(?:www\.|live\.)?acb\.com)?'
-        r'/(?:es/)?partidos/[a-z0-9-]+-\d+(?:/(?:resumen|previa|estadisticas))?',
-        re.I
+        r'(?:https?://(?:live\.|www\.)?acb\.com)?'
+        r'/(?:es/)?partidos/[a-z0-9-]*casademont-zaragoza[a-z0-9-]*-\d{4,8}'
+        r'(?:/(?:resumen|previa|estadisticas))?', re.IGNORECASE
     )
     for pagina in paginas:
         try:
-            html = unescape(descargar(pagina)).replace("\\/", "/")
+            html = unescape(descargar(pagina)).replace('\\/', '/')
             for m in patron.finditer(html):
-                enlace = m.group(0).rstrip('/').split('?', 1)[0]
-                # No aceptar partidos ajenos a Casademont.
-                if 'casademont-zaragoza' not in enlace.lower():
-                    continue
-                if not re.search(r'/\d+(?:/|$)', enlace):
-                    continue
+                enlace = m.group(0).split('?', 1)[0].rstrip('/')
                 if not re.search(r'/(?:resumen|previa|estadisticas)$', enlace, re.I):
                     enlace += '/resumen'
-                enlaces.add(urljoin("https://live.acb.com", enlace))
+                enlaces.add(urljoin('https://live.acb.com', enlace))
         except Exception as error:
-            print("ACB LIVE: calendario no disponible:", repr(error))
-
-    # Nunca se usa el enlace fijo de un partido anterior como fuente de directo.
-    print("ACB LIVE: enlaces candidatos:", len(enlaces))
-    hoy = datetime.now(ZoneInfo("Europe/Madrid")).date()
+            print('ACB LIVE: calendario no disponible:', repr(error))
+    print('ACB LIVE: enlaces candidatos:', len(enlaces))
+    hoy = datetime.now(ZoneInfo('Europe/Madrid')).date()
     coincidencias = {}
     for url in sorted(enlaces)[:35]:
         try:
@@ -2449,13 +2438,10 @@ def actualizar_acb_live(partidos):
             equipos = re.findall(r'"fullName"\s*:\s*"([^"]+)"', bloque)
             if not (identificador and fecha_hora and estado and len(equipos) >= 2):
                 continue
-            try:
-                inicio = datetime.fromisoformat(fecha_hora.replace('Z', '+00:00'))
-                if inicio.tzinfo is None:
-                    continue
-                fecha = inicio.astimezone(ZoneInfo('Europe/Madrid')).date()
-            except ValueError:
+            inicio = datetime.fromisoformat(fecha_hora.replace('Z', '+00:00'))
+            if inicio.tzinfo is None:
                 continue
+            fecha = inicio.astimezone(ZoneInfo('Europe/Madrid')).date()
             if abs((fecha - hoy).days) > 1:
                 continue
             local, visitante = equipos[:2]
@@ -2466,18 +2452,14 @@ def actualizar_acb_live(partidos):
                           and normalizar_nombre(p.get('loc')) == normalizar_nombre(local)
                           and normalizar_nombre(p.get('vis')) == normalizar_nombre(visitante)]
             if len(candidatos) != 1:
-                print('ACB LIVE: partido sin coincidencia unica:', identificador)
                 continue
-            clave = id(candidatos[0])
-            coincidencias.setdefault(clave, []).append((candidatos[0], identificador, estado,
-                puntos_local, puntos_visitante, cuarto, reloj))
+            coincidencias.setdefault(id(candidatos[0]), []).append((
+                candidatos[0], identificador, estado, puntos_local, puntos_visitante, cuarto, reloj))
         except Exception as error:
             print('ACB LIVE: enlace rechazado:', repr(error))
-
     cambios = 0
     for opciones in coincidencias.values():
-        ids = {x[1] for x in opciones}
-        if len(ids) != 1:
+        if len({x[1] for x in opciones}) != 1:
             continue
         partido, identificador, estado, local, visitante, cuarto, reloj = opciones[0]
         if local is None or visitante is None:
@@ -2493,7 +2475,6 @@ def actualizar_acb_live(partidos):
             if partido.get('directo') != nuevo:
                 partido['directo'] = nuevo
                 cambios += 1
-                print('ACB LIVE EN DIRECTO:', identificador, pl, pv)
         elif estado == 'FINALIZED':
             if partido.pop('directo', None) is not None:
                 cambios += 1
@@ -2503,7 +2484,6 @@ def actualizar_acb_live(partidos):
                 partido['bal'] = 'Victoria' if gana else 'Derrota'
                 partido['fuente_resultado'] = 'ACB Live'
                 cambios += 1
-                print('ACB LIVE FINAL:', identificador, pl, pv)
     return cambios
 
 
@@ -2637,7 +2617,7 @@ def main():
             file=sys.stderr
         )
 
-    # ACB Live: solo actualiza partidos identificados sin ambiguedad.
+    # ACB Live: actualizacion solo con coincidencia inequívoca.
     try:
         cambios += actualizar_acb_live(partidos)
     except Exception as error:
