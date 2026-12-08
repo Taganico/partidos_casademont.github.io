@@ -2550,7 +2550,16 @@ def main():
             print("ACB LIVE CAMPO", campo_acb, "coincidencias:", len(muestras_acb))
             for muestra_acb in muestras_acb[:2]:
                 print("ACB LIVE MUESTRA:", muestra_acb[:260])
-
+    # DIAGNOSTICO ACB LIVE: marcador y estado del partido de prueba
+        patron_estado_acb = re.compile(
+            r'currentHomeScore\\?"?\s*:\s*(\d+).*?currentAwayScore\\?"?\s*:\s*(\d+)',
+            re.DOTALL
+        )
+        muestras_estado_acb = patron_estado_acb.findall(html_acb_live)
+        print("ACB LIVE: parejas de puntos encontradas:", len(muestras_estado_acb))
+        print("ACB LIVE: primeras parejas:", muestras_estado_acb[:5])
+        print("ACB LIVE: estado FINALIZED:", 'FINALIZED' in html_acb_live)
+        print("ACB LIVE: cuarto 4:", bool(re.search(r'currentQuarter\\?"?\s*:\s*4', html_acb_live)))
 
 
     except Exception as error:
