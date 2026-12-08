@@ -1,15 +1,15 @@
 {
- "actualizado": "08/12/2026 17:06",
+ "actualizado": "08/12/2026 18:17",
  "ACB": [
   {
    "pos": 1,
    "equipo": "Real Madrid",
-   "pj": 10,
-   "pg": 10,
+   "pj": 11,
+   "pg": 11,
    "pp": 0,
-   "pf": 1049,
-   "pc": 847,
-   "dif": 202
+   "pf": 1114,
+   "pc": 893,
+   "dif": 221
   },
   {
    "pos": 2,
@@ -113,16 +113,6 @@
   },
   {
    "pos": 12,
-   "equipo": "Leyma Coruña",
-   "pj": 10,
-   "pg": 4,
-   "pp": 6,
-   "pf": 936,
-   "pc": 1014,
-   "dif": -78
-  },
-  {
-   "pos": 13,
    "equipo": "Baxi Manresa",
    "pj": 10,
    "pg": 4,
@@ -132,7 +122,7 @@
    "dif": -79
   },
   {
-   "pos": 14,
+   "pos": 13,
    "equipo": "Monbus Obradoiro",
    "pj": 11,
    "pg": 4,
@@ -140,6 +130,16 @@
    "pf": 985,
    "pc": 1067,
    "dif": -82
+  },
+  {
+   "pos": 14,
+   "equipo": "Leyma Coruña",
+   "pj": 11,
+   "pg": 4,
+   "pp": 7,
+   "pf": 982,
+   "pc": 1079,
+   "dif": -97
   },
   {
    "pos": 15,
