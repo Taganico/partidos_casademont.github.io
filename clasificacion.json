@@ -1,5 +1,5 @@
 {
- "actualizado": "08/12/2026 18:17",
+ "actualizado": "08/12/2026 19:12",
  "ACB": [
   {
    "pos": 1,
@@ -7,19 +7,19 @@
    "pj": 11,
    "pg": 11,
    "pp": 0,
-   "pf": 1114,
-   "pc": 893,
-   "dif": 221
+   "pf": 1153,
+   "pc": 930,
+   "dif": 223
   },
   {
    "pos": 2,
    "equipo": "Valencia Basket",
-   "pj": 10,
+   "pj": 11,
    "pg": 8,
-   "pp": 2,
-   "pf": 1035,
-   "pc": 911,
-   "dif": 124
+   "pp": 3,
+   "pf": 1045,
+   "pc": 922,
+   "dif": 123
   },
   {
    "pos": 3,
@@ -103,6 +103,16 @@
   },
   {
    "pos": 11,
+   "equipo": "Joventut Badalona",
+   "pj": 11,
+   "pg": 4,
+   "pp": 7,
+   "pf": 901,
+   "pc": 910,
+   "dif": -9
+  },
+  {
+   "pos": 12,
    "equipo": "UCAM Murcia",
    "pj": 10,
    "pg": 4,
@@ -112,7 +122,7 @@
    "dif": -18
   },
   {
-   "pos": 12,
+   "pos": 13,
    "equipo": "Baxi Manresa",
    "pj": 10,
    "pg": 4,
@@ -122,7 +132,7 @@
    "dif": -79
   },
   {
-   "pos": 13,
+   "pos": 14,
    "equipo": "Monbus Obradoiro",
    "pj": 11,
    "pg": 4,
@@ -132,24 +142,14 @@
    "dif": -82
   },
   {
-   "pos": 14,
+   "pos": 15,
    "equipo": "Leyma Coruña",
    "pj": 11,
    "pg": 4,
    "pp": 7,
-   "pf": 982,
-   "pc": 1079,
-   "dif": -97
-  },
-  {
-   "pos": 15,
-   "equipo": "Joventut Badalona",
-   "pj": 10,
-   "pg": 3,
-   "pp": 7,
-   "pf": 890,
-   "pc": 900,
-   "dif": -10
+   "pf": 1019,
+   "pc": 1118,
+   "dif": -99
   },
   {
    "pos": 16,
