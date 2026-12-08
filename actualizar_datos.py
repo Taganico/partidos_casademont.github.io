@@ -2537,6 +2537,13 @@ def main():
         print("ACB LIVE: aparece 94-100:", bool(re.search(r'\b94\s*[-–:]\s*100\b', texto_acb)))
         print("ACB LIVE: aparece 94:", bool(re.search(r'\b94\b', texto_acb)))
         print("ACB LIVE: aparece 100:", bool(re.search(r'\b100\b', texto_acb)))
+        coincidencias_acb = list(re.finditer(r'\b94\s*[-–:]\s*100\b', texto_acb))
+        print("ACB LIVE: coincidencias 94-100:", len(coincidencias_acb))
+        for coincidencia_acb in coincidencias_acb[:3]:
+            inicio_acb = max(0, coincidencia_acb.start() - 180)
+            fin_acb = min(len(texto_acb), coincidencia_acb.end() + 180)
+            print("ACB LIVE: contexto marcador:", texto_acb[inicio_acb:fin_acb])
+
 
     except Exception as error:
         print("ACB LIVE ERROR:", repr(error))
