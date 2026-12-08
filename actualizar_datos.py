@@ -20,6 +20,7 @@ CLASIFICACION = AQUI / "clasificacion.json"
 MANUAL = AQUI / "manual.json"
 
 URL_ACB = "https://www.acb.com/es/liga/equipos/casademont-zaragoza-16/partidos"
+URL_ACB_LIVE = "https://live.acb.com"
 URL_CLAS_ACB = "https://as.com/resultados/baloncesto/acb/2026_2027/clasificacion/"
 URL_LF = "https://www.feb.es/lfendesa/resultados.aspx"
 URL_LF_FEB_2026 = (
