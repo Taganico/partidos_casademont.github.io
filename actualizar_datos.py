@@ -2395,6 +2395,110 @@ def estado_directo_eu(partido):
     return None
 
 
+def actualizar_acb_live(partidos):
+    """Consulta enlaces oficiales y valida identidad, fecha y estado antes de guardar."""
+    from urllib.parse import urljoin
+
+    # El calendario del equipo es la fuente de enlaces. La portada de
+    # ACB Live sirve de respaldo cuando el encuentro esta en juego.
+    paginas = [URL_ACB, "https://live.acb.com"]
+    enlaces = set()
+    patron = re.compile(
+        r'(?:https?://(?:www\.|live\.)?acb\.com)?/es/partidos/'
+        r'[a-z0-9-]*casademont-zaragoza[a-z0-9-]*-\d+/'
+        r'(?:resumen|previa)', re.I
+    )
+    for pagina in paginas:
+        try:
+            html = unescape(descargar(pagina)).replace("\\/", "/")
+            for m in patron.finditer(html):
+                enlace = m.group(0)
+                enlaces.add(urljoin("https://live.acb.com", enlace))
+        except Exception as error:
+            print("ACB LIVE: calendario no disponible:", repr(error))
+
+    # Nunca se usa el enlace fijo de un partido anterior como fuente de directo.
+    print("ACB LIVE: enlaces candidatos:", len(enlaces))
+    hoy = datetime.now(ZoneInfo("Europe/Madrid")).date()
+    coincidencias = {}
+    for url in sorted(enlaces)[:35]:
+        try:
+            html = unescape(descargar(url)).replace('\\"', '"').replace('\\/', '/')
+            pos = html.find('initialMatchHeader')
+            if pos < 0:
+                continue
+            bloque = html[pos:pos + 4500]
+            def campo(patron):
+                m = re.search(patron, bloque, re.I | re.S)
+                return m.group(1) if m else None
+            identificador = campo(r'"matchId"\s*:\s*(\d+)')
+            fecha_hora = campo(r'"start"\s*:\s*"([^"\s]+)"')
+            estado = campo(r'"status"\s*:\s*"([A-Z_]+)"')
+            puntos_local = campo(r'"currentHomeScore"\s*:\s*(\d+)')
+            puntos_visitante = campo(r'"currentAwayScore"\s*:\s*(\d+)')
+            cuarto = campo(r'"currentQuarter"\s*:\s*(\d+)')
+            reloj = campo(r'"timeLeft"\s*:\s*"([^"\s]*)"')
+            equipos = re.findall(r'"fullName"\s*:\s*"([^"]+)"', bloque)
+            if not (identificador and fecha_hora and estado and len(equipos) >= 2):
+                continue
+            try:
+                inicio = datetime.fromisoformat(fecha_hora.replace('Z', '+00:00'))
+                if inicio.tzinfo is None:
+                    continue
+                fecha = inicio.astimezone(ZoneInfo('Europe/Madrid')).date()
+            except ValueError:
+                continue
+            if abs((fecha - hoy).days) > 1:
+                continue
+            local, visitante = equipos[:2]
+            if not any('casademont zaragoza' in normalizar_nombre(n) for n in (local, visitante)):
+                continue
+            candidatos = [p for p in partidos if p.get('c') == 'ACB'
+                          and p.get('d') == fecha.isoformat()
+                          and normalizar_nombre(p.get('loc')) == normalizar_nombre(local)
+                          and normalizar_nombre(p.get('vis')) == normalizar_nombre(visitante)]
+            if len(candidatos) != 1:
+                print('ACB LIVE: partido sin coincidencia unica:', identificador)
+                continue
+            clave = id(candidatos[0])
+            coincidencias.setdefault(clave, []).append((candidatos[0], identificador, estado,
+                puntos_local, puntos_visitante, cuarto, reloj))
+        except Exception as error:
+            print('ACB LIVE: enlace rechazado:', repr(error))
+
+    cambios = 0
+    for opciones in coincidencias.values():
+        ids = {x[1] for x in opciones}
+        if len(ids) != 1:
+            continue
+        partido, identificador, estado, local, visitante, cuarto, reloj = opciones[0]
+        if local is None or visitante is None:
+            continue
+        pl, pv = int(local), int(visitante)
+        if not (0 <= pl <= 250 and 0 <= pv <= 250):
+            continue
+        if estado in ('LIVE', 'IN_PROGRESS', 'INPLAY', 'PLAYING', 'ONGOING'):
+            if partido.get('res'):
+                continue
+            nuevo = {'activo': True, 'puntos_local': pl, 'puntos_visitante': pv,
+                     'periodo': cuarto, 'reloj': reloj, 'fuente': 'ACB Live'}
+            if partido.get('directo') != nuevo:
+                partido['directo'] = nuevo
+                cambios += 1
+                print('ACB LIVE EN DIRECTO:', identificador, pl, pv)
+        elif estado == 'FINALIZED':
+            if partido.pop('directo', None) is not None:
+                cambios += 1
+            if not partido.get('res') and (pl or pv):
+                partido['res'] = f'{pl}-{pv}'
+                gana = pl > pv if partido.get('cond') == 'Local' else pv > pl
+                partido['bal'] = 'Victoria' if gana else 'Derrota'
+                partido['fuente_resultado'] = 'ACB Live'
+                cambios += 1
+                print('ACB LIVE FINAL:', identificador, pl, pv)
+    return cambios
+
+
 def main():
     argumentos = argparse.ArgumentParser()
     argumentos.add_argument(
@@ -2442,7 +2546,7 @@ def main():
             )
 
     print(f"PRUEBA DIRECTO: {directo_prueba}")
-    directo_valido = bool(directo_prueba and directo_prueba.get("puntos_local") is not None and directo_prueba.get("puntos_visitante") is not None) 
+    directo_valido = bool(isinstance(directo_prueba, dict) and directo_prueba.get("puntos_local") is not None and directo_prueba.get("puntos_visitante") is not None) 
     print(f"MARCADOR DIRECTO VALIDO: {directo_valido}")
 
     
@@ -2525,66 +2629,12 @@ def main():
             file=sys.stderr
         )
 
-    # PRUEBA ACB LIVE - SOLO DIAGNOSTICO
+    # ACB Live: solo actualiza partidos identificados sin ambiguedad.
     try:
-        html_acb_live = descargar(URL_ACB_LIVE)
-        print("ACB LIVE: caracteres descargados:", len(html_acb_live))
-        print("ACB LIVE: contiene Casademont:", "casademont" in html_acb_live.lower())
-        print("ACB LIVE: contiene Zaragoza:", "zaragoza" in html_acb_live.lower())
-        import re
-        texto_acb = re.sub(r'<[^>]+>', ' ', html_acb_live)
-        texto_acb = re.sub(r'\s+', ' ', texto_acb)
-        print("ACB LIVE: aparece 94-100:", bool(re.search(r'\b94\s*[-–:]\s*100\b', texto_acb)))
-        print("ACB LIVE: aparece 94:", bool(re.search(r'\b94\b', texto_acb)))
-        print("ACB LIVE: aparece 100:", bool(re.search(r'\b100\b', texto_acb)))
-        coincidencias_acb = list(re.finditer(r'\b94\s*[-–:]\s*100\b', texto_acb))
-        print("ACB LIVE: coincidencias 94-100:", len(coincidencias_acb))
-        for coincidencia_acb in coincidencias_acb[:3]:
-            inicio_acb = max(0, coincidencia_acb.start() - 180)
-            fin_acb = min(len(texto_acb), coincidencia_acb.end() + 180)
-            print("ACB LIVE: contexto marcador:", texto_acb[inicio_acb:fin_acb])
-    # DIAGNOSTICO DE CAMPOS ESTRUCTURADOS ACB LIVE
-        for campo_acb in ('homeScore', 'awayScore', 'localScore', 'visitorScore', 'isLive', 'gameId'):
-            patron_acb = re.compile(r'.{0,100}["\\]?' + re.escape(campo_acb) + r'.{0,160}', re.IGNORECASE)
-            muestras_acb = patron_acb.findall(html_acb_live)
-            print("ACB LIVE CAMPO", campo_acb, "coincidencias:", len(muestras_acb))
-            for muestra_acb in muestras_acb[:2]:
-                print("ACB LIVE MUESTRA:", muestra_acb[:260])
-    # DIAGNOSTICO ACB LIVE: marcador y estado del partido de prueba
-        patron_estado_acb = re.compile(
-            r'currentHomeScore\\?"?\s*:\s*(\d+).*?currentAwayScore\\?"?\s*:\s*(\d+)',
-            re.DOTALL
-        )
-        muestras_estado_acb = patron_estado_acb.findall(html_acb_live)
-        print("ACB LIVE: parejas de puntos encontradas:", len(muestras_estado_acb))
-        print("ACB LIVE: primeras parejas:", muestras_estado_acb[:5])
-        print("ACB LIVE: estado FINALIZED:", 'FINALIZED' in html_acb_live)
-        print("ACB LIVE: cuarto 4:", bool(re.search(r'currentQuarter\\?"?\s*:\s*4', html_acb_live)))
-     # DIAGNOSTICO: identificar el partido asociado al marcador
-        for coincidencia_id_acb in list(re.finditer(r'currentHomeScore', html_acb_live))[:3]:
-            inicio_id_acb = max(0, coincidencia_id_acb.start() - 450)
-            fin_id_acb = min(len(html_acb_live), coincidencia_id_acb.end() + 500)
-            print("ACB LIVE IDENTIFICACION:", html_acb_live[inicio_id_acb:fin_id_acb])
-
-
+        cambios += actualizar_acb_live(partidos)
     except Exception as error:
-        print("ACB LIVE ERROR:", repr(error))
-    # DIAGNOSTICO ACB: localizar enlaces e identificadores de partidos
-    try:
-        html_calendario_acb = descargar(URL_ACB)
-        import re
-        enlaces_acb = re.findall(
-            r'(?:https?://(?:live\.)?acb\.com)?/es/partidos/[^"\s<>]+',
-            html_calendario_acb,
-            flags=re.IGNORECASE
-        )
-        enlaces_acb = list(dict.fromkeys(enlaces_acb))
-        print("ACB IDS: enlaces encontrados:", len(enlaces_acb))
-        for enlace_acb in enlaces_acb[:10]:
-            print("ACB IDS: enlace:", enlace_acb[:250])
-    except Exception as error_ids_acb:
-        print("ACB IDS ERROR:", repr(error_ids_acb))
-    
+        print("ACB LIVE: consulta no disponible:", repr(error))
+
     # =====================================================
     # LIGA FEMENINA
     # Prioridad:
