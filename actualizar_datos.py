@@ -2529,6 +2529,8 @@ def main():
     try:
         html_acb_live = descargar(URL_ACB_LIVE)
         print("ACB LIVE: caracteres descargados:", len(html_acb_live))
+        print("ACB LIVE: contiene Casademont:", "casademont" in html_acb_live.lower())
+        print("ACB LIVE: contiene Zaragoza:", "zaragoza" in html_acb_live.lower())
     except Exception as error:
         print("ACB LIVE ERROR:", repr(error))
 
