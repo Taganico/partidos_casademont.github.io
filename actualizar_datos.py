@@ -2531,6 +2531,13 @@ def main():
         print("ACB LIVE: caracteres descargados:", len(html_acb_live))
         print("ACB LIVE: contiene Casademont:", "casademont" in html_acb_live.lower())
         print("ACB LIVE: contiene Zaragoza:", "zaragoza" in html_acb_live.lower())
+        import re
+        texto_acb = re.sub(r'<[^>]+>', ' ', html_acb_live)
+        texto_acb = re.sub(r'\s+', ' ', texto_acb)
+        print("ACB LIVE: aparece 94-100:", bool(re.search(r'\b94\s*[-–:]\s*100\b', texto_acb)))
+        print("ACB LIVE: aparece 94:", bool(re.search(r'\b94\b', texto_acb)))
+        print("ACB LIVE: aparece 100:", bool(re.search(r'\b100\b', texto_acb)))
+
     except Exception as error:
         print("ACB LIVE ERROR:", repr(error))
 
