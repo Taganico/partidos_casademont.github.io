@@ -2560,6 +2560,11 @@ def main():
         print("ACB LIVE: primeras parejas:", muestras_estado_acb[:5])
         print("ACB LIVE: estado FINALIZED:", 'FINALIZED' in html_acb_live)
         print("ACB LIVE: cuarto 4:", bool(re.search(r'currentQuarter\\?"?\s*:\s*4', html_acb_live)))
+     # DIAGNOSTICO: identificar el partido asociado al marcador
+        for coincidencia_id_acb in list(re.finditer(r'currentHomeScore', html_acb_live))[:3]:
+            inicio_id_acb = max(0, coincidencia_id_acb.start() - 450)
+            fin_id_acb = min(len(html_acb_live), coincidencia_id_acb.end() + 500)
+            print("ACB LIVE IDENTIFICACION:", html_acb_live[inicio_id_acb:fin_id_acb])
 
 
     except Exception as error:
