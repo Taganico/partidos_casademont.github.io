@@ -2543,6 +2543,14 @@ def main():
             inicio_acb = max(0, coincidencia_acb.start() - 180)
             fin_acb = min(len(texto_acb), coincidencia_acb.end() + 180)
             print("ACB LIVE: contexto marcador:", texto_acb[inicio_acb:fin_acb])
+    # DIAGNOSTICO DE CAMPOS ESTRUCTURADOS ACB LIVE
+        for campo_acb in ('homeScore', 'awayScore', 'localScore', 'visitorScore', 'isLive', 'gameId'):
+            patron_acb = re.compile(r'.{0,100}["\\]?' + re.escape(campo_acb) + r'.{0,160}', re.IGNORECASE)
+            muestras_acb = patron_acb.findall(html_acb_live)
+            print("ACB LIVE CAMPO", campo_acb, "coincidencias:", len(muestras_acb))
+            for muestra_acb in muestras_acb[:2]:
+                print("ACB LIVE MUESTRA:", muestra_acb[:260])
+
 
 
     except Exception as error:
