@@ -2525,6 +2525,13 @@ def main():
             file=sys.stderr
         )
 
+    # PRUEBA ACB LIVE - SOLO DIAGNOSTICO
+    try:
+        html_acb_live = descargar(URL_ACB_LIVE)
+        print("ACB LIVE: caracteres descargados:", len(html_acb_live))
+    except Exception as error:
+        print("ACB LIVE ERROR:", repr(error))
+
     # =====================================================
     # LIGA FEMENINA
     # Prioridad:
