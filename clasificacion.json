@@ -1,5 +1,5 @@
 {
- "actualizado": "08/12/2026 11:19",
+ "actualizado": "08/12/2026 12:25",
  "ACB": [
   {
    "pos": 1,
@@ -34,22 +34,22 @@
   {
    "pos": 4,
    "equipo": "Baskonia",
-   "pj": 10,
-   "pg": 6,
+   "pj": 11,
+   "pg": 7,
    "pp": 4,
-   "pf": 928,
-   "pc": 869,
-   "dif": 59
+   "pf": 953,
+   "pc": 892,
+   "dif": 61
   },
   {
    "pos": 5,
    "equipo": "Barça",
-   "pj": 10,
-   "pg": 6,
+   "pj": 11,
+   "pg": 7,
    "pp": 4,
-   "pf": 955,
-   "pc": 929,
-   "dif": 26
+   "pf": 982,
+   "pc": 950,
+   "dif": 32
   },
   {
    "pos": 6,
@@ -114,12 +114,12 @@
   {
    "pos": 12,
    "equipo": "Monbus Obradoiro",
-   "pj": 10,
+   "pj": 11,
    "pg": 4,
-   "pp": 6,
-   "pf": 908,
-   "pc": 981,
-   "dif": -73
+   "pp": 7,
+   "pf": 931,
+   "pc": 1006,
+   "dif": -75
   },
   {
    "pos": 13,
@@ -163,16 +163,6 @@
   },
   {
    "pos": 17,
-   "equipo": "Ilerna Lleida",
-   "pj": 10,
-   "pg": 1,
-   "pp": 9,
-   "pf": 920,
-   "pc": 1042,
-   "dif": -122
-  },
-  {
-   "pos": 18,
    "equipo": "Morabanc Andorra",
    "pj": 10,
    "pg": 1,
@@ -180,6 +170,16 @@
    "pf": 855,
    "pc": 978,
    "dif": -123
+  },
+  {
+   "pos": 18,
+   "equipo": "Ilerna Lleida",
+   "pj": 11,
+   "pg": 1,
+   "pp": 10,
+   "pf": 941,
+   "pc": 1069,
+   "dif": -128
   }
  ],
  "LF": [
