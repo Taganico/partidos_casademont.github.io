@@ -2569,7 +2569,22 @@ def main():
 
     except Exception as error:
         print("ACB LIVE ERROR:", repr(error))
-
+    # DIAGNOSTICO ACB: localizar enlaces e identificadores de partidos
+    try:
+        html_calendario_acb = descargar(URL_ACB)
+        import re
+        enlaces_acb = re.findall(
+            r'(?:https?://(?:live\.)?acb\.com)?/es/partidos/[^"\s<>]+',
+            html_calendario_acb,
+            flags=re.IGNORECASE
+        )
+        enlaces_acb = list(dict.fromkeys(enlaces_acb))
+        print("ACB IDS: enlaces encontrados:", len(enlaces_acb))
+        for enlace_acb in enlaces_acb[:10]:
+            print("ACB IDS: enlace:", enlace_acb[:250])
+    except Exception as error_ids_acb:
+        print("ACB IDS ERROR:", repr(error_ids_acb))
+    
     # =====================================================
     # LIGA FEMENINA
     # Prioridad:
