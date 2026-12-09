@@ -1,5 +1,5 @@
 {
- "actualizado": "07/12/2026 00:28",
+ "actualizado": "09/12/2026 22:10",
  "posiciones": [
   [
    "Liga ACB",
@@ -357,15 +357,16 @@
   },
   {
    "d": "2026-12-09",
-   "t": null,
+   "t": "19:30",
    "loc": "Azulmarino Mallorca Palma",
    "vis": "Casademont Zaragoza",
    "cond": "Visitante",
    "riv": "Azulmarino Mallorca Palma",
    "c": "LF",
    "j": 11,
-   "res": null,
-   "bal": null
+   "res": "97-91",
+   "bal": "Derrota",
+   "fuente_resultado": "FEB"
   },
   {
    "d": "2026-12-13",

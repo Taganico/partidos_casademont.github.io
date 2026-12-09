@@ -1,5 +1,5 @@
 {
- "actualizado": "09/12/2026 20:58",
+ "actualizado": "09/12/2026 22:10",
  "ACB": [
   {
    "pos": 1,
@@ -64,12 +64,12 @@
   {
    "pos": 7,
    "equipo": "Casademont Zaragoza",
-   "pj": 11,
+   "pj": 10,
    "pg": 6,
-   "pp": 5,
-   "pf": 951,
-   "pc": 936,
-   "dif": 15
+   "pp": 4,
+   "pf": 910,
+   "pc": 885,
+   "dif": 25
   },
   {
    "pos": 8,
@@ -164,12 +164,12 @@
   {
    "pos": 17,
    "equipo": "Morabanc Andorra",
-   "pj": 11,
-   "pg": 2,
+   "pj": 10,
+   "pg": 1,
    "pp": 9,
-   "pf": 906,
-   "pc": 1019,
-   "dif": -113
+   "pf": 855,
+   "pc": 978,
+   "dif": -123
   },
   {
    "pos": 18,
@@ -185,16 +185,6 @@
  "LF": [
   {
    "pos": 1,
-   "equipo": "CASADEMONT ZARAGOZA",
-   "pj": 10,
-   "pg": 10,
-   "pp": 0,
-   "pf": 814,
-   "pc": 639,
-   "dif": 175
-  },
-  {
-   "pos": 2,
    "equipo": "VALENCIA B.C.",
    "pj": 11,
    "pg": 10,
@@ -204,24 +194,34 @@
    "dif": 213
   },
   {
+   "pos": 2,
+   "equipo": "CASADEMONT ZARAGOZA",
+   "pj": 11,
+   "pg": 10,
+   "pp": 1,
+   "pf": 905,
+   "pc": 736,
+   "dif": 169
+  },
+  {
    "pos": 3,
    "equipo": "AZULMARINO MALLORCA PALMA",
-   "pj": 10,
-   "pg": 9,
+   "pj": 11,
+   "pg": 10,
    "pp": 1,
-   "pf": 808,
-   "pc": 647,
-   "dif": 161
+   "pf": 905,
+   "pc": 738,
+   "dif": 167
   },
   {
    "pos": 4,
    "equipo": "HOZONO GLOBAL JAIRIS",
-   "pj": 10,
-   "pg": 8,
+   "pj": 11,
+   "pg": 9,
    "pp": 2,
-   "pf": 745,
-   "pc": 638,
-   "dif": 107
+   "pf": 828,
+   "pc": 700,
+   "dif": 128
   },
   {
    "pos": 5,
@@ -235,16 +235,6 @@
   },
   {
    "pos": 6,
-   "equipo": "IMPULSO 360 ESTEPONA",
-   "pj": 10,
-   "pg": 6,
-   "pp": 4,
-   "pf": 668,
-   "pc": 668,
-   "dif": 0
-  },
-  {
-   "pos": 7,
    "equipo": "BAXI FERROL",
    "pj": 10,
    "pg": 6,
@@ -254,17 +244,17 @@
    "dif": -40
   },
   {
-   "pos": 8,
-   "equipo": "MEINS AVENIDA",
-   "pj": 10,
-   "pg": 5,
+   "pos": 7,
+   "equipo": "IMPULSO 360 ESTEPONA",
+   "pj": 11,
+   "pg": 6,
    "pp": 5,
-   "pf": 719,
-   "pc": 720,
-   "dif": -1
+   "pf": 730,
+   "pc": 751,
+   "dif": -21
   },
   {
-   "pos": 9,
+   "pos": 8,
    "equipo": "CADI LA SEU",
    "pj": 10,
    "pg": 5,
@@ -272,6 +262,16 @@
    "pf": 634,
    "pc": 658,
    "dif": -24
+  },
+  {
+   "pos": 9,
+   "equipo": "MEINS AVENIDA",
+   "pj": 11,
+   "pg": 5,
+   "pp": 6,
+   "pf": 794,
+   "pc": 815,
+   "dif": -21
   },
   {
    "pos": 10,
@@ -286,12 +286,12 @@
   {
    "pos": 11,
    "equipo": "SPAR GIRONA",
-   "pj": 10,
-   "pg": 3,
+   "pj": 11,
+   "pg": 4,
    "pp": 7,
-   "pf": 749,
-   "pc": 709,
-   "dif": 40
+   "pf": 844,
+   "pc": 784,
+   "dif": 60
   },
   {
    "pos": 12,
