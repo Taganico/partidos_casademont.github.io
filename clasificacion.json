@@ -1,5 +1,5 @@
 {
- "actualizado": "09/12/2026 19:44",
+ "actualizado": "09/12/2026 20:58",
  "ACB": [
   {
    "pos": 1,
@@ -64,12 +64,12 @@
   {
    "pos": 7,
    "equipo": "Casademont Zaragoza",
-   "pj": 10,
+   "pj": 11,
    "pg": 6,
-   "pp": 4,
-   "pf": 910,
-   "pc": 885,
-   "dif": 25
+   "pp": 5,
+   "pf": 951,
+   "pc": 936,
+   "dif": 15
   },
   {
    "pos": 8,
@@ -164,12 +164,12 @@
   {
    "pos": 17,
    "equipo": "Morabanc Andorra",
-   "pj": 10,
-   "pg": 1,
+   "pj": 11,
+   "pg": 2,
    "pp": 9,
-   "pf": 855,
-   "pc": 978,
-   "dif": -123
+   "pf": 906,
+   "pc": 1019,
+   "dif": -113
   },
   {
    "pos": 18,
@@ -196,12 +196,12 @@
   {
    "pos": 2,
    "equipo": "VALENCIA B.C.",
-   "pj": 10,
-   "pg": 9,
+   "pj": 11,
+   "pg": 10,
    "pp": 1,
-   "pf": 835,
-   "pc": 638,
-   "dif": 197
+   "pf": 914,
+   "pc": 701,
+   "dif": 213
   },
   {
    "pos": 3,
@@ -226,12 +226,12 @@
   {
    "pos": 5,
    "equipo": "MIRAI EUSKOTREN",
-   "pj": 10,
+   "pj": 11,
    "pg": 7,
-   "pp": 3,
-   "pf": 708,
-   "pc": 652,
-   "dif": 56
+   "pp": 4,
+   "pf": 771,
+   "pc": 731,
+   "dif": 40
   },
   {
    "pos": 6,
@@ -276,12 +276,12 @@
   {
    "pos": 10,
    "equipo": "INVERSUS GERNIKA BIZKAIA",
-   "pj": 10,
+   "pj": 11,
    "pg": 5,
-   "pp": 5,
-   "pf": 750,
-   "pc": 794,
-   "dif": -44
+   "pp": 6,
+   "pf": 815,
+   "pc": 877,
+   "dif": -62
   },
   {
    "pos": 11,
@@ -336,12 +336,12 @@
   {
    "pos": 16,
    "equipo": "KUTXABANK ARASKI",
-   "pj": 10,
-   "pg": 0,
+   "pj": 11,
+   "pg": 1,
    "pp": 10,
-   "pf": 593,
-   "pc": 744,
-   "dif": -151
+   "pf": 676,
+   "pc": 809,
+   "dif": -133
   }
  ],
  "EU": [
