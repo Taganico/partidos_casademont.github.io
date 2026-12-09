@@ -72,7 +72,7 @@ let POS=[["Liga ACB","7.º"],["Liga Femenina","1.º"],["EuroLeague W. (Gr. A)","
 const st={tab:"next",c:"Todos",home:false,n:5};
 const CL={ACB:"Liga ACB (masc.)",LF:"Liga Femenina",EU:"EuroLeague Women"};
 const CS={ACB:"Liga ACB",LF:"Liga Femenina",EU:"EuroLeague W."};
-const COL={ACB:"#0B3D91",LF:"#1C9BD8",EU:"#E08A00"};
+const COL={ACB:"#0B3D91",LF:"#E91E8C",EU:"#E08A00"};
 function nowMadrid(){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());const g=k=>+p.find(x=>x.type===k).value;return Date.UTC(g("year"),g("month")-1,g("day"),g("hour")%24,g("minute"))}
 const NOW=nowMadrid(),TODAY=Math.floor(NOW/864e5)*864e5;
 const dayMs=m=>{const [y,mo,d]=m.d.split("-").map(Number);return Date.UTC(y,mo-1,d)};
