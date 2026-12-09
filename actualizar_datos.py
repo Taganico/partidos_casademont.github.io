@@ -2768,6 +2768,7 @@ def main():
         acb = parse_clas_acb(
             a_texto(descargar(URL_CLAS_ACB))
         )
+        print("DEBUG ACB CASADEMONT:", [e for e in acb if "Casademont" in e.get("equipo", "")])
         print(f"Clasificación ACB: {len(acb)} equipos")
 
         if acb:
