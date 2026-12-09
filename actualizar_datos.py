@@ -22,6 +22,7 @@ MANUAL = AQUI / "manual.json"
 URL_ACB = "https://www.acb.com/es/liga/equipos/casademont-zaragoza-16/partidos"
 URL_ACB_LIVE = "https://live.acb.com/es/partidos/casademont-zaragoza-vs-rio-breogan-105458/resumen"
 URL_CLAS_ACB = "https://as.com/resultados/baloncesto/acb/2026_2027/clasificacion/"
+URL_CLAS_ACB_ELPAIS = "https://elpais.com/deportes/resultados/baloncesto/acb/clasificacion/"
 URL_LF = "https://www.feb.es/lfendesa/resultados.aspx"
 URL_LF_FEB_2026 = (
     "https://www.feb.es/competiciones/"
@@ -1334,6 +1335,12 @@ def parse_clas_acb(texto):
         "Ilerna Lleida"
     ]
 
+    # Limitar la lectura a la clasificacion total; la pagina tambien
+    # incluye tablas de casa/fuera que no deben confundirse.
+    corte = re.search(r"Clasificaci[oó]n en casa|ACB 2026/2027 - Casa", texto, re.I)
+    if corte:
+        texto = texto[:corte.start()]
+
     for nombre in nombres:
         patron = re.compile(
             r"(?<!\d)(\d{1,2})\s+"
@@ -1354,6 +1361,12 @@ def parse_clas_acb(texto):
         pf = int(encontrado.group(5))
         pc = int(encontrado.group(6))
 
+        pj = int(encontrado.group(2))
+        pg = int(encontrado.group(3))
+        pp = int(encontrado.group(4))
+        if pj != pg + pp or pj > 45 or pf < 0 or pc < 0:
+            continue
+
         equipos.append({
             "pos": int(encontrado.group(1)),
             "equipo": nombre,
@@ -1368,6 +1381,48 @@ def parse_clas_acb(texto):
     equipos.sort(key=lambda equipo: equipo["pos"])
     return equipos
     
+def seleccionar_clasificacion_acb(anterior):
+    """Compara AS y EL PAIS sin retroceder partidos jugados.
+
+    Solo admite tablas completas y coherentes. Si ninguna supera a la
+    guardada, mantiene la anterior. No mezcla filas de distintas fechas.
+    """
+    fuentes = (("AS", URL_CLAS_ACB), ("EL PAIS", URL_CLAS_ACB_ELPAIS))
+    opciones = []
+    anterior = anterior if isinstance(anterior, list) else []
+    prev = {e.get("equipo"): e for e in anterior if isinstance(e, dict)}
+    for nombre, url in fuentes:
+        try:
+            html = descargar(url)
+            equipos = parse_clas_acb(a_texto(html))
+            if len(equipos) != 18:
+                print(f"ACB CLAS {nombre}: descartada, {len(equipos)}/18 equipos")
+                continue
+            if set(e["pos"] for e in equipos) != set(range(1, 19)):
+                print(f"ACB CLAS {nombre}: posiciones invalidas")
+                continue
+            if any(e["equipo"] in prev and e["pj"] < int(prev[e["equipo"]].get("pj", 0))
+                   for e in equipos):
+                print(f"ACB CLAS {nombre}: descartada, retrocede PJ")
+                continue
+            total = sum(e["pj"] for e in equipos)
+            zaragoza = next(e for e in equipos if e["equipo"] == "Casademont Zaragoza")
+            print(f"ACB CLAS {nombre}: valida, total PJ={total}, Zaragoza PJ={zaragoza['pj']}")
+            opciones.append((total, -len(opciones), nombre, equipos))
+        except Exception as error:
+            print(f"ACB CLAS {nombre}: error {error!r}", file=sys.stderr)
+    if not opciones:
+        print("ACB CLAS: ninguna fuente valida; se conserva la clasificacion")
+        return anterior, None
+    mejor = max(opciones, key=lambda x: (x[0], x[1]))
+    nombre, equipos = mejor[2], mejor[3]
+    print(f"ACB CLAS: seleccionada {nombre}, total PJ={mejor[0]}")
+    if anterior and sum(e.get("pj", 0) for e in anterior) > mejor[0]:
+        print("ACB CLAS: datos guardados mas avanzados; se conservan")
+        return anterior, None
+    return equipos, nombre
+
+
 def parse_clas_lf(texto):
     """Clasificación completa de Liga Femenina Endesa."""
     equipos = []
@@ -2533,7 +2588,7 @@ def main():
                 fuentes_directo_flashscore
             )
 
-    print(f"PRUEBA DIRECTO: {directo_prueba}")
+    print(f"PRUEBA DIRECTO (diagnostico; no garantiza marcador): {directo_prueba}")
     directo_valido = bool(isinstance(directo_prueba, dict) and directo_prueba.get("puntos_local") is not None and directo_prueba.get("puntos_visitante") is not None) 
     print(f"MARCADOR DIRECTO VALIDO: {directo_valido}")
 
@@ -2765,21 +2820,16 @@ def main():
     clasificacion_cambiada = False
 
     try:
-        acb = parse_clas_acb(
-            a_texto(descargar(URL_CLAS_ACB))
-        )
-        print("DEBUG ACB CASADEMONT:", [e for e in acb if "Casademont" in e.get("equipo", "")])
-        print(f"Clasificación ACB: {len(acb)} equipos")
-
-        if acb:
+        anterior_acb = clasificacion.get("ACB", [])
+        acb, fuente_acb = seleccionar_clasificacion_acb(anterior_acb)
+        print(f"Clasificacion ACB: {len(acb)} equipos")
+        print("DEBUG ACB CASADEMONT:",
+              [e for e in acb if "Casademont" in e.get("equipo", "")])
+        if fuente_acb and acb != anterior_acb:
             clasificacion["ACB"] = acb
             clasificacion_cambiada = True
-
     except Exception as error:
-        print(
-            f"Clasificación ACB: error ({error})",
-            file=sys.stderr
-        )
+        print(f"Clasificacion ACB: error ({error})", file=sys.stderr)
 
     try:
         lf = parse_clas_lf(
