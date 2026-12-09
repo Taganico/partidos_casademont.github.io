@@ -1,5 +1,5 @@
 {
- "actualizado": "09/12/2026 22:10",
+ "actualizado": "09/12/2026 23:31",
  "ACB": [
   {
    "pos": 1,
@@ -235,13 +235,13 @@
   },
   {
    "pos": 6,
-   "equipo": "BAXI FERROL",
-   "pj": 10,
+   "equipo": "CADI LA SEU",
+   "pj": 11,
    "pg": 6,
-   "pp": 4,
-   "pf": 732,
-   "pc": 772,
-   "dif": -40
+   "pp": 5,
+   "pf": 712,
+   "pc": 723,
+   "dif": -11
   },
   {
    "pos": 7,
@@ -255,13 +255,13 @@
   },
   {
    "pos": 8,
-   "equipo": "CADI LA SEU",
-   "pj": 10,
-   "pg": 5,
+   "equipo": "BAXI FERROL",
+   "pj": 11,
+   "pg": 6,
    "pp": 5,
-   "pf": 634,
-   "pc": 658,
-   "dif": -24
+   "pf": 797,
+   "pc": 850,
+   "dif": -53
   },
   {
    "pos": 9,
@@ -296,45 +296,35 @@
   {
    "pos": 12,
    "equipo": "INNOVA-TSN LEGANÉS",
-   "pj": 10,
-   "pg": 3,
+   "pj": 11,
+   "pg": 4,
    "pp": 7,
-   "pf": 630,
-   "pc": 708,
-   "dif": -78
+   "pf": 697,
+   "pc": 772,
+   "dif": -75
   },
   {
    "pos": 13,
    "equipo": "MOVISTAR ESTUDIANTES",
-   "pj": 10,
-   "pg": 2,
+   "pj": 11,
+   "pg": 3,
    "pp": 8,
-   "pf": 690,
-   "pc": 782,
-   "dif": -92
+   "pf": 771,
+   "pc": 848,
+   "dif": -77
   },
   {
    "pos": 14,
    "equipo": "CELTA FEMXA ZORKA",
-   "pj": 10,
+   "pj": 11,
    "pg": 1,
-   "pp": 9,
-   "pf": 665,
-   "pc": 775,
-   "dif": -110
+   "pp": 10,
+   "pf": 731,
+   "pc": 856,
+   "dif": -125
   },
   {
    "pos": 15,
-   "equipo": "DURÁN MAQUINARIA ENSINO",
-   "pj": 10,
-   "pg": 1,
-   "pp": 9,
-   "pf": 616,
-   "pc": 812,
-   "dif": -196
-  },
-  {
-   "pos": 16,
    "equipo": "KUTXABANK ARASKI",
    "pj": 11,
    "pg": 1,
@@ -342,6 +332,16 @@
    "pf": 676,
    "pc": 809,
    "dif": -133
+  },
+  {
+   "pos": 16,
+   "equipo": "DURÁN MAQUINARIA ENSINO",
+   "pj": 11,
+   "pg": 1,
+   "pp": 10,
+   "pf": 680,
+   "pc": 879,
+   "dif": -199
   }
  ],
  "EU": [
