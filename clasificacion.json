@@ -1,5 +1,5 @@
 {
- "actualizado": "10/12/2026 05:44",
+ "actualizado": "10/12/2026 07:34",
  "ACB": [
   {
    "pos": 1,
@@ -53,22 +53,22 @@
   },
   {
    "pos": 6,
+   "equipo": "Casademont Zaragoza",
+   "pj": 11,
+   "pg": 7,
+   "pp": 4,
+   "pf": 1024,
+   "pc": 991,
+   "dif": 33
+  },
+  {
+   "pos": 7,
    "equipo": "Río Breogán",
    "pj": 10,
    "pg": 6,
    "pp": 4,
    "pf": 1049,
    "pc": 1024,
-   "dif": 25
-  },
-  {
-   "pos": 7,
-   "equipo": "Casademont Zaragoza",
-   "pj": 10,
-   "pg": 6,
-   "pp": 4,
-   "pf": 910,
-   "pc": 885,
    "dif": 25
   },
   {
@@ -164,12 +164,12 @@
   {
    "pos": 17,
    "equipo": "Morabanc Andorra",
-   "pj": 10,
+   "pj": 11,
    "pg": 1,
-   "pp": 9,
-   "pf": 855,
-   "pc": 978,
-   "dif": -123
+   "pp": 10,
+   "pf": 961,
+   "pc": 1092,
+   "dif": -131
   },
   {
    "pos": 18,
