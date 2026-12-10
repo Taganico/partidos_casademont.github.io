@@ -1,5 +1,5 @@
 {
- "actualizado": "10/12/2026 20:16",
+ "actualizado": "10/12/2026 21:45",
  "ACB": [
   {
    "pos": 1,
@@ -67,9 +67,9 @@
    "pj": 11,
    "pg": 7,
    "pp": 4,
-   "pf": 939,
-   "pc": 929,
-   "dif": 10
+   "pf": 1009,
+   "pc": 1001,
+   "dif": 8
   },
   {
    "pos": 8,
@@ -77,22 +77,32 @@
    "pj": 11,
    "pg": 6,
    "pp": 5,
-   "pf": 1064,
-   "pc": 1043,
-   "dif": 21
+   "pf": 1136,
+   "pc": 1113,
+   "dif": 23
   },
   {
    "pos": 9,
    "equipo": "Unicaja",
-   "pj": 10,
+   "pj": 11,
    "pg": 5,
-   "pp": 5,
-   "pf": 884,
-   "pc": 845,
-   "dif": 39
+   "pp": 6,
+   "pf": 917,
+   "pc": 884,
+   "dif": 33
   },
   {
    "pos": 10,
+   "equipo": "UCAM Murcia",
+   "pj": 11,
+   "pg": 5,
+   "pp": 6,
+   "pf": 923,
+   "pc": 935,
+   "dif": -12
+  },
+  {
+   "pos": 11,
    "equipo": "FIATC Girona",
    "pj": 10,
    "pg": 5,
@@ -102,7 +112,7 @@
    "dif": -61
   },
   {
-   "pos": 11,
+   "pos": 12,
    "equipo": "Joventut Badalona",
    "pj": 11,
    "pg": 4,
@@ -110,16 +120,6 @@
    "pf": 982,
    "pc": 984,
    "dif": -2
-  },
-  {
-   "pos": 12,
-   "equipo": "UCAM Murcia",
-   "pj": 10,
-   "pg": 4,
-   "pp": 6,
-   "pf": 884,
-   "pc": 902,
-   "dif": -18
   },
   {
    "pos": 13,
