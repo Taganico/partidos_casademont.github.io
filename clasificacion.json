@@ -1,5 +1,5 @@
 {
- "actualizado": "10/12/2026 18:55",
+ "actualizado": "10/12/2026 20:16",
  "ACB": [
   {
    "pos": 1,
@@ -63,23 +63,23 @@
   },
   {
    "pos": 7,
-   "equipo": "Río Breogán",
-   "pj": 10,
-   "pg": 6,
+   "equipo": "Surne Bilbao",
+   "pj": 11,
+   "pg": 7,
    "pp": 4,
-   "pf": 1049,
-   "pc": 1024,
-   "dif": 25
+   "pf": 939,
+   "pc": 929,
+   "dif": 10
   },
   {
    "pos": 8,
-   "equipo": "Surne Bilbao",
-   "pj": 10,
+   "equipo": "Río Breogán",
+   "pj": 11,
    "pg": 6,
-   "pp": 4,
-   "pf": 920,
-   "pc": 914,
-   "dif": 6
+   "pp": 5,
+   "pf": 1064,
+   "pc": 1043,
+   "dif": 21
   },
   {
    "pos": 9,
