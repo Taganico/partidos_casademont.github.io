@@ -1,5 +1,5 @@
 {
- "actualizado": "11/12/2026 19:56",
+ "actualizado": "11/12/2026 21:27",
  "ACB": [
   {
    "pos": 1,
@@ -83,6 +83,16 @@
   },
   {
    "pos": 9,
+   "equipo": "FIATC Girona",
+   "pj": 11,
+   "pg": 6,
+   "pp": 5,
+   "pf": 927,
+   "pc": 983,
+   "dif": -56
+  },
+  {
+   "pos": 10,
    "equipo": "Unicaja",
    "pj": 11,
    "pg": 5,
@@ -92,7 +102,7 @@
    "dif": 31
   },
   {
-   "pos": 10,
+   "pos": 11,
    "equipo": "UCAM Murcia",
    "pj": 11,
    "pg": 5,
@@ -100,16 +110,6 @@
    "pf": 969,
    "pc": 979,
    "dif": -10
-  },
-  {
-   "pos": 11,
-   "equipo": "FIATC Girona",
-   "pj": 10,
-   "pg": 5,
-   "pp": 5,
-   "pf": 877,
-   "pc": 938,
-   "dif": -61
   },
   {
    "pos": 12,
@@ -154,12 +154,12 @@
   {
    "pos": 16,
    "equipo": "Recoletas Salud Burgos",
-   "pj": 10,
+   "pj": 11,
    "pg": 3,
-   "pp": 7,
-   "pf": 888,
-   "pc": 916,
-   "dif": -28
+   "pp": 8,
+   "pf": 933,
+   "pc": 966,
+   "dif": -33
   },
   {
    "pos": 17,
