@@ -1,5 +1,5 @@
 {
- "actualizado": "11/12/2026 22:39",
+ "actualizado": "11/12/2026 23:44",
  "ACB": [
   {
    "pos": 1,
@@ -13,16 +13,6 @@
   },
   {
    "pos": 2,
-   "equipo": "La Laguna Tenerife",
-   "pj": 11,
-   "pg": 9,
-   "pp": 2,
-   "pf": 950,
-   "pc": 862,
-   "dif": 88
-  },
-  {
-   "pos": 3,
    "equipo": "Valencia Basket",
    "pj": 11,
    "pg": 8,
@@ -30,6 +20,16 @@
    "pf": 1119,
    "pc": 1003,
    "dif": 116
+  },
+  {
+   "pos": 3,
+   "equipo": "La Laguna Tenerife",
+   "pj": 11,
+   "pg": 8,
+   "pp": 3,
+   "pf": 974,
+   "pc": 894,
+   "dif": 80
   },
   {
    "pos": 4,
@@ -113,6 +113,16 @@
   },
   {
    "pos": 12,
+   "equipo": "Baxi Manresa",
+   "pj": 11,
+   "pg": 5,
+   "pp": 6,
+   "pf": 995,
+   "pc": 1068,
+   "dif": -73
+  },
+  {
+   "pos": 13,
    "equipo": "Joventut Badalona",
    "pj": 11,
    "pg": 4,
@@ -120,16 +130,6 @@
    "pf": 982,
    "pc": 984,
    "dif": -2
-  },
-  {
-   "pos": 13,
-   "equipo": "Baxi Manresa",
-   "pj": 11,
-   "pg": 4,
-   "pp": 7,
-   "pf": 963,
-   "pc": 1044,
-   "dif": -81
   },
   {
    "pos": 14,
