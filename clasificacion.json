@@ -1,5 +1,5 @@
 {
- "actualizado": "12/12/2026 21:24",
+ "actualizado": "12/12/2026 22:41",
  "ACB": [
   {
    "pos": 1,
@@ -7,9 +7,9 @@
    "pj": 12,
    "pg": 12,
    "pp": 0,
-   "pf": 1192,
-   "pc": 949,
-   "dif": 243
+   "pf": 1267,
+   "pc": 1020,
+   "dif": 247
   },
   {
    "pos": 2,
@@ -77,9 +77,9 @@
    "pj": 12,
    "pg": 6,
    "pp": 6,
-   "pf": 1163,
-   "pc": 1163,
-   "dif": 0
+   "pf": 1234,
+   "pc": 1238,
+   "dif": -4
   },
   {
    "pos": 9,
@@ -285,6 +285,16 @@
   },
   {
    "pos": 11,
+   "equipo": "INNOVA-TSN LEGANÉS",
+   "pj": 12,
+   "pg": 5,
+   "pp": 7,
+   "pf": 783,
+   "pc": 842,
+   "dif": -59
+  },
+  {
+   "pos": 12,
    "equipo": "SPAR GIRONA",
    "pj": 11,
    "pg": 4,
@@ -294,24 +304,14 @@
    "dif": 60
   },
   {
-   "pos": 12,
-   "equipo": "INNOVA-TSN LEGANÉS",
-   "pj": 11,
-   "pg": 4,
-   "pp": 7,
-   "pf": 697,
-   "pc": 772,
-   "dif": -75
-  },
-  {
    "pos": 13,
    "equipo": "MOVISTAR ESTUDIANTES",
-   "pj": 11,
+   "pj": 12,
    "pg": 3,
-   "pp": 8,
-   "pf": 771,
-   "pc": 848,
-   "dif": -77
+   "pp": 9,
+   "pf": 841,
+   "pc": 934,
+   "dif": -93
   },
   {
    "pos": 14,
