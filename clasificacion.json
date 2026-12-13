@@ -1,5 +1,5 @@
 {
- "actualizado": "13/12/2026 21:06",
+ "actualizado": "13/12/2026 22:07",
  "ACB": [
   {
    "pos": 1,
@@ -27,9 +27,9 @@
    "pj": 12,
    "pg": 8,
    "pp": 4,
-   "pf": 1137,
-   "pc": 1058,
-   "dif": 79
+   "pf": 1172,
+   "pc": 1086,
+   "dif": 86
   },
   {
    "pos": 4,
@@ -157,9 +157,9 @@
    "pj": 12,
    "pg": 3,
    "pp": 9,
-   "pf": 1041,
-   "pc": 1094,
-   "dif": -53
+   "pf": 1069,
+   "pc": 1129,
+   "dif": -60
   },
   {
    "pos": 17,
@@ -236,12 +236,12 @@
   {
    "pos": 6,
    "equipo": "BAXI FERROL",
-   "pj": 11,
-   "pg": 6,
+   "pj": 12,
+   "pg": 7,
    "pp": 5,
-   "pf": 797,
-   "pc": 850,
-   "dif": -53
+   "pf": 869,
+   "pc": 909,
+   "dif": -40
   },
   {
    "pos": 7,
@@ -315,16 +315,6 @@
   },
   {
    "pos": 14,
-   "equipo": "DURÁN MAQUINARIA ENSINO",
-   "pj": 11,
-   "pg": 1,
-   "pp": 10,
-   "pf": 680,
-   "pc": 879,
-   "dif": -199
-  },
-  {
-   "pos": 15,
    "equipo": "CELTA FEMXA ZORKA",
    "pj": 12,
    "pg": 1,
@@ -334,7 +324,7 @@
    "dif": -155
   },
   {
-   "pos": 16,
+   "pos": 15,
    "equipo": "KUTXABANK ARASKI",
    "pj": 12,
    "pg": 1,
@@ -342,6 +332,16 @@
    "pf": 734,
    "pc": 907,
    "dif": -173
+  },
+  {
+   "pos": 16,
+   "equipo": "DURÁN MAQUINARIA ENSINO",
+   "pj": 12,
+   "pg": 1,
+   "pp": 11,
+   "pf": 739,
+   "pc": 951,
+   "dif": -212
   }
  ],
  "EU": [
