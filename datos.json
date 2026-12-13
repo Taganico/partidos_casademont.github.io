@@ -1,5 +1,5 @@
 {
- "actualizado": "09/12/2026 23:31",
+ "actualizado": "13/12/2026 15:15",
  "posiciones": [
   [
    "Liga ACB",
@@ -377,8 +377,8 @@
    "riv": "Surne Bilbao",
    "c": "ACB",
    "j": 12,
-   "res": null,
-   "bal": null
+   "res": "87-84",
+   "bal": "Derrota"
   },
   {
    "d": "2026-12-13",
@@ -389,8 +389,9 @@
    "riv": "Cadí La Seu",
    "c": "LF",
    "j": 12,
-   "res": null,
-   "bal": null
+   "res": "51-63",
+   "bal": "Victoria",
+   "fuente_resultado": "FEB"
   },
   {
    "d": "2026-12-19",
