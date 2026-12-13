@@ -1,5 +1,5 @@
 {
- "actualizado": "13/12/2026 11:25",
+ "actualizado": "13/12/2026 12:45",
  "ACB": [
   {
    "pos": 1,
@@ -33,16 +33,26 @@
   },
   {
    "pos": 4,
-   "equipo": "Baskonia",
-   "pj": 11,
-   "pg": 7,
+   "equipo": "Casademont Zaragoza",
+   "pj": 12,
+   "pg": 8,
    "pp": 4,
-   "pf": 1014,
-   "pc": 946,
-   "dif": 68
+   "pf": 1057,
+   "pc": 1020,
+   "dif": 37
   },
   {
    "pos": 5,
+   "equipo": "Baskonia",
+   "pj": 12,
+   "pg": 7,
+   "pp": 5,
+   "pf": 1023,
+   "pc": 957,
+   "dif": 66
+  },
+  {
+   "pos": 6,
    "equipo": "Barça",
    "pj": 11,
    "pg": 7,
@@ -52,24 +62,14 @@
    "dif": 56
   },
   {
-   "pos": 6,
-   "equipo": "Casademont Zaragoza",
-   "pj": 11,
-   "pg": 7,
-   "pp": 4,
-   "pf": 1024,
-   "pc": 991,
-   "dif": 33
-  },
-  {
    "pos": 7,
    "equipo": "Surne Bilbao",
-   "pj": 11,
+   "pj": 12,
    "pg": 7,
-   "pp": 4,
-   "pf": 1020,
-   "pc": 1009,
-   "dif": 11
+   "pp": 5,
+   "pf": 1049,
+   "pc": 1042,
+   "dif": 7
   },
   {
    "pos": 8,
@@ -94,12 +94,12 @@
   {
    "pos": 10,
    "equipo": "Unicaja",
-   "pj": 11,
+   "pj": 12,
    "pg": 5,
-   "pp": 6,
-   "pf": 961,
-   "pc": 930,
-   "dif": 31
+   "pp": 7,
+   "pf": 973,
+   "pc": 944,
+   "dif": 29
   },
   {
    "pos": 11,
@@ -123,33 +123,33 @@
   },
   {
    "pos": 13,
-   "equipo": "Joventut Badalona",
-   "pj": 11,
-   "pg": 4,
+   "equipo": "Monbus Obradoiro",
+   "pj": 12,
+   "pg": 5,
    "pp": 7,
-   "pf": 982,
-   "pc": 984,
-   "dif": -2
+   "pf": 1019,
+   "pc": 1098,
+   "dif": -79
   },
   {
    "pos": 14,
-   "equipo": "Monbus Obradoiro",
-   "pj": 11,
-   "pg": 4,
+   "equipo": "Leyma Coruña",
+   "pj": 12,
+   "pg": 5,
    "pp": 7,
-   "pf": 985,
-   "pc": 1067,
-   "dif": -82
+   "pf": 1030,
+   "pc": 1127,
+   "dif": -97
   },
   {
    "pos": 15,
-   "equipo": "Leyma Coruña",
-   "pj": 11,
+   "equipo": "Joventut Badalona",
+   "pj": 12,
    "pg": 4,
-   "pp": 7,
-   "pf": 1019,
-   "pc": 1118,
-   "dif": -99
+   "pp": 8,
+   "pf": 1013,
+   "pc": 1018,
+   "dif": -5
   },
   {
    "pos": 16,
@@ -163,6 +163,16 @@
   },
   {
    "pos": 17,
+   "equipo": "Ilerna Lleida",
+   "pj": 12,
+   "pg": 2,
+   "pp": 10,
+   "pf": 1009,
+   "pc": 1159,
+   "dif": -150
+  },
+  {
+   "pos": 18,
    "equipo": "Morabanc Andorra",
    "pj": 11,
    "pg": 1,
@@ -170,16 +180,6 @@
    "pf": 961,
    "pc": 1092,
    "dif": -131
-  },
-  {
-   "pos": 18,
-   "equipo": "Ilerna Lleida",
-   "pj": 11,
-   "pg": 1,
-   "pp": 10,
-   "pf": 995,
-   "pc": 1147,
-   "dif": -152
   }
  ],
  "LF": [
