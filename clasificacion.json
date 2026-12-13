@@ -1,5 +1,5 @@
 {
- "actualizado": "13/12/2026 17:42",
+ "actualizado": "13/12/2026 18:48",
  "ACB": [
   {
    "pos": 1,
@@ -14,25 +14,15 @@
   {
    "pos": 2,
    "equipo": "Valencia Basket",
-   "pj": 11,
-   "pg": 8,
+   "pj": 12,
+   "pg": 9,
    "pp": 3,
-   "pf": 1119,
-   "pc": 1003,
-   "dif": 116
+   "pf": 1161,
+   "pc": 1039,
+   "dif": 122
   },
   {
    "pos": 3,
-   "equipo": "La Laguna Tenerife",
-   "pj": 11,
-   "pg": 8,
-   "pp": 3,
-   "pf": 974,
-   "pc": 894,
-   "dif": 80
-  },
-  {
-   "pos": 4,
    "equipo": "Baskonia",
    "pj": 12,
    "pg": 8,
@@ -40,6 +30,16 @@
    "pf": 1113,
    "pc": 1037,
    "dif": 76
+  },
+  {
+   "pos": 4,
+   "equipo": "La Laguna Tenerife",
+   "pj": 12,
+   "pg": 8,
+   "pp": 4,
+   "pf": 1011,
+   "pc": 942,
+   "dif": 69
   },
   {
    "pos": 5,
@@ -73,16 +73,26 @@
   },
   {
    "pos": 8,
+   "equipo": "FIATC Girona",
+   "pj": 12,
+   "pg": 7,
+   "pp": 5,
+   "pf": 1026,
+   "pc": 1074,
+   "dif": -48
+  },
+  {
+   "pos": 9,
    "equipo": "UCAM Murcia",
    "pj": 12,
    "pg": 6,
    "pp": 6,
-   "pf": 1023,
-   "pc": 1024,
-   "dif": -1
+   "pf": 1080,
+   "pc": 1069,
+   "dif": 11
   },
   {
-   "pos": 9,
+   "pos": 10,
    "equipo": "Río Breogán",
    "pj": 12,
    "pg": 6,
@@ -90,16 +100,6 @@
    "pf": 1248,
    "pc": 1250,
    "dif": -2
-  },
-  {
-   "pos": 10,
-   "equipo": "FIATC Girona",
-   "pj": 11,
-   "pg": 6,
-   "pp": 5,
-   "pf": 978,
-   "pc": 1037,
-   "dif": -59
   },
   {
    "pos": 11,
@@ -113,22 +113,22 @@
   },
   {
    "pos": 12,
-   "equipo": "Baxi Manresa",
-   "pj": 11,
-   "pg": 5,
-   "pp": 6,
-   "pf": 995,
-   "pc": 1068,
-   "dif": -73
-  },
-  {
-   "pos": 13,
    "equipo": "Monbus Obradoiro",
    "pj": 12,
    "pg": 5,
    "pp": 7,
    "pf": 1062,
    "pc": 1141,
+   "dif": -79
+  },
+  {
+   "pos": 13,
+   "equipo": "Baxi Manresa",
+   "pj": 12,
+   "pg": 5,
+   "pp": 7,
+   "pf": 1031,
+   "pc": 1110,
    "dif": -79
   },
   {
@@ -177,9 +177,9 @@
    "pj": 12,
    "pg": 1,
    "pp": 11,
-   "pf": 1006,
-   "pc": 1146,
-   "dif": -140
+   "pf": 1051,
+   "pc": 1203,
+   "dif": -152
   }
  ],
  "LF": [
