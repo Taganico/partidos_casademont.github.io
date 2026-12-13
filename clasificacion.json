@@ -1,5 +1,5 @@
 {
- "actualizado": "13/12/2026 19:48",
+ "actualizado": "13/12/2026 21:06",
  "ACB": [
   {
    "pos": 1,
@@ -17,12 +17,22 @@
    "pj": 12,
    "pg": 9,
    "pp": 3,
-   "pf": 1199,
-   "pc": 1071,
-   "dif": 128
+   "pf": 1225,
+   "pc": 1079,
+   "dif": 146
   },
   {
    "pos": 3,
+   "equipo": "Barça",
+   "pj": 12,
+   "pg": 8,
+   "pp": 4,
+   "pf": 1137,
+   "pc": 1058,
+   "dif": 79
+  },
+  {
+   "pos": 4,
    "equipo": "Baskonia",
    "pj": 12,
    "pg": 8,
@@ -32,23 +42,13 @@
    "dif": 76
   },
   {
-   "pos": 4,
-   "equipo": "Barça",
-   "pj": 12,
-   "pg": 8,
-   "pp": 4,
-   "pf": 1109,
-   "pc": 1037,
-   "dif": 72
-  },
-  {
    "pos": 5,
    "equipo": "La Laguna Tenerife",
    "pj": 12,
    "pg": 8,
    "pp": 4,
-   "pf": 1040,
-   "pc": 978,
+   "pf": 1051,
+   "pc": 989,
    "dif": 62
   },
   {
@@ -77,8 +77,8 @@
    "pj": 12,
    "pg": 7,
    "pp": 5,
-   "pf": 1062,
-   "pc": 1103,
+   "pf": 1073,
+   "pc": 1114,
    "dif": -41
   },
   {
@@ -127,9 +127,9 @@
    "pj": 12,
    "pg": 5,
    "pp": 7,
-   "pf": 1063,
-   "pc": 1148,
-   "dif": -85
+   "pf": 1071,
+   "pc": 1174,
+   "dif": -103
   },
   {
    "pos": 14,
@@ -157,9 +157,9 @@
    "pj": 12,
    "pg": 3,
    "pp": 9,
-   "pf": 1020,
-   "pc": 1066,
-   "dif": -46
+   "pf": 1041,
+   "pc": 1094,
+   "dif": -53
   },
   {
    "pos": 17,
@@ -185,6 +185,16 @@
  "LF": [
   {
    "pos": 1,
+   "equipo": "VALENCIA B.C.",
+   "pj": 12,
+   "pg": 11,
+   "pp": 1,
+   "pf": 1012,
+   "pc": 759,
+   "dif": 253
+  },
+  {
+   "pos": 2,
    "equipo": "AZULMARINO MALLORCA PALMA",
    "pj": 12,
    "pg": 11,
@@ -194,7 +204,7 @@
    "dif": 196
   },
   {
-   "pos": 2,
+   "pos": 3,
    "equipo": "CASADEMONT ZARAGOZA",
    "pj": 12,
    "pg": 11,
@@ -202,16 +212,6 @@
    "pf": 968,
    "pc": 787,
    "dif": 181
-  },
-  {
-   "pos": 3,
-   "equipo": "VALENCIA B.C.",
-   "pj": 11,
-   "pg": 10,
-   "pp": 1,
-   "pf": 914,
-   "pc": 701,
-   "dif": 213
   },
   {
    "pos": 4,
@@ -315,16 +315,6 @@
   },
   {
    "pos": 14,
-   "equipo": "KUTXABANK ARASKI",
-   "pj": 11,
-   "pg": 1,
-   "pp": 10,
-   "pf": 676,
-   "pc": 809,
-   "dif": -133
-  },
-  {
-   "pos": 15,
    "equipo": "DURÁN MAQUINARIA ENSINO",
    "pj": 11,
    "pg": 1,
@@ -334,7 +324,7 @@
    "dif": -199
   },
   {
-   "pos": 16,
+   "pos": 15,
    "equipo": "CELTA FEMXA ZORKA",
    "pj": 12,
    "pg": 1,
@@ -342,6 +332,16 @@
    "pf": 802,
    "pc": 957,
    "dif": -155
+  },
+  {
+   "pos": 16,
+   "equipo": "KUTXABANK ARASKI",
+   "pj": 12,
+   "pg": 1,
+   "pp": 11,
+   "pf": 734,
+   "pc": 907,
+   "dif": -173
   }
  ],
  "EU": [
