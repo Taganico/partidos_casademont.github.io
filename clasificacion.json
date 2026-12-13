@@ -1,5 +1,5 @@
 {
- "actualizado": "13/12/2026 16:32",
+ "actualizado": "13/12/2026 17:42",
  "ACB": [
   {
    "pos": 1,
@@ -73,6 +73,16 @@
   },
   {
    "pos": 8,
+   "equipo": "UCAM Murcia",
+   "pj": 12,
+   "pg": 6,
+   "pp": 6,
+   "pf": 1023,
+   "pc": 1024,
+   "dif": -1
+  },
+  {
+   "pos": 9,
    "equipo": "Río Breogán",
    "pj": 12,
    "pg": 6,
@@ -82,7 +92,7 @@
    "dif": -2
   },
   {
-   "pos": 9,
+   "pos": 10,
    "equipo": "FIATC Girona",
    "pj": 11,
    "pg": 6,
@@ -92,7 +102,7 @@
    "dif": -59
   },
   {
-   "pos": 10,
+   "pos": 11,
    "equipo": "Unicaja",
    "pj": 12,
    "pg": 5,
@@ -100,16 +110,6 @@
    "pf": 1045,
    "pc": 1020,
    "dif": 25
-  },
-  {
-   "pos": 11,
-   "equipo": "UCAM Murcia",
-   "pj": 11,
-   "pg": 5,
-   "pp": 6,
-   "pf": 969,
-   "pc": 979,
-   "dif": -10
   },
   {
    "pos": 12,
@@ -174,12 +174,12 @@
   {
    "pos": 18,
    "equipo": "Morabanc Andorra",
-   "pj": 11,
+   "pj": 12,
    "pg": 1,
-   "pp": 10,
-   "pf": 961,
-   "pc": 1092,
-   "dif": -131
+   "pp": 11,
+   "pf": 1006,
+   "pc": 1146,
+   "dif": -140
   }
  ],
  "LF": [
