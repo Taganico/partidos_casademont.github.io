@@ -1,5 +1,5 @@
 {
- "actualizado": "13/12/2026 15:15",
+ "actualizado": "16/12/2026 20:14",
  "posiciones": [
   [
    "Liga ACB",
@@ -975,7 +975,23 @@
    "pr": false,
    "fiba_id": "135211",
    "fase": "Primera ronda",
-   "grupo": "A"
+   "grupo": "A",
+   "directo": {
+    "activo": true,
+    "local": "Casademont Zaragoza",
+    "visitante": "KKZ Crvena Zvezda",
+    "puntos_local": 4,
+    "puntos_visitante": 5,
+    "periodo": "Q1",
+    "reloj": "08:13",
+    "fuente": "FIBA"
+   },
+   "estado_visual": {
+    "tipo": "directo",
+    "texto": "EN DIRECTO",
+    "periodo": "Q1",
+    "reloj": "08:13"
+   }
   },
   {
    "d": "2027-01-06",

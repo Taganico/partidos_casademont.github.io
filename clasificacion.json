@@ -1,5 +1,5 @@
 {
- "actualizado": "16/12/2026 19:21",
+ "actualizado": "16/12/2026 20:14",
  "ACB": [
   {
    "pos": 1,
@@ -428,10 +428,10 @@
    "grupo": "F",
    "pos": 1,
    "equipo": "Fenerbahce",
-   "pj": 6,
-   "pg": 5,
+   "pj": 7,
+   "pg": 6,
    "pp": 1,
-   "pts": 11,
+   "pts": 13,
    "pf": 0,
    "pc": 0,
    "dif": 0
@@ -453,11 +453,11 @@
    "fase": "Segunda ronda",
    "grupo": "F",
    "pos": 3,
-   "equipo": "Valencia Basket Club",
-   "pj": 6,
+   "equipo": "Tango Bourges Basket",
+   "pj": 7,
    "pg": 4,
-   "pp": 2,
-   "pts": 10,
+   "pp": 3,
+   "pts": 11,
    "pf": 0,
    "pc": 0,
    "dif": 0
@@ -466,7 +466,7 @@
    "fase": "Segunda ronda",
    "grupo": "F",
    "pos": 4,
-   "equipo": "Tango Bourges Basket",
+   "equipo": "Valencia Basket Club",
    "pj": 6,
    "pg": 4,
    "pp": 2,
