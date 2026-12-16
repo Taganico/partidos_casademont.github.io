@@ -1,5 +1,5 @@
 {
- "actualizado": "16/12/2026 20:14",
+ "actualizado": "16/12/2026 20:55",
  "posiciones": [
   [
    "Liga ACB",
@@ -980,17 +980,17 @@
     "activo": true,
     "local": "Casademont Zaragoza",
     "visitante": "KKZ Crvena Zvezda",
-    "puntos_local": 4,
-    "puntos_visitante": 5,
-    "periodo": "Q1",
-    "reloj": "08:13",
+    "puntos_local": 47,
+    "puntos_visitante": 18,
+    "periodo": "Q2",
+    "reloj": "00:00",
     "fuente": "FIBA"
    },
    "estado_visual": {
     "tipo": "directo",
     "texto": "EN DIRECTO",
-    "periodo": "Q1",
-    "reloj": "08:13"
+    "periodo": "Q2",
+    "reloj": "00:00"
    }
   },
   {

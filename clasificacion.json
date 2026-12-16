@@ -1,5 +1,5 @@
 {
- "actualizado": "16/12/2026 20:14",
+ "actualizado": "16/12/2026 20:55",
  "ACB": [
   {
    "pos": 1,
@@ -375,6 +375,19 @@
    "fase": "Segunda ronda",
    "grupo": "E",
    "pos": 3,
+   "equipo": "Galatasaray Cagdas Faktoring",
+   "pj": 7,
+   "pg": 4,
+   "pp": 3,
+   "pts": 11,
+   "pf": 0,
+   "pc": 0,
+   "dif": 0
+  },
+  {
+   "fase": "Segunda ronda",
+   "grupo": "E",
+   "pos": 4,
    "equipo": "KKZ Crvena Zvezda",
    "pj": 6,
    "pg": 4,
@@ -387,25 +400,12 @@
   {
    "fase": "Segunda ronda",
    "grupo": "E",
-   "pos": 4,
-   "equipo": "Galatasaray Cagdas Faktoring",
-   "pj": 6,
-   "pg": 3,
-   "pp": 3,
-   "pts": 9,
-   "pf": 0,
-   "pc": 0,
-   "dif": 0
-  },
-  {
-   "fase": "Segunda ronda",
-   "grupo": "E",
    "pos": 5,
    "equipo": "Kibirkstis-TOKS",
-   "pj": 6,
+   "pj": 7,
    "pg": 3,
-   "pp": 3,
-   "pts": 9,
+   "pp": 4,
+   "pts": 10,
    "pf": 0,
    "pc": 0,
    "dif": 0
