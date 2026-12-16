@@ -1,5 +1,5 @@
 {
- "actualizado": "16/12/2026 21:35",
+ "actualizado": "16/12/2026 22:19",
  "ACB": [
   {
    "pos": 1,
@@ -349,6 +349,19 @@
    "fase": "Segunda ronda",
    "grupo": "E",
    "pos": 1,
+   "equipo": "Casademont Zaragoza",
+   "pj": 7,
+   "pg": 7,
+   "pp": 0,
+   "pts": 14,
+   "pf": 0,
+   "pc": 0,
+   "dif": 0
+  },
+  {
+   "fase": "Segunda ronda",
+   "grupo": "E",
+   "pos": 2,
    "equipo": "Beretta Famila Schio",
    "pj": 7,
    "pg": 6,
@@ -361,21 +374,8 @@
   {
    "fase": "Segunda ronda",
    "grupo": "E",
-   "pos": 2,
-   "equipo": "Casademont Zaragoza",
-   "pj": 6,
-   "pg": 6,
-   "pp": 0,
-   "pts": 12,
-   "pf": 0,
-   "pc": 0,
-   "dif": 0
-  },
-  {
-   "fase": "Segunda ronda",
-   "grupo": "E",
    "pos": 3,
-   "equipo": "Galatasaray Cagdas Faktoring",
+   "equipo": "KKZ Crvena Zvezda",
    "pj": 7,
    "pg": 4,
    "pp": 3,
@@ -388,11 +388,11 @@
    "fase": "Segunda ronda",
    "grupo": "E",
    "pos": 4,
-   "equipo": "KKZ Crvena Zvezda",
-   "pj": 6,
+   "equipo": "Galatasaray Cagdas Faktoring",
+   "pj": 7,
    "pg": 4,
-   "pp": 2,
-   "pts": 10,
+   "pp": 3,
+   "pts": 11,
    "pf": 0,
    "pc": 0,
    "dif": 0

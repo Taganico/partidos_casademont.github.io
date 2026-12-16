@@ -1,5 +1,5 @@
 {
- "actualizado": "16/12/2026 21:35",
+ "actualizado": "16/12/2026 22:19",
  "posiciones": [
   [
    "Liga ACB",
@@ -970,27 +970,17 @@
    "riv": "KKZ Crvena Zvezda",
    "c": "EU",
    "j": 11,
-   "res": null,
-   "bal": null,
+   "res": "93-42",
+   "bal": "Victoria",
    "pr": false,
    "fiba_id": "135211",
    "fase": "Primera ronda",
    "grupo": "A",
-   "directo": {
-    "activo": true,
-    "local": "Casademont Zaragoza",
-    "visitante": "KKZ Crvena Zvezda",
-    "puntos_local": 78,
-    "puntos_visitante": 36,
-    "periodo": "Q4",
-    "reloj": "04:17",
-    "fuente": "FIBA"
-   },
    "estado_visual": {
-    "tipo": "directo",
-    "texto": "EN DIRECTO",
-    "periodo": "Q4",
-    "reloj": "04:17"
+    "tipo": "final",
+    "texto": "FINAL",
+    "periodo": null,
+    "reloj": null
    }
   },
   {
