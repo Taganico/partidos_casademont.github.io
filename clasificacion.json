@@ -1,5 +1,5 @@
 {
- "actualizado": "19/12/2026 20:24",
+ "actualizado": "19/12/2026 20:57",
  "ACB": [
   {
    "pos": 1,
@@ -97,9 +97,9 @@
    "pj": 13,
    "pg": 6,
    "pp": 7,
-   "pf": 1102,
-   "pc": 1066,
-   "dif": 36
+   "pf": 1128,
+   "pc": 1088,
+   "dif": 40
   },
   {
    "pos": 11,
@@ -137,9 +137,9 @@
    "pj": 13,
    "pg": 4,
    "pp": 9,
-   "pf": 1102,
-   "pc": 1118,
-   "dif": -16
+   "pf": 1124,
+   "pc": 1144,
+   "dif": -20
   },
   {
    "pos": 15,
@@ -185,6 +185,16 @@
  "LF": [
   {
    "pos": 1,
+   "equipo": "AZULMARINO MALLORCA PALMA",
+   "pj": 13,
+   "pg": 12,
+   "pp": 1,
+   "pf": 1072,
+   "pc": 855,
+   "dif": 217
+  },
+  {
+   "pos": 2,
    "equipo": "VALENCIA B.C.",
    "pj": 12,
    "pg": 11,
@@ -192,16 +202,6 @@
    "pf": 1012,
    "pc": 759,
    "dif": 253
-  },
-  {
-   "pos": 2,
-   "equipo": "AZULMARINO MALLORCA PALMA",
-   "pj": 12,
-   "pg": 11,
-   "pp": 1,
-   "pf": 996,
-   "pc": 800,
-   "dif": 196
   },
   {
    "pos": 3,
@@ -216,12 +216,12 @@
   {
    "pos": 4,
    "equipo": "HOZONO GLOBAL JAIRIS",
-   "pj": 12,
-   "pg": 10,
+   "pj": 13,
+   "pg": 11,
    "pp": 2,
-   "pf": 899,
-   "pc": 762,
-   "dif": 137
+   "pf": 991,
+   "pc": 833,
+   "dif": 158
   },
   {
    "pos": 5,
@@ -265,23 +265,23 @@
   },
   {
    "pos": 9,
-   "equipo": "INVERSUS GERNIKA BIZKAIA",
-   "pj": 12,
+   "equipo": "SPAR GIRONA",
+   "pj": 13,
    "pg": 6,
-   "pp": 6,
-   "pf": 900,
-   "pc": 945,
-   "dif": -45
+   "pp": 7,
+   "pf": 1028,
+   "pc": 908,
+   "dif": 120
   },
   {
    "pos": 10,
-   "equipo": "SPAR GIRONA",
-   "pj": 12,
-   "pg": 5,
+   "equipo": "INVERSUS GERNIKA BIZKAIA",
+   "pj": 13,
+   "pg": 6,
    "pp": 7,
-   "pf": 945,
-   "pc": 855,
-   "dif": 90
+   "pf": 955,
+   "pc": 1021,
+   "dif": -66
   },
   {
    "pos": 11,
@@ -296,12 +296,12 @@
   {
    "pos": 12,
    "equipo": "INNOVA-TSN LEGANÉS",
-   "pj": 12,
+   "pj": 13,
    "pg": 5,
-   "pp": 7,
-   "pf": 783,
-   "pc": 842,
-   "dif": -59
+   "pp": 8,
+   "pf": 836,
+   "pc": 925,
+   "dif": -89
   },
   {
    "pos": 13,
@@ -336,12 +336,12 @@
   {
    "pos": 16,
    "equipo": "KUTXABANK ARASKI",
-   "pj": 12,
+   "pj": 13,
    "pg": 1,
-   "pp": 11,
-   "pf": 734,
-   "pc": 907,
-   "dif": -173
+   "pp": 12,
+   "pf": 805,
+   "pc": 999,
+   "dif": -194
   }
  ],
  "EU": [
