@@ -1,5 +1,5 @@
 {
- "actualizado": "19/12/2026 23:59",
+ "actualizado": "20/12/2026 00:37",
  "posiciones": [
   [
    "Liga ACB",
@@ -136,7 +136,14 @@
    "j": 2,
    "res": "78-89",
    "bal": "Victoria",
-   "pr": false
+   "pr": false,
+   "fiba_id": "135152",
+   "estado_visual": {
+    "tipo": "final",
+    "texto": "FINAL",
+    "periodo": null,
+    "reloj": null
+   }
   },
   {
    "d": "2026-10-25",
@@ -173,7 +180,14 @@
    "j": 3,
    "res": "77-55",
    "bal": "Victoria",
-   "pr": false
+   "pr": false,
+   "fiba_id": "135154",
+   "estado_visual": {
+    "tipo": "final",
+    "texto": "FINAL",
+    "periodo": null,
+    "reloj": null
+   }
   },
   {
    "d": "2026-10-31",
@@ -284,7 +298,14 @@
    "j": 5,
    "res": "91-82",
    "bal": "Victoria",
-   "pr": true
+   "pr": true,
+   "fiba_id": "135158",
+   "estado_visual": {
+    "tipo": "final",
+    "texto": "FINAL",
+    "periodo": null,
+    "reloj": null
+   }
   },
   {
    "d": "2026-11-29",
@@ -316,7 +337,8 @@
     "texto": "✅ FINAL",
     "periodo": null,
     "reloj": null
-   }
+   },
+   "fiba_id": "135160"
   },
   {
    "d": "2026-12-05",
@@ -873,94 +895,6 @@
    "j": 34,
    "res": null,
    "bal": null
-  },
-  {
-   "d": "2026-10-21",
-   "t": "00:00",
-   "loc": "Athinaikos Qualco",
-   "vis": "Casademont Zaragoza",
-   "cond": "Visitante",
-   "riv": "Athinaikos Qualco",
-   "c": "EU",
-   "j": 7,
-   "res": "78-89",
-   "bal": "Victoria",
-   "pr": false,
-   "fiba_id": "135152",
-   "fase": "",
-   "grupo": "",
-   "estado_visual": {
-    "tipo": "final",
-    "texto": "FINAL",
-    "periodo": null,
-    "reloj": null
-   }
-  },
-  {
-   "d": "2026-10-29",
-   "t": "00:00",
-   "loc": "Casademont Zaragoza",
-   "vis": "Kibirkstis-TOKS",
-   "cond": "Local",
-   "riv": "Kibirkstis-TOKS",
-   "c": "EU",
-   "j": 8,
-   "res": "77-55",
-   "bal": "Victoria",
-   "pr": false,
-   "fiba_id": "135154",
-   "fase": "",
-   "grupo": "",
-   "estado_visual": {
-    "tipo": "final",
-    "texto": "FINAL",
-    "periodo": null,
-    "reloj": null
-   }
-  },
-  {
-   "d": "2026-11-25",
-   "t": "00:00",
-   "loc": "Casademont Zaragoza",
-   "vis": "Athinaikos Qualco",
-   "cond": "Local",
-   "riv": "Athinaikos Qualco",
-   "c": "EU",
-   "j": 9,
-   "res": "91-82",
-   "bal": "Victoria",
-   "pr": true,
-   "fiba_id": "135158",
-   "fase": "",
-   "grupo": "",
-   "estado_visual": {
-    "tipo": "final",
-    "texto": "FINAL",
-    "periodo": null,
-    "reloj": null
-   }
-  },
-  {
-   "d": "2026-12-02",
-   "t": "00:00",
-   "loc": "Kibirkstis-TOKS",
-   "vis": "Casademont Zaragoza",
-   "cond": "Visitante",
-   "riv": "Kibirkstis-TOKS",
-   "c": "EU",
-   "j": 10,
-   "res": "79-84",
-   "bal": "Victoria",
-   "pr": false,
-   "fiba_id": "135160",
-   "fase": "",
-   "grupo": "",
-   "estado_visual": {
-    "tipo": "final",
-    "texto": "FINAL",
-    "periodo": null,
-    "reloj": null
-   }
   },
   {
    "d": "2026-12-16",
