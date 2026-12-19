@@ -2542,6 +2542,57 @@ def actualizar_acb_live(partidos):
     return cambios
 
 
+
+def normalizar_equipo_eu(nombre):
+    nombre = normalizar_nombre(nombre)
+    alias = {
+        "kibirkstis mru": "kibirkstis", "kibirkstis toks": "kibirkstis",
+        "athinaikos": "athinaikos", "athinaikos qualco": "athinaikos",
+    }
+    return alias.get(nombre, nombre)
+
+
+def eliminar_duplicados_eu(partidos):
+    """Conserva un partido por fecha, equipos y resultado, sin inferir duplicados dudosos."""
+    grupos = {}
+    for p in partidos:
+        if p.get("c") != "EU":
+            continue
+        clave = (p.get("d"), normalizar_equipo_eu(p.get("loc")),
+                 normalizar_equipo_eu(p.get("vis")))
+        if not all(clave):
+            continue
+        grupos.setdefault(clave, []).append(p)
+
+    quitar = set()
+    for clave, grupo in grupos.items():
+        if len(grupo) < 2:
+            continue
+        # Solo deduplicar si ambos marcadores son iguales, o ambos sin resultado.
+        # Si hay discrepancia, no tocar nada y avisar.
+        marcadores = {p.get("res") for p in grupo}
+        if len(marcadores) != 1:
+            print("EU DUPLICADO CONFLICTIVO, revisar:", clave, marcadores)
+            continue
+        # Preferir la jornada original más baja para conservar el orden de la V5.
+        principal = min(grupo, key=lambda p: (int(p.get("j") or 999), not bool(p.get("fiba_id"))))
+        for duplicado in grupo:
+            if duplicado is principal:
+                continue
+            if not principal.get("fiba_id") and duplicado.get("fiba_id"):
+                principal["fiba_id"] = duplicado["fiba_id"]
+            if not principal.get("estado_visual") and duplicado.get("estado_visual"):
+                principal["estado_visual"] = duplicado["estado_visual"]
+            if not principal.get("fase") and duplicado.get("fase"):
+                principal["fase"] = duplicado["fase"]
+            if not principal.get("grupo") and duplicado.get("grupo"):
+                principal["grupo"] = duplicado["grupo"]
+            quitar.add(id(duplicado))
+            print("EU DUPLICADO ELIMINADO:", clave, "jornada", duplicado.get("j"))
+    if quitar:
+        partidos[:] = [p for p in partidos if id(p) not in quitar]
+    return len(quitar)
+
 def main():
     argumentos = argparse.ArgumentParser()
     argumentos.add_argument(
@@ -2907,15 +2958,14 @@ def main():
                 partido_json["fiba_id"] = partido_id
                 cambios += 1
             elif not candidatos_id and not candidatos_nombre and fecha:
-                # No duplicar un encuentro ya presente con los mismos equipos.
-                # Si existe uno sin ID y fecha diferente, dejarlo pendiente
-                # de revision manual en vez de crear otro registro.
+                # Si el encuentro ya existe con estos equipos pero otra fecha,
+                # evitar crear duplicados sin poder verificar el cambio.
                 similares = [p for p in partidos if p.get("c") == "EU"
-                             and normalizar_nombre(p.get("loc")) == local
-                             and normalizar_nombre(p.get("vis")) == visitante]
+                             and normalizar_equipo_eu(p.get("loc")) == normalizar_equipo_eu(partido_fiba["local"])
+                             and normalizar_equipo_eu(p.get("vis")) == normalizar_equipo_eu(partido_fiba["visitante"])
+                             and not p.get("fiba_id")]
                 if similares:
-                    print("EU POSIBLE DUPLICADO; no se crea:", partido_id,
-                          partido_fiba["local"], partido_fiba["visitante"])
+                    print("EU SIN ASOCIAR: posible cambio de fecha:", partido_id)
                     continue
                 # No crear sin fecha, ni si el identificador ya está en uso.
                 if any(str(p.get("fiba_id", "")) == partido_id for p in partidos):
@@ -2940,17 +2990,14 @@ def main():
                       partido_id, partido_fiba["local"], partido_fiba["visitante"], fecha)
                 continue
 
-            # Actualizar horarios FIBA de partidos existentes, sin tocar resultados.
-            # Solo aceptar fecha/hora si proceden de un evento con ID identificado.
+            # Actualizar fecha/hora solo con dato FIBA verificable y partido identificado.
             if not partido_json.get("res"):
                 nueva_fecha = partido_fiba.get("fecha")
                 nueva_hora = partido_fiba.get("hora")
                 if nueva_fecha and partido_json.get("d") != nueva_fecha:
-                    print("EU FECHA:", partido_id, partido_json.get("d"), "->", nueva_fecha)
                     partido_json["d"] = nueva_fecha
                     cambios += 1
                 if nueva_hora and nueva_hora != "00:00" and partido_json.get("t") != nueva_hora:
-                    print("EU HORA:", partido_id, partido_json.get("t"), "->", nueva_hora)
                     partido_json["t"] = nueva_hora
                     cambios += 1
 
@@ -3032,6 +3079,9 @@ def main():
         )
 
         print("clasificacion.json actualizado")
+
+    # Limpiar duplicados ya guardados, aunque no haya resultados nuevos.
+    cambios += eliminar_duplicados_eu(partidos)
 
     if args.pos:
         datos["posiciones"] = [
