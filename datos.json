@@ -1,5 +1,5 @@
 {
- "actualizado": "16/12/2026 22:19",
+ "actualizado": "19/12/2026 23:11",
  "posiciones": [
   [
    "Liga ACB",
@@ -402,8 +402,9 @@
    "riv": "Baxi Ferrol",
    "c": "LF",
    "j": 13,
-   "res": null,
-   "bal": null
+   "res": "89-65",
+   "bal": "Victoria",
+   "fuente_resultado": "FEB"
   },
   {
    "d": "2026-12-20",
