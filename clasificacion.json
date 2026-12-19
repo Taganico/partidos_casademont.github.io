@@ -1,5 +1,5 @@
 {
- "actualizado": "19/12/2026 23:11",
+ "actualizado": "19/12/2026 23:50",
  "ACB": [
   {
    "pos": 1,
@@ -195,6 +195,16 @@
   },
   {
    "pos": 2,
+   "equipo": "CASADEMONT ZARAGOZA",
+   "pj": 13,
+   "pg": 12,
+   "pp": 1,
+   "pf": 1057,
+   "pc": 852,
+   "dif": 205
+  },
+  {
+   "pos": 3,
    "equipo": "VALENCIA B.C.",
    "pj": 12,
    "pg": 11,
@@ -202,16 +212,6 @@
    "pf": 1012,
    "pc": 759,
    "dif": 253
-  },
-  {
-   "pos": 3,
-   "equipo": "CASADEMONT ZARAGOZA",
-   "pj": 12,
-   "pg": 11,
-   "pp": 1,
-   "pf": 968,
-   "pc": 787,
-   "dif": 181
   },
   {
    "pos": 4,
@@ -225,16 +225,6 @@
   },
   {
    "pos": 5,
-   "equipo": "BAXI FERROL",
-   "pj": 12,
-   "pg": 7,
-   "pp": 5,
-   "pf": 869,
-   "pc": 909,
-   "dif": -40
-  },
-  {
-   "pos": 6,
    "equipo": "MIRAI EUSKOTREN",
    "pj": 13,
    "pg": 7,
@@ -244,7 +234,7 @@
    "dif": 21
   },
   {
-   "pos": 7,
+   "pos": 6,
    "equipo": "IMPULSO 360 ESTEPONA",
    "pj": 13,
    "pg": 7,
@@ -252,6 +242,16 @@
    "pf": 862,
    "pc": 890,
    "dif": -28
+  },
+  {
+   "pos": 7,
+   "equipo": "BAXI FERROL",
+   "pj": 13,
+   "pg": 7,
+   "pp": 6,
+   "pf": 934,
+   "pc": 998,
+   "dif": -64
   },
   {
    "pos": 8,
