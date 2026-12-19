@@ -1,5 +1,5 @@
 {
- "actualizado": "19/12/2026 20:57",
+ "actualizado": "19/12/2026 21:32",
  "ACB": [
   {
    "pos": 1,
@@ -225,16 +225,6 @@
   },
   {
    "pos": 5,
-   "equipo": "MIRAI EUSKOTREN",
-   "pj": 12,
-   "pg": 7,
-   "pp": 5,
-   "pf": 833,
-   "pc": 802,
-   "dif": 31
-  },
-  {
-   "pos": 6,
    "equipo": "BAXI FERROL",
    "pj": 12,
    "pg": 7,
@@ -244,7 +234,27 @@
    "dif": -40
   },
   {
+   "pos": 6,
+   "equipo": "MIRAI EUSKOTREN",
+   "pj": 13,
+   "pg": 7,
+   "pp": 6,
+   "pf": 887,
+   "pc": 866,
+   "dif": 21
+  },
+  {
    "pos": 7,
+   "equipo": "IMPULSO 360 ESTEPONA",
+   "pj": 13,
+   "pg": 7,
+   "pp": 6,
+   "pf": 862,
+   "pc": 890,
+   "dif": -28
+  },
+  {
+   "pos": 8,
    "equipo": "CADI LA SEU",
    "pj": 12,
    "pg": 6,
@@ -252,16 +262,6 @@
    "pf": 763,
    "pc": 786,
    "dif": -23
-  },
-  {
-   "pos": 8,
-   "equipo": "IMPULSO 360 ESTEPONA",
-   "pj": 12,
-   "pg": 6,
-   "pp": 6,
-   "pf": 798,
-   "pc": 836,
-   "dif": -38
   },
   {
    "pos": 9,
@@ -275,6 +275,16 @@
   },
   {
    "pos": 10,
+   "equipo": "MEINS AVENIDA",
+   "pj": 13,
+   "pg": 6,
+   "pp": 7,
+   "pf": 935,
+   "pc": 977,
+   "dif": -42
+  },
+  {
+   "pos": 11,
    "equipo": "INVERSUS GERNIKA BIZKAIA",
    "pj": 13,
    "pg": 6,
@@ -282,16 +292,6 @@
    "pf": 955,
    "pc": 1021,
    "dif": -66
-  },
-  {
-   "pos": 11,
-   "equipo": "MEINS AVENIDA",
-   "pj": 12,
-   "pg": 5,
-   "pp": 7,
-   "pf": 856,
-   "pc": 906,
-   "dif": -50
   },
   {
    "pos": 12,
@@ -326,12 +326,12 @@
   {
    "pos": 15,
    "equipo": "CELTA FEMXA ZORKA",
-   "pj": 12,
+   "pj": 13,
    "pg": 1,
-   "pp": 11,
-   "pf": 802,
-   "pc": 957,
-   "dif": -155
+   "pp": 12,
+   "pf": 873,
+   "pc": 1036,
+   "dif": -163
   },
   {
    "pos": 16,
