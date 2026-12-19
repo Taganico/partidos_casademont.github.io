@@ -1,5 +1,5 @@
 {
- "actualizado": "19/12/2026 18:07",
+ "actualizado": "19/12/2026 18:37",
  "ACB": [
   {
    "pos": 1,
@@ -73,6 +73,16 @@
   },
   {
    "pos": 8,
+   "equipo": "UCAM Murcia",
+   "pj": 13,
+   "pg": 7,
+   "pp": 6,
+   "pf": 1088,
+   "pc": 1075,
+   "dif": 13
+  },
+  {
+   "pos": 9,
    "equipo": "FIATC Girona",
    "pj": 12,
    "pg": 7,
@@ -80,16 +90,6 @@
    "pf": 1073,
    "pc": 1114,
    "dif": -41
-  },
-  {
-   "pos": 9,
-   "equipo": "UCAM Murcia",
-   "pj": 12,
-   "pg": 6,
-   "pp": 6,
-   "pf": 1080,
-   "pc": 1069,
-   "dif": 11
   },
   {
    "pos": 10,
@@ -154,12 +154,12 @@
   {
    "pos": 16,
    "equipo": "Recoletas Salud Burgos",
-   "pj": 12,
+   "pj": 13,
    "pg": 3,
-   "pp": 9,
-   "pf": 1069,
-   "pc": 1129,
-   "dif": -60
+   "pp": 10,
+   "pf": 1075,
+   "pc": 1137,
+   "dif": -62
   },
   {
    "pos": 17,
@@ -306,15 +306,25 @@
   {
    "pos": 13,
    "equipo": "MOVISTAR ESTUDIANTES",
-   "pj": 12,
+   "pj": 13,
    "pg": 3,
-   "pp": 9,
-   "pf": 841,
-   "pc": 934,
-   "dif": -93
+   "pp": 10,
+   "pf": 900,
+   "pc": 996,
+   "dif": -96
   },
   {
    "pos": 14,
+   "equipo": "DURÁN MAQUINARIA ENSINO",
+   "pj": 13,
+   "pg": 2,
+   "pp": 11,
+   "pf": 801,
+   "pc": 1010,
+   "dif": -209
+  },
+  {
+   "pos": 15,
    "equipo": "CELTA FEMXA ZORKA",
    "pj": 12,
    "pg": 1,
@@ -324,7 +334,7 @@
    "dif": -155
   },
   {
-   "pos": 15,
+   "pos": 16,
    "equipo": "KUTXABANK ARASKI",
    "pj": 12,
    "pg": 1,
@@ -332,16 +342,6 @@
    "pf": 734,
    "pc": 907,
    "dif": -173
-  },
-  {
-   "pos": 16,
-   "equipo": "DURÁN MAQUINARIA ENSINO",
-   "pj": 12,
-   "pg": 1,
-   "pp": 11,
-   "pf": 739,
-   "pc": 951,
-   "dif": -212
   }
  ],
  "EU": [
