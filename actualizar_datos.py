@@ -2593,6 +2593,103 @@ def eliminar_duplicados_eu(partidos):
         partidos[:] = [p for p in partidos if id(p) not in quitar]
     return len(quitar)
 
+
+class FilasCalendarioFEB(HTMLParser):
+    """Lee las celdas de cada fila de la tabla oficial FEB."""
+    def __init__(self):
+        super().__init__()
+        self.filas = []
+        self.fila = None
+        self.celda = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "tr":
+            self.fila = []
+        elif tag in ("td", "th") and self.fila is not None:
+            self.celda = []
+
+    def handle_data(self, data):
+        if self.celda is not None:
+            self.celda.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in ("td", "th") and self.celda is not None:
+            self.fila.append(" ".join(" ".join(self.celda).split()))
+            self.celda = None
+        elif tag == "tr" and self.fila is not None:
+            if self.fila:
+                self.filas.append(self.fila)
+            self.fila = None
+            self.celda = None
+
+
+def calendario_lf_feb(html):
+    """Devuelve solo partidos Casademont con fecha y hora explícitas en FEB."""
+    lector = FilasCalendarioFEB()
+    lector.feed(html)
+    encontrados = []
+    for celdas in lector.filas:
+        texto = " | ".join(celdas)
+        fecha = re.search(r"(?<!\d)(\d{2})/(\d{2})/(20\d{2})(?!\d)", texto)
+        hora = re.search(r"(?<!\d)([01]?\d|2[0-3]):([0-5]\d)(?!\d)", texto)
+        if not fecha or not hora:
+            continue
+        equipos = []
+        for celda in celdas:
+            # La celda de equipos contiene 'LOCAL - VISITANTE'.
+            if " - " not in celda:
+                continue
+            partes = celda.split(" - ", 1)
+            if len(partes) == 2 and all(re.search(r"[A-Za-zÁÉÍÓÚÜÑ]", x) for x in partes):
+                equipos = partes
+                break
+        if len(equipos) != 2:
+            continue
+        local, visitante = map(str.strip, equipos)
+        if "casademont zaragoza" not in (normalizar_nombre(local), normalizar_nombre(visitante)):
+            continue
+        try:
+            fecha_iso = datetime.strptime(fecha.group(0), "%d/%m/%Y").date().isoformat()
+        except ValueError:
+            continue
+        encontrados.append({"d": fecha_iso, "t": f"{int(hora.group(1)):02d}:{hora.group(2)}",
+                           "loc": local, "vis": visitante})
+    return encontrados
+
+
+def actualizar_horarios_lf(partidos):
+    """Actualiza exclusivamente fechas/horas de LF; nunca marcadores."""
+    try:
+        candidatos = calendario_lf_feb(descargar(URL_LF_FEB_2026))
+    except Exception as error:
+        print("LF HORARIOS: FEB no disponible:", repr(error), file=sys.stderr)
+        return 0
+    print("LF HORARIOS: candidatos oficiales:", len(candidatos))
+    cambios = 0
+    hoy = datetime.now(ZoneInfo("Europe/Madrid")).date()
+    for partido in partidos:
+        if partido.get("c") != "LF" or partido.get("res"):
+            continue
+        fecha_actual = convertir_fecha(partido.get("d"))
+        if fecha_actual is None or fecha_actual < hoy:
+            continue
+        local = normalizar_lf(partido.get("loc"))
+        visitante = normalizar_lf(partido.get("vis"))
+        iguales = [c for c in candidatos if normalizar_lf(c["loc"]) == local
+                  and normalizar_lf(c["vis"]) == visitante
+                  and abs((convertir_fecha(c["d"]) - fecha_actual).days) <= 14]
+        # Una sola coincidencia, para evitar confundir ida/vuelta o jornadas.
+        if len(iguales) != 1:
+            continue
+        dato = iguales[0]
+        for campo in ("d", "t"):
+            if partido.get(campo) != dato[campo]:
+                print("LF HORARIO J", partido.get("j"), campo,
+                      partido.get(campo), "->", dato[campo], "[FEB]")
+                partido[campo] = dato[campo]
+                cambios += 1
+    return cambios
+
 def main():
     argumentos = argparse.ArgumentParser()
     argumentos.add_argument(
@@ -2728,6 +2825,9 @@ def main():
         cambios += actualizar_acb_live(partidos)
     except Exception as error:
         print("ACB LIVE: consulta no disponible:", repr(error))
+
+    # Calendario oficial FEB, independiente de los resultados.
+    cambios += actualizar_horarios_lf(partidos)
 
     # =====================================================
     # LIGA FEMENINA
