@@ -1160,7 +1160,7 @@ def parse_lf(texto, fuente="EL PAÍS"):
             resultado = None
 
         fecha_iso = None
-        hora = "00:00"
+        hora = None
 
         coincidencia_fecha = re.search(
             r"\b(\d{1,2})"
@@ -2907,13 +2907,23 @@ def main():
                 partido_json["fiba_id"] = partido_id
                 cambios += 1
             elif not candidatos_id and not candidatos_nombre and fecha:
+                # No duplicar un encuentro ya presente con los mismos equipos.
+                # Si existe uno sin ID y fecha diferente, dejarlo pendiente
+                # de revision manual en vez de crear otro registro.
+                similares = [p for p in partidos if p.get("c") == "EU"
+                             and normalizar_nombre(p.get("loc")) == local
+                             and normalizar_nombre(p.get("vis")) == visitante]
+                if similares:
+                    print("EU POSIBLE DUPLICADO; no se crea:", partido_id,
+                          partido_fiba["local"], partido_fiba["visitante"])
+                    continue
                 # No crear sin fecha, ni si el identificador ya está en uso.
                 if any(str(p.get("fiba_id", "")) == partido_id for p in partidos):
                     print("EU: ID duplicado rechazado", partido_id)
                     continue
                 jornadas = [int(p.get("j") or 0) for p in partidos if p.get("c") == "EU"]
                 partido_json = {
-                    "d": fecha, "t": partido_fiba.get("hora") or "00:00",
+                    "d": fecha, "t": partido_fiba.get("hora"),
                     "loc": partido_fiba["local"], "vis": partido_fiba["visitante"],
                     "cond": "Local" if partido_fiba["codigo_local"] == "ZARAG" else "Visitante",
                     "riv": partido_fiba["visitante"] if partido_fiba["codigo_local"] == "ZARAG" else partido_fiba["local"],
@@ -2929,6 +2939,20 @@ def main():
                 print("EU SIN ASOCIAR (fecha o identidad insuficiente):",
                       partido_id, partido_fiba["local"], partido_fiba["visitante"], fecha)
                 continue
+
+            # Actualizar horarios FIBA de partidos existentes, sin tocar resultados.
+            # Solo aceptar fecha/hora si proceden de un evento con ID identificado.
+            if not partido_json.get("res"):
+                nueva_fecha = partido_fiba.get("fecha")
+                nueva_hora = partido_fiba.get("hora")
+                if nueva_fecha and partido_json.get("d") != nueva_fecha:
+                    print("EU FECHA:", partido_id, partido_json.get("d"), "->", nueva_fecha)
+                    partido_json["d"] = nueva_fecha
+                    cambios += 1
+                if nueva_hora and nueva_hora != "00:00" and partido_json.get("t") != nueva_hora:
+                    print("EU HORA:", partido_id, partido_json.get("t"), "->", nueva_hora)
+                    partido_json["t"] = nueva_hora
+                    cambios += 1
 
             puntos_local = partido_fiba.get("puntos_local")
             puntos_visitante = partido_fiba.get("puntos_visitante")
