@@ -96,9 +96,14 @@ def consultar_directo_sportsapi():
         300862,  # Casademont Zaragoza Femenino
     }
 
-    for partido in datos.get("data", []):
-        local = partido.get("home", {})
-        visitante = partido.get("away", {})
+    eventos = datos.get("data", []) if isinstance(datos, dict) else []
+    if not isinstance(eventos, list):
+        return None
+    for partido in eventos:
+        if not isinstance(partido, dict):
+            continue
+        local = partido.get("home") or {}
+        visitante = partido.get("away") or {}
 
         if (
             local.get("id") not in ids_casademont
@@ -106,12 +111,25 @@ def consultar_directo_sportsapi():
         ):
             continue
 
-        marcador_local = partido.get("homeScore", {}).get("current")
-        marcador_visitante = partido.get("awayScore", {}).get("current")
+        marcador_local = (partido.get("homeScore") or {}).get("current")
+        marcador_visitante = (partido.get("awayScore") or {}).get("current")
 
         if marcador_local is None or marcador_visitante is None:
             continue
-
+        # Un evento finalizado no debe publicarse como marcador en directo.
+        estado_api = str((partido.get("status") or {}).get("type", "")).lower() if isinstance(partido.get("status"), dict) else str(partido.get("status") or "").lower()
+        if estado_api in ("finished", "final", "ended", "completed", "notstarted", "scheduled"):
+            continue
+        try:
+            marca = int(partido.get("startTimestamp"))
+            if marca > 10**12:
+                marca //= 1000
+            if abs(datetime.now(timezone.utc).timestamp() - marca) > 6 * 3600:
+                continue
+            if not (0 <= int(marcador_local) <= 250 and 0 <= int(marcador_visitante) <= 250):
+                continue
+        except (TypeError, ValueError, OverflowError):
+            continue
         resultado = {
             "estado": "directo",
             "equipo": "Casademont Zaragoza",
@@ -122,7 +140,7 @@ def consultar_directo_sportsapi():
             "periodo": partido.get("period"),
             "reloj": partido.get("clock"),
             "id_partido": partido.get("id"),
-            "fecha": partido.get("startTimestamp"),
+            "fecha": marca,
             "competicion": partido.get("league", {}).get("name"),
             "fuente": "SportsAPI",
         }
@@ -647,7 +665,7 @@ def normalizar_lf(nombre):
         "uni girona f":
             "spar girona",
 
-        "cadí la seu":
+        "cadi la seu":
             "cadi la seu",
         "cadi la seu f":
             "cadi la seu",
@@ -761,6 +779,16 @@ def parse_lf_feb_2026(texto):
     )
 
     for encontrado in patron.finditer(texto):
+        # Fecha y hora deben ser válidas y de la temporada actual.
+        try:
+            fecha_comprobada = datetime.strptime(
+                f"{encontrado.group(7)}-{encontrado.group(6)}-{encontrado.group(5)}",
+                "%Y-%m-%d"
+            ).date()
+        except ValueError:
+            continue
+        if not (datetime(2026, 7, 1).date() <= fecha_comprobada <= datetime(2027, 6, 30).date()):
+            continue
         candidato = crear_candidato_lf(
             fecha=(
                 f"{encontrado.group(7)}-"
@@ -775,7 +803,7 @@ def parse_lf_feb_2026(texto):
             fuente="FEB"
         )
 
-        if candidato is not None:
+        if candidato is not None and fecha_comprobada <= datetime.now(ZoneInfo("Europe/Madrid")).date():
             candidatos.append(candidato)
 
     return candidatos
@@ -862,10 +890,9 @@ def buscar_resultado_lf(
     ):
         return None
 
-    fecha_base = datetime.strptime(
-        fecha_esperada,
-        "%Y-%m-%d"
-    ).date()
+    fecha_base = convertir_fecha(fecha_esperada)
+    if fecha_base is None or fecha_base > datetime.now(ZoneInfo("Europe/Madrid")).date():
+        return None
 
     for fuente, candidatos in resultados_por_fuente:
         coincidencias = []
@@ -903,8 +930,9 @@ def buscar_resultado_lf(
             coincidencias.append(candidato)
 
         # Solo se acepta una coincidencia inequívoca.
-        if len(coincidencias) == 1:
-            resultado = coincidencias[0]
+        unicos = {(c["d"], tuple(c["res"]), c["loc"], c["vis"]): c for c in coincidencias}
+        if len(unicos) == 1:
+            resultado = next(iter(unicos.values()))
 
             print(
                 f"LF J{partido.get('j')}: "
@@ -1472,17 +1500,18 @@ def parse_partidos_eu(html):
         if partido_id in ids_encontrados:
             continue
 
-        inicio = max(0, encontrado.start() - 1000)
+        inicio = encontrado.start()
 
         if indice + 1 < len(coincidencias):
-            final = coincidencias[indice + 1].start()
+            final = min(coincidencias[indice + 1].start(), encontrado.start() + 8000)
         else:
-            final = min(
-                len(contenido),
-                encontrado.start() + 8000
-            )
+            final = min(len(contenido), encontrado.start() + 8000)
 
         fragmento = contenido[inicio:final]
+        # Evitar mezclar campos de dos partidos: exigir que el bloque
+        # comience en el ID del encuentro que estamos procesando.
+        if not fragmento.startswith('"gameId"'):
+            continue
 
         equipo_a = re.search(
             r'"teamA"\s*:\s*\{.*?'
@@ -1665,6 +1694,11 @@ def parse_partidos_eu(html):
                 continue
 
         ids_encontrados.add(partido_id)
+        if local_codigo == "ZARAG" or visitante_codigo == "ZARAG":
+            print(f"EU FIBA ID={partido_id} {local_codigo}-{visitante_codigo} "
+                  f"marcador={puntos_local}-{puntos_visitante} "
+                  f"estado={estado} fecha={fecha_iso} hora={hora_local} "
+                  f"periodo={periodo}")
 
         partidos.append({
             "id": partido_id,
@@ -2483,8 +2517,8 @@ def main():
  # Guardar marcador en directo de SportsAPI
     if directo_sportsapi and str(directo_sportsapi.get("estado", "")).lower() == "directo":
         fecha_api = directo_sportsapi.get("fecha")
-        local_api = directo_sportsapi.get("local", "").casefold()
-        visitante_api = directo_sportsapi.get("visitante", "").casefold()
+        local_api = str(directo_sportsapi.get("local") or "").casefold()
+        visitante_api = str(directo_sportsapi.get("visitante") or "").casefold()
 
         if fecha_api:
             fecha_partido = datetime.fromtimestamp(
@@ -2789,9 +2823,12 @@ def main():
                                  and not p.get("fiba_id")
                                  and normalizar_nombre(p.get("loc")) == local
                                  and normalizar_nombre(p.get("vis")) == visitante
-                                 and (not fecha or p.get("d") == fecha)]
+                                 and fecha is not None and p.get("d") == fecha]
             if len(candidatos_id) == 1:
                 partido_json = candidatos_id[0]
+                if fecha and partido_json.get("d") and abs((convertir_fecha(fecha) - convertir_fecha(partido_json["d"])).days) > 30:
+                    print("EU ID: fecha discrepante, no se modifica", partido_id)
+                    continue
             elif not candidatos_id and len(candidatos_nombre) == 1:
                 partido_json = candidatos_nombre[0]
                 partido_json["fiba_id"] = partido_id
