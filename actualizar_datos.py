@@ -1456,6 +1456,48 @@ def parse_clas_lf(texto):
     equipos.sort(key=lambda equipo: equipo["pos"])
     return equipos
 
+# Horarios comprobados en fichas individuales (Europe/Madrid).
+# No asignar horas a los demas encuentros sin confirmacion.
+HORAS_EU_VERIFICADAS = {
+    "135208": ("2027-01-06", "18:00"),  # Galatasaray - Zaragoza; calendario Scores TV facilitado
+    "135221": ("2027-01-13", "20:00"),  # Zaragoza - Schio
+    "135220": ("2027-01-20", "18:00"),  # Estrella Roja - Zaragoza
+    "135217": ("2027-01-27", "20:00"),  # Zaragoza - Galatasaray
+    "135212": ("2027-02-02", "20:00"),  # Schio - Zaragoza
+}
+
+
+def corregir_metadatos_eu(partidos):
+    """Normaliza exclusivamente segunda ronda y horas de Euroliga."""
+    cambios = 0
+    for partido in partidos:
+        if partido.get("c") != "EU":
+            continue
+        fid = str(partido.get("fiba_id") or "")
+        if fid in {"135211", "135208", "135221", "135220", "135217", "135212"}:
+            for campo, valor in (("fase", "Segunda ronda"), ("grupo", "E")):
+                if partido.get(campo) != valor:
+                    partido[campo] = valor
+                    cambios += 1
+        confirmado = HORAS_EU_VERIFICADAS.get(fid)
+        if confirmado and not partido.get("res"):
+            if fid == "135208" and partido.get("d") != confirmado[0]:
+                print("EU AVISO: fecha FIBA difiere del calendario Scores TV para 135208")
+                partido["d"] = confirmado[0]
+                cambios += 1
+            if partido.get("d") != confirmado[0]:
+                continue
+            if partido.get("t") != confirmado[1]:
+                partido["t"] = confirmado[1]
+                cambios += 1
+                print(f"EU HORA VERIFICADA ID={fid}: {confirmado[1]}")
+        elif partido.get("t") == "00:00" and not partido.get("res"):
+            partido["t"] = None
+            cambios += 1
+            print(f"EU HORA PENDIENTE ID={fid}: se elimina 00:00 no confirmado")
+    return cambios
+
+
 def consultar_hora_fiba(partido):
     """Consulta la ficha FIBA del encuentro; nunca presupone 00:00."""
     codigo_a = partido.get("codigo_local")
@@ -2967,10 +3009,12 @@ def main():
         europeos = [p for p in partidos_eu if
                      p.get("codigo_local") == "ZARAG" or
                      p.get("codigo_visitante") == "ZARAG"]
-        horarios_scores = consultar_horarios_scores_eu(europeos)
+        horarios_scores = {}  # Scores TV devuelve HTTP 403 en GitHub Actions
         for partido_fiba in europeos:
             if not partido_fiba.get("hora"):
-                partido_fiba["hora"] = horarios_scores.get(str(partido_fiba["id"]))
+                verificada = HORAS_EU_VERIFICADAS.get(str(partido_fiba["id"]))
+                if verificada:
+                    partido_fiba["hora"] = verificada[1]
             # Solo consultar fichas sin hora y de partidos futuros.
             fecha_fiba = convertir_fecha(partido_fiba.get("fecha"))
             if (not partido_fiba.get("hora") and fecha_fiba
@@ -3033,7 +3077,7 @@ def main():
             if not partido_json.get("res"):
                 nueva_fecha = partido_fiba.get("fecha")
                 nueva_hora = partido_fiba.get("hora")
-                if nueva_fecha and partido_json.get("d") != nueva_fecha:
+                if nueva_fecha and partido_id != "135208" and partido_json.get("d") != nueva_fecha:
                     partido_json["d"] = nueva_fecha
                     cambios += 1
                 if nueva_hora and nueva_hora != "00:00" and partido_json.get("t") != nueva_hora:
@@ -3116,6 +3160,7 @@ def main():
 
     # Limpiar duplicados ya guardados, aunque no haya resultados nuevos.
     cambios += eliminar_duplicados_eu(partidos)
+    cambios += corregir_metadatos_eu(partidos)
 
     if args.pos:
         datos["posiciones"] = [
