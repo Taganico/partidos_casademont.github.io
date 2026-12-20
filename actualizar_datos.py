@@ -251,23 +251,19 @@ class FormularioJornadasFEB(HTMLParser):
             self.option_actual = atributos.get("value", "")
             self.texto_option = []
 
-        def handle_data(self, data):
-            if self.option_actual is not None:
-                self.texto_option.append(data)
+    def handle_data(self, data):
+        if self.option_actual is not None:
+            self.texto_option.append(data)
 
-        def handle_endtag(self, tag):
-            if tag == "option" and self.select_actual:
-                texto = " ".join(self.texto_option).strip()
+    def handle_endtag(self, tag):
+        if tag == "option" and self.select_actual:
+            texto = " ".join(self.texto_option).strip()
+            self.selects[self.select_actual].append((self.option_actual, texto))
+            self.option_actual = None
+            self.texto_option = []
+        elif tag == "select":
+            self.select_actual = None
 
-                self.selects[self.select_actual].append(
-                (self.option_actual, texto)
-                )
-
-                self.option_actual = None
-                self.texto_option = []
-
-            elif tag == "select":
-                self.select_actual = None
 
 def descargar_lf_multifuente():
     """
@@ -362,7 +358,7 @@ def buscar_directo_en_fuentes(fuentes):
             html = descargar(url)
             directo = parser(html)
 
-            if directo:
+            if isinstance(directo, dict):
                 directo["fuente"] = nombre_fuente
                 return directo
 
@@ -481,7 +477,7 @@ def parse_flashscore_directo(html):
 
     # Reloj del periodo, por ejemplo 06:24.
     reloj_encontrado = re.search(
-        r"(?<!\d)([0-9]|10):[0-5][0-9](?!\d)",
+        r"(?<!\d)(?:[0-9]|10):[0-5][0-9](?!\d)",
         bloque
     )
 
@@ -505,7 +501,7 @@ def parse_flashscore_directo(html):
         puntos_visitante = int(puntos_visitante)
 
         if (
-   ocal <= 250
+            0 <= puntos_local <= 250
             and 0 <= puntos_visitante <= 250
             and not (
                 puntos_local == 0
@@ -786,60 +782,14 @@ def parse_lf_feb_2026(texto):
 
 
 def parse_lf_secundaria(texto, fuente):
-    candidatos = []
+    """No inferir resultados de texto plano sin fecha y equipos verificables.
 
-    patron = re.compile(
-        r"([A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9 .()'/-]+?)\s+"
-        r"(\d{1,3})\s*-\s*(\d{1,3})\s+"
-        r"([A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9 .()'/-]+?)"
-        r"(?=\s+(?:S-|D-|L-|M-|X-|J-|V-|\d{1,2}/|"
-        r"Jornada|$))",
-        re.IGNORECASE
-    )
-
-    for encontrado in patron.finditer(texto):
-        bloque = encontrado.group(0)
-
-        fecha_encontrada = re.search(
-            r"(\d{1,2})[/-](\d{1,2})"
-            r"(?:[/-](\d{2,4}))?",
-            bloque
-        )
-
-        if fecha_encontrada is None:
-            continue
-
-        dia = int(fecha_encontrada.group(1))
-        mes = int(fecha_encontrada.group(2))
-        ano_texto = fecha_encontrada.group(3)
-
-        if ano_texto:
-            ano = int(ano_texto)
-
-            if ano < 100:
-                ano += 2000
-
-            fecha = f"{ano:04d}-{mes:02d}-{dia:02d}"
-        else:
-            fecha = fecha_temporada_lf(
-                dia,
-                mes
-            )
-
-        candidato = crear_candidato_lf(
-            fecha=fecha,
-            hora=None,
-            local=encontrado.group(1).strip(),
-            visitante=encontrado.group(4).strip(),
-            puntos_local=encontrado.group(2),
-            puntos_visitante=encontrado.group(3),
-            fuente=fuente
-        )
-
-        if candidato is not None:
-            candidatos.append(candidato)
-
-    return candidatos
+    Las paginas secundarias cambian de formato; un marcador aislado
+    puede pertenecer a otro encuentro. Se omite hasta disponer de
+    un extractor estructurado y comprobado.
+    """
+    print(f"LF {fuente}: formato secundario no validado; se omite")
+    return []
 
 
 def descargar_resultados_lf():
@@ -1630,10 +1580,7 @@ def parse_partidos_eu(html):
 
         if en_directo:
             estado = "En vivo"
-        elif (
-            puntos_local is not None
-            and puntos_visitante is not None
-        ):
+        elif re.search(r'"(?:status|gameStatus)"\s*:\s*"(?:FINAL|FINISHED|FINALIZED|COMPLETED)"', fragmento, re.I) and puntos_local is not None and puntos_visitante is not None:
             estado = "Finalizado"
         else:
             estado = "Programado"
@@ -2042,216 +1989,8 @@ def buscar_por_prioridad(
 def aplicar(partidos, competicion, resultados):
     cambios = 0
 
-    # -----------------------------------------
-    # LIGA FEMENINA - Fuente oficial FEB
-    # Actualiza fecha, hora y resultado
-    # -----------------------------------------
     if competicion == "LF":
-
-        import unicodedata
-
-        def normalizar_equipo(nombre):
-            nombre = unicodedata.normalize(
-                "NFKD",
-                nombre or ""
-            )
-            nombre = "".join(
-                caracter
-                for caracter in nombre
-                if not unicodedata.combining(caracter)
-            )
-            nombre = nombre.casefold()
-            nombre = re.sub(r"[^a-z0-9]+", " ", nombre)
-            return re.sub(r"\s+", " ", nombre).strip()
-
-        for partido in partidos:
-
-            if partido.get("c") != "LF":
-                continue
-
-            local_esperado = partido.get("loc", "")
-            visitante_esperado = partido.get("vis", "")
-            fecha_esperada = partido.get("d")
-
-            if (
-                not local_esperado
-                or not visitante_esperado
-                or not fecha_esperada
-            ):
-                continue
-
-            local_normalizado = normalizar_equipo(
-                local_esperado
-            )
-            visitante_normalizado = normalizar_equipo(
-                visitante_esperado
-            )
-
-            coincidencia_valida = None
-
-            for dato in resultados:
-
-                fecha_fuente = dato.get("d")
-                bloque = dato.get("bloque", "")
-
-                if not fecha_fuente or not bloque:
-                    continue
-
-                # VALIDACIÓN 1:
-                # La fecha debe ser exactamente la del calendario 2026/27.
-                # Así se impide utilizar el mismo enfrentamiento
-                # de una temporada anterior.
-                if fecha_fuente != fecha_esperada:
-                    continue
-
-                bloque_normalizado = normalizar_equipo(
-                    bloque
-                )
-
-                # VALIDACIÓN 2:
-                # Deben aparecer los dos equipos.
-                if local_normalizado not in bloque_normalizado:
-                    continue
-
-                if visitante_normalizado not in bloque_normalizado:
-                    continue
-
-                # VALIDACIÓN 3:
-                # Los equipos deben aparecer en el orden correcto:
-                # primero local y después visitante.
-                posicion_local = bloque_normalizado.find(
-                    local_normalizado
-                )
-                posicion_visitante = bloque_normalizado.find(
-                    visitante_normalizado
-                )
-
-                if posicion_local >= posicion_visitante:
-                    continue
-
-                # VALIDACIÓN 4:
-                # Solo se considera válido un marcador con
-                # dos valores numéricos y distinto de 0-0.
-                marcador = dato.get("res")
-
-                if marcador is not None:
-
-                    if (
-                        not isinstance(marcador, (tuple, list))
-                        or len(marcador) != 2
-                    ):
-                        continue
-
-                    try:
-                        puntos_local = int(marcador[0])
-                        puntos_visitante = int(marcador[1])
-                    except (TypeError, ValueError):
-                        continue
-
-                    if (
-                        puntos_local == 0
-                        and puntos_visitante == 0
-                    ):
-                        marcador = None
-                    else:
-                        marcador = (
-                            puntos_local,
-                            puntos_visitante
-                        )
-
-                coincidencia_valida = {
-                    "d": fecha_fuente,
-                    "t": dato.get("t"),
-                    "res": marcador,
-                    "fuente": dato.get(
-                        "fuente_resultado",
-                        "FEB"
-                    )
-                }
-
-                break
-
-            if coincidencia_valida is None:
-                print(
-                    f"LF J{partido.get('j')}: "
-                    f"sin coincidencia estricta para "
-                    f"{local_esperado} - "
-                    f"{visitante_esperado} "
-                    f"el {fecha_esperada}"
-                )
-
-                # Diagnóstico: mostrar candidatos de la fuente
-                # que contienen alguno de los dos equipos.
-                for candidato in resultados:
-                    bloque_candidato = normalizar_equipo(
-                        candidato.get("bloque", "")
-                    )
-
-                    aparece_local = (
-                        local_normalizado
-                        in bloque_candidato
-                    )
-                    aparece_visitante = (
-                        visitante_normalizado
-                        in bloque_candidato
-                    )
-
-                    if aparece_local or aparece_visitante:
-                        print(
-                            "  CANDIDATO LF: "
-                            f"fecha={candidato.get('d')} | "
-                            f"hora={candidato.get('t')} | "
-                            f"resultado={candidato.get('res')} | "
-                            f"bloque={candidato.get('bloque', '')[:180]}"
-                        )
-
-                continue
-
-            nueva_hora = coincidencia_valida.get("t")
-
-            if (
-                nueva_hora
-                and partido.get("t") != nueva_hora
-            ):
-                print(
-                    f"LF J{partido.get('j')}: "
-                    f"hora {partido.get('t')} -> "
-                    f"{nueva_hora}"
-                )
-                partido["t"] = nueva_hora
-                cambios += 1
-
-            marcador = coincidencia_valida.get("res")
-
-            if marcador is None:
-                print(
-                    f"LF J{partido.get('j')}: "
-                    "partido localizado, pero sin "
-                    "resultado oficial confirmado"
-                )
-                continue
-
-            # No sobrescribir un resultado que ya existe.
-            if partido.get("res"):
-                continue
-
-            puntos_local, puntos_visitante = marcador
-
-            partido["fuente_resultado"] = (
-                coincidencia_valida["fuente"]
-            )
-
-            print(
-                f"LF J{partido.get('j')}: "
-                f"{local_esperado} "
-                f"{puntos_local}-{puntos_visitante} "
-                f"{visitante_esperado} "
-                f"[{coincidencia_valida['fuente']}]"
-            )
-
-            cambios += 1
-
-        return cambios
+        raise ValueError("LF debe actualizarse mediante buscar_resultado_lf")
 
     # -----------------------------------------
     # ACB
@@ -2357,10 +2096,10 @@ def estado_directo_eu(partido):
         ZoneInfo("Europe/Madrid")
     )
 
-    es_directo = partido.get("isLive") is True
+    es_directo = partido.get("estado") == "En vivo"
 
-    periodo = partido.get("currentPeriod")
-    reloj = partido.get("chrono")
+    periodo = partido.get("periodo")
+    reloj = partido.get("reloj")
 
     local = partido.get("local", "")
     visitante = partido.get("visitante", "")
@@ -2742,7 +2481,7 @@ def main():
 
     
  # Guardar marcador en directo de SportsAPI
-    if directo_sportsapi:
+    if directo_sportsapi and str(directo_sportsapi.get("estado", "")).lower() == "directo":
         fecha_api = directo_sportsapi.get("fecha")
         local_api = directo_sportsapi.get("local", "").casefold()
         visitante_api = directo_sportsapi.get("visitante", "").casefold()
@@ -2766,16 +2505,15 @@ def main():
                 local = partido.get("loc", "").casefold()
                 visitante = partido.get("vis", "").casefold()
 
-                if (
-                    ("zaragoza" in local and "zaragoza" in local_api)
-                    or ("zaragoza" in visitante and "zaragoza" in visitante_api)
-                ):
+                # Exigir coincidencia de ambos equipos y orden local/visitante.
+                if (normalizar_nombre(local) == normalizar_nombre(local_api)
+                        and normalizar_nombre(visitante) == normalizar_nombre(visitante_api)):
                     candidatos.append(partido)
 
             if len(candidatos) == 1:
                 partido = candidatos[0]
 
-                partido["directo"] = {
+                nuevo_directo = {
                     "activo": True,
                     "puntos_local": directo_sportsapi["puntos_local"],
                     "puntos_visitante": directo_sportsapi["puntos_visitante"],
@@ -2784,7 +2522,9 @@ def main():
                     "fuente": "SportsAPI",
                 }
 
-                cambios += 1
+                if partido.get("directo") != nuevo_directo:
+                    partido["directo"] = nuevo_directo
+                    cambios += 1
                 print("DIRECTO GUARDADO:", partido.get("loc"), partido.get("vis"))
             else:
                 print("DIRECTO: partido no identificado de forma única")
@@ -2808,11 +2548,9 @@ def main():
             "resultados leídos"
         )
 
-        cambios += aplicar(
-            partidos,
-            "ACB",
-            resultados_acb
-        )
+        # No aplicar por jornada solamente: puede corresponder a otro partido.
+        # ACB Live valida fecha y los dos equipos antes de escribir.
+        print("ACB: marcadores generales solo diagnostico; escritura mediante ACB Live")
 
     except Exception as error:
         print(
@@ -2926,10 +2664,7 @@ def main():
                 else "Derrota"
             )
             
-            nueva_hora = resultado.get("t")
-
-            if nueva_hora:
-                partido["t"] = nueva_hora
+            # La hora se actualiza por calendario FEB, no por un resultado.
 
             partido["fuente_resultado"] = (
                 resultado.get(
@@ -2988,9 +2723,12 @@ def main():
         )
         print(f"Clasificación LF: {len(lf)} equipos")
 
-        if lf:
-            clasificacion["LF"] = lf
-            clasificacion_cambiada = True
+        if len(lf) == 16 and set(e["pos"] for e in lf) == set(range(1, 17)) and all(e["pj"] == e["pg"] + e["pp"] for e in lf):
+            if lf != clasificacion.get("LF", []):
+                clasificacion["LF"] = lf
+                clasificacion_cambiada = True
+        else:
+            print("LF CLAS: tabla incompleta o incoherente; se conserva anterior")
 
     except Exception as error:
         print(
@@ -3005,9 +2743,10 @@ def main():
         eu = parse_clas_eu(texto_eu)
         print(f"Clasificación EU: {len(eu)} equipos")
 
-        if eu:
-            clasificacion["EU"] = eu
-            clasificacion_cambiada = True
+        if eu and all(e["pj"] == e["pg"] + e["pp"] for e in eu):
+            if eu != clasificacion.get("EU", []):
+                clasificacion["EU"] = eu
+                clasificacion_cambiada = True
 
     except Exception as error:
         print(
@@ -3124,7 +2863,7 @@ def main():
             else:
                 if partido_json.pop("directo", None) is not None:
                     cambios += 1
-                if partido_json.get("estado_visual", {}).get("tipo") == "directo":
+                if (partido_json.get("estado_visual") or {}).get("tipo") == "directo":
                     partido_json.pop("estado_visual", None)
                     cambios += 1
 
@@ -3169,14 +2908,9 @@ def main():
             ZoneInfo("Europe/Madrid")
         ).strftime("%d/%m/%Y %H:%M")
 
-        CLASIFICACION.write_text(
-            json.dumps(
-                clasificacion,
-                ensure_ascii=False,
-                indent=1
-            ),
-            encoding="utf8"
-        )
+        temporal = CLASIFICACION.with_suffix(".json.tmp")
+        temporal.write_text(json.dumps(clasificacion, ensure_ascii=False, indent=1), encoding="utf8")
+        temporal.replace(CLASIFICACION)
 
         print("clasificacion.json actualizado")
 
@@ -3191,19 +2925,14 @@ def main():
         ]
         cambios += 1
 
-    if cambios or directo_sportsapi:
+    if cambios:
         datos["actualizado"] = datetime.now(
             ZoneInfo("Europe/Madrid")
         ).strftime("%d/%m/%Y %H:%M")
 
-        DATOS.write_text(
-            json.dumps(
-                datos,
-                ensure_ascii=False,
-                indent=1
-            ),
-            encoding="utf8"
-        )
+        temporal = DATOS.with_suffix(".json.tmp")
+        temporal.write_text(json.dumps(datos, ensure_ascii=False, indent=1), encoding="utf8")
+        temporal.replace(DATOS)
 
     else:
         print("Sin cambios en resultados")
