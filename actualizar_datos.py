@@ -1607,9 +1607,21 @@ def parse_partidos_eu(html):
             else ""
         )
 
+        # FIBA utiliza gameResultStatusCode=VALID tambien para otros estados.
+        # Confirmar el final mediante estado explicito, o bien marcador,
+        # periodo final, reloj agotado y fecha ya pasada.
+        estado_explicito = re.search(
+            r'"(?:liveGameStatus|gameStatus|status)"\s*:\s*"([^"\\]*)"',
+            fragmento, re.I
+        )
+        estado_codigo = (estado_explicito.group(1).upper() if estado_explicito else "")
+        final_explicito = estado_codigo in (
+            "FINAL", "FINISHED", "FINALIZED", "COMPLETED", "ENDED", "FT"
+        )
+        # El final inferido se valida despues de extraer la fecha.
         if en_directo:
             estado = "En vivo"
-        elif re.search(r'"(?:status|gameStatus)"\s*:\s*"(?:FINAL|FINISHED|FINALIZED|COMPLETED)"', fragmento, re.I) and puntos_local is not None and puntos_visitante is not None:
+        elif final_explicito and puntos_local is not None and puntos_visitante is not None:
             estado = "Finalizado"
         else:
             estado = "Programado"
@@ -1693,6 +1705,21 @@ def parse_partidos_eu(html):
             except ValueError:
                 continue
 
+        if estado == "Programado" and not en_directo and fecha_iso:
+            try:
+                fecha_juego = datetime.strptime(fecha_iso, "%Y-%m-%d").date()
+                marcador_real = (puntos_local is not None and puntos_visitante is not None
+                                 and puntos_local >= 20 and puntos_visitante >= 20)
+                periodo_final = bool(re.fullmatch(r"(?:Q4|OT\d*|P4|4)", periodo.strip(), re.I))
+                reloj_final = reloj.strip() in ("00:00", "0:00", "00:00.0", "0")
+                if (fecha_juego < datetime.now(ZoneInfo("Europe/Madrid")).date()
+                        and marcador_real and periodo_final and reloj_final):
+                    estado = "Finalizado"
+            except ValueError:
+                pass
+
+        if hora_local is None and fecha_iso and (local_codigo == "ZARAG" or visitante_codigo == "ZARAG"):
+            print(f"EU HORA PENDIENTE FIBA ID={partido_id}: no se encontro hora verificable")
         ids_encontrados.add(partido_id)
         if local_codigo == "ZARAG" or visitante_codigo == "ZARAG":
             print(f"EU FIBA ID={partido_id} {local_codigo}-{visitante_codigo} "
