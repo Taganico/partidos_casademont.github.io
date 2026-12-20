@@ -9,7 +9,7 @@ import json
 import re
 import sys
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from html import unescape
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -1456,6 +1456,45 @@ def parse_clas_lf(texto):
     equipos.sort(key=lambda equipo: equipo["pos"])
     return equipos
 
+def consultar_hora_fiba(partido):
+    """Consulta la ficha FIBA del encuentro; nunca presupone 00:00."""
+    codigo_a = partido.get("codigo_local")
+    codigo_b = partido.get("codigo_visitante")
+    identificador = str(partido.get("id", ""))
+    fecha = partido.get("fecha")
+    if not (identificador.isdigit() and codigo_a and codigo_b and fecha):
+        return None
+    url = ("https://www.fiba.basketball/en/events/euroleague-women-26-27/games/"
+           f"{identificador}-{codigo_a}-{codigo_b}")
+    try:
+        html = descargar(url)
+        texto = a_texto(html)
+        # FIBA presenta la hora local junto con su desplazamiento GMT.
+        # Ejemplo: Local Time: 08:00 PM (GMT + 1)
+        opciones = re.findall(
+            r"Local Time\s*:\s*(\d{1,2}):(\d{2})\s*(AM|PM)\s*"
+            r"\(GMT\s*([+-])\s*(\d{1,2})(?::(\d{2}))?\)",
+            texto, re.I
+        )
+        if len(opciones) != 1:
+            print(f"EU HORA: ficha sin hora inequívoca ID={identificador}")
+            return None
+        hora, minuto, ampm, signo, zona_h, zona_m = opciones[0]
+        hora = int(hora) % 12 + (12 if ampm.upper() == "PM" else 0)
+        minutos_offset = (int(zona_h) * 60 + int(zona_m or 0)) * (1 if signo == "+" else -1)
+        fecha_local = datetime.strptime(fecha, "%Y-%m-%d").date()
+        origen = datetime(fecha_local.year, fecha_local.month, fecha_local.day,
+                          hora, int(minuto), tzinfo=timezone(timedelta(minutes=minutos_offset)))
+        madrid = origen.astimezone(ZoneInfo("Europe/Madrid"))
+        if abs((madrid.date() - fecha_local).days) > 1:
+            return None
+        print(f"EU HORA FIBA ID={identificador}: {madrid:%Y-%m-%d %H:%M} Madrid")
+        return madrid.strftime("%H:%M")
+    except Exception as error:
+        print(f"EU HORA: ficha no disponible ID={identificador}: {error}")
+        return None
+
+
 def parse_partidos_eu(html):
     """Extrae partidos de EuroLeague Women del payload RSC de FIBA."""
 
@@ -2840,6 +2879,11 @@ def main():
                      p.get("codigo_local") == "ZARAG" or
                      p.get("codigo_visitante") == "ZARAG"]
         for partido_fiba in europeos:
+            # Solo consultar fichas sin hora y de partidos futuros.
+            fecha_fiba = convertir_fecha(partido_fiba.get("fecha"))
+            if (not partido_fiba.get("hora") and fecha_fiba
+                    and fecha_fiba >= datetime.now(ZoneInfo("Europe/Madrid")).date()):
+                partido_fiba["hora"] = consultar_hora_fiba(partido_fiba)
             partido_id = str(partido_fiba["id"])
             fecha = partido_fiba.get("fecha")
             local = normalizar_nombre(partido_fiba["local"])
