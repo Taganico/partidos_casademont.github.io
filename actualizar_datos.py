@@ -1544,16 +1544,15 @@ def hora_scores_ficha(html, fecha_esperada):
 
 def consultar_horarios_scores_eu(partidos):
     """Obtiene horarios solo para encuentros identificados por equipos y fecha."""
-    try:
-        enlaces = enlaces_scores_eu(descargar(URL_SCORES_EU))
-    except Exception as error:
-        print('EU SCORES: calendario no disponible:', repr(error))
-        return {}
-    # Fichas verificadas previamente; las demas se descubren en calendario.
-    enlaces.update({
+    # Mantener enlaces conocidos incluso si Scores TV bloquea el calendario.
+    enlaces = {
         'https://www.scorestv.com/es/partido/galatasaray-women-zaragoza-womens-2788334',
         'https://www.scorestv.com/es/partido/zaragoza-womens-famila-wuber-schio-women-2788331',
-    })
+    }
+    try:
+        enlaces.update(enlaces_scores_eu(descargar(URL_SCORES_EU)))
+    except Exception as error:
+        print('EU SCORES: calendario bloqueado; probando fichas conocidas:', repr(error))
     resultados = {}
     for partido in partidos:
         if partido.get('codigo_local') != 'ZARAG' and partido.get('codigo_visitante') != 'ZARAG':
