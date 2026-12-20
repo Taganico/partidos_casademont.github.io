@@ -2317,6 +2317,53 @@ def aplicar_manual(partidos):
 
     return cambios
 
+def aplicar_estado_eu(partido_json, partido_fiba):
+    """Actualiza solo un encuentro FIBA identificado por gameId.
+
+    No confunde parciales con finales y elimina marcadores en vivo obsoletos.
+    """
+    cambios = 0
+    pl = partido_fiba.get("puntos_local")
+    pv = partido_fiba.get("puntos_visitante")
+    estado = partido_fiba.get("estado")
+    marcador = (isinstance(pl, int) and not isinstance(pl, bool)
+                and isinstance(pv, int) and not isinstance(pv, bool)
+                and 0 <= pl <= 250 and 0 <= pv <= 250)
+    if estado == "En vivo" and marcador and not partido_json.get("res"):
+        nuevo = {"activo": True, "local": partido_fiba["local"],
+                 "visitante": partido_fiba["visitante"],
+                 "puntos_local": pl, "puntos_visitante": pv,
+                 "periodo": partido_fiba.get("periodo"),
+                 "reloj": partido_fiba.get("reloj"), "fuente": "FIBA"}
+        visual = {"tipo": "directo", "texto": "EN DIRECTO",
+                  "periodo": partido_fiba.get("periodo"),
+                  "reloj": partido_fiba.get("reloj")}
+        for campo, valor in (("directo", nuevo), ("estado_visual", visual)):
+            if partido_json.get(campo) != valor:
+                partido_json[campo] = valor
+                cambios += 1
+        return cambios
+
+    # El partido ya no figura en directo: nunca mantener un marcador parcial.
+    if partido_json.pop("directo", None) is not None:
+        cambios += 1
+    if (partido_json.get("estado_visual") or {}).get("tipo") == "directo":
+        partido_json.pop("estado_visual", None)
+        cambios += 1
+
+    if estado == "Finalizado" and marcador and (pl or pv) and not partido_json.get("res"):
+        partido_json["res"] = f"{pl}-{pv}"
+        gana = pl > pv if partido_fiba["codigo_local"] == "ZARAG" else pv > pl
+        partido_json["bal"] = "Victoria" if gana else "Derrota"
+        partido_json["pr"] = str(partido_fiba.get("periodo") or "").upper().startswith("OT")
+        partido_json["fuente_resultado"] = "FIBA"
+        partido_json["estado_visual"] = {"tipo": "final", "texto": "FINAL",
+                                        "periodo": None, "reloj": None}
+        cambios += 1
+        print("EU FINAL:", partido_fiba["id"], partido_json["res"])
+    return cambios
+
+
 def estado_directo_eu(partido):
     """
     Genera el estado visual del partido de EuroLeague Women.
@@ -3084,49 +3131,7 @@ def main():
                     partido_json["t"] = nueva_hora
                     cambios += 1
 
-            puntos_local = partido_fiba.get("puntos_local")
-            puntos_visitante = partido_fiba.get("puntos_visitante")
-            en_vivo = partido_fiba.get("estado") == "En vivo"
-            if en_vivo and puntos_local is not None and puntos_visitante is not None:
-                nuevo_directo = {
-                    "activo": True, "local": partido_fiba["local"],
-                    "visitante": partido_fiba["visitante"],
-                    "puntos_local": puntos_local, "puntos_visitante": puntos_visitante,
-                    "periodo": partido_fiba.get("periodo"),
-                    "reloj": partido_fiba.get("reloj"), "fuente": "FIBA",
-                }
-                if partido_json.get("directo") != nuevo_directo:
-                    partido_json["directo"] = nuevo_directo
-                    cambios += 1
-                nuevo_estado = {"tipo": "directo", "texto": "EN DIRECTO",
-                                "periodo": partido_fiba.get("periodo"),
-                                "reloj": partido_fiba.get("reloj")}
-                if partido_json.get("estado_visual") != nuevo_estado:
-                    partido_json["estado_visual"] = nuevo_estado
-                    cambios += 1
-            else:
-                if partido_json.pop("directo", None) is not None:
-                    cambios += 1
-                if (partido_json.get("estado_visual") or {}).get("tipo") == "directo":
-                    partido_json.pop("estado_visual", None)
-                    cambios += 1
-
-            # No alterar resultados anteriores ni aceptar parciales como finales.
-            finalizado = partido_fiba.get("estado") == "Finalizado"
-            valido = (puntos_local is not None and puntos_visitante is not None
-                      and not (puntos_local == 0 and puntos_visitante == 0))
-            if finalizado and valido and not partido_json.get("res"):
-                resultado = f"{puntos_local}-{puntos_visitante}"
-                gana = (puntos_local > puntos_visitante if
-                        partido_fiba["codigo_local"] == "ZARAG" else
-                        puntos_visitante > puntos_local)
-                partido_json["res"] = resultado
-                partido_json["bal"] = "Victoria" if gana else "Derrota"
-                partido_json["pr"] = str(partido_fiba.get("periodo") or "").upper().startswith("OT")
-                partido_json["estado_visual"] = {"tipo": "final", "texto": "FINAL",
-                                                 "periodo": None, "reloj": None}
-                cambios += 1
-                print("EU FINAL:", partido_id, resultado)
+            cambios += aplicar_estado_eu(partido_json, partido_fiba)
 
         texto_partidos_eu = a_texto(html_partidos_eu)
 
