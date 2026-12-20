@@ -1,15 +1,15 @@
 {
- "actualizado": "20/12/2026 18:56",
+ "actualizado": "20/12/2026 22:22",
  "ACB": [
   {
    "pos": 1,
    "equipo": "Real Madrid",
-   "pj": 12,
-   "pg": 12,
+   "pj": 13,
+   "pg": 13,
    "pp": 0,
-   "pf": 1279,
-   "pc": 1034,
-   "dif": 245
+   "pf": 1369,
+   "pc": 1118,
+   "dif": 251
   },
   {
    "pos": 2,
@@ -33,16 +33,6 @@
   },
   {
    "pos": 4,
-   "equipo": "Barça",
-   "pj": 13,
-   "pg": 9,
-   "pp": 4,
-   "pf": 1246,
-   "pc": 1156,
-   "dif": 90
-  },
-  {
-   "pos": 5,
    "equipo": "La Laguna Tenerife",
    "pj": 13,
    "pg": 9,
@@ -52,14 +42,24 @@
    "dif": 68
   },
   {
-   "pos": 6,
+   "pos": 5,
    "equipo": "Surne Bilbao",
+   "pj": 13,
+   "pg": 9,
+   "pp": 4,
+   "pf": 1199,
+   "pc": 1184,
+   "dif": 15
+  },
+  {
+   "pos": 6,
+   "equipo": "Barça",
    "pj": 13,
    "pg": 8,
    "pp": 5,
-   "pf": 1177,
-   "pc": 1167,
-   "dif": 10
+   "pf": 1263,
+   "pc": 1178,
+   "dif": 85
   },
   {
    "pos": 7,
@@ -84,12 +84,12 @@
   {
    "pos": 9,
    "equipo": "Casademont Zaragoza",
-   "pj": 12,
+   "pj": 13,
    "pg": 7,
-   "pp": 5,
-   "pf": 1108,
-   "pc": 1078,
-   "dif": 30
+   "pp": 6,
+   "pf": 1192,
+   "pc": 1168,
+   "dif": 24
   },
   {
    "pos": 10,
@@ -185,6 +185,16 @@
  "LF": [
   {
    "pos": 1,
+   "equipo": "VALENCIA B.C.",
+   "pj": 13,
+   "pg": 12,
+   "pp": 1,
+   "pf": 1103,
+   "pc": 822,
+   "dif": 281
+  },
+  {
+   "pos": 2,
    "equipo": "AZULMARINO MALLORCA PALMA",
    "pj": 13,
    "pg": 12,
@@ -194,7 +204,7 @@
    "dif": 217
   },
   {
-   "pos": 2,
+   "pos": 3,
    "equipo": "CASADEMONT ZARAGOZA",
    "pj": 13,
    "pg": 12,
@@ -202,16 +212,6 @@
    "pf": 1057,
    "pc": 852,
    "dif": 205
-  },
-  {
-   "pos": 3,
-   "equipo": "VALENCIA B.C.",
-   "pj": 12,
-   "pg": 11,
-   "pp": 1,
-   "pf": 1012,
-   "pc": 759,
-   "dif": 253
   },
   {
    "pos": 4,
@@ -255,16 +255,6 @@
   },
   {
    "pos": 8,
-   "equipo": "CADI LA SEU",
-   "pj": 12,
-   "pg": 6,
-   "pp": 6,
-   "pf": 763,
-   "pc": 786,
-   "dif": -23
-  },
-  {
-   "pos": 9,
    "equipo": "SPAR GIRONA",
    "pj": 13,
    "pg": 6,
@@ -274,7 +264,7 @@
    "dif": 120
   },
   {
-   "pos": 10,
+   "pos": 9,
    "equipo": "MEINS AVENIDA",
    "pj": 13,
    "pg": 6,
@@ -282,6 +272,16 @@
    "pf": 935,
    "pc": 977,
    "dif": -42
+  },
+  {
+   "pos": 10,
+   "equipo": "CADI LA SEU",
+   "pj": 13,
+   "pg": 6,
+   "pp": 7,
+   "pf": 826,
+   "pc": 877,
+   "dif": -51
   },
   {
    "pos": 11,
