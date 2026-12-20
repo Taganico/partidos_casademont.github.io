@@ -1495,6 +1495,96 @@ def consultar_hora_fiba(partido):
         return None
 
 
+URL_SCORES_EU = "https://www.scorestv.com/es/liga/euroleague-women-2790/calendario"
+
+SCORES_EQUIPOS_EU = {
+    "ZARAG": ("zaragoza-womens",),
+    "GALA": ("galatasaray-women",),
+    "SCH": ("famila-wuber-schio-women",),
+    "KKZCZ": ("crvena-zvezda-red-star-women",),
+}
+
+
+def enlaces_scores_eu(html):
+    """Extrae URLs de fichas del calendario, sin deducir horas de la lista."""
+    enlaces = set()
+    for url in re.findall(r'(?:https?://www\.scorestv\.com)?/es/partido/[a-z0-9-]+-\d{4,12}',
+                          unescape(html).replace('\\/', '/'), re.I):
+        enlaces.add('https://www.scorestv.com' + url if url.startswith('/') else url)
+    return enlaces
+
+
+def hora_scores_ficha(html, fecha_esperada):
+    """Lee solo la cabecera de la ficha, no los encuentros recomendados."""
+    texto = a_texto(html)
+    cabecera = texto[:min(1000, len(texto))]
+    # Ej.: Sin comenzar13/1 ... 20:00GMT+1 hora de Europa central
+    patron = (r'(?<!\d)([01]?\d|2[0-3]):([0-5]\d)\s*'
+              r'GMT\s*([+-])\s*(\d{1,2})(?::(\d{2}))?')
+    coincidencias = list(re.finditer(patron, cabecera, re.I))
+    if len(coincidencias) != 1:
+        return None
+    m = coincidencias[0]
+    fecha = convertir_fecha(fecha_esperada)
+    if fecha is None:
+        return None
+    # Exigir el dia/mes de la ficha cerca del horario.
+    zona = cabecera[:m.start()]
+    fechas = re.findall(r'(?<!\d)(\d{1,2})/(\d{1,2})(?!\d)', zona)
+    if not fechas or (int(fechas[-1][0]), int(fechas[-1][1])) != (fecha.day, fecha.month):
+        return None
+    offset = (int(m.group(4))*60 + int(m.group(5) or 0)) * (1 if m.group(3) == '+' else -1)
+    origen = datetime(fecha.year, fecha.month, fecha.day, int(m.group(1)), int(m.group(2)),
+                      tzinfo=timezone(timedelta(minutes=offset)))
+    madrid = origen.astimezone(ZoneInfo('Europe/Madrid'))
+    if madrid.date() != fecha:
+        return None
+    return madrid.strftime('%H:%M')
+
+
+def consultar_horarios_scores_eu(partidos):
+    """Obtiene horarios solo para encuentros identificados por equipos y fecha."""
+    try:
+        enlaces = enlaces_scores_eu(descargar(URL_SCORES_EU))
+    except Exception as error:
+        print('EU SCORES: calendario no disponible:', repr(error))
+        return {}
+    # Fichas verificadas previamente; las demas se descubren en calendario.
+    enlaces.update({
+        'https://www.scorestv.com/es/partido/galatasaray-women-zaragoza-womens-2788334',
+        'https://www.scorestv.com/es/partido/zaragoza-womens-famila-wuber-schio-women-2788331',
+    })
+    resultados = {}
+    for partido in partidos:
+        if partido.get('codigo_local') != 'ZARAG' and partido.get('codigo_visitante') != 'ZARAG':
+            continue
+        fecha = convertir_fecha(partido.get('fecha'))
+        if not fecha or fecha < datetime.now(ZoneInfo('Europe/Madrid')).date():
+            continue
+        alias_local = SCORES_EQUIPOS_EU.get(partido.get('codigo_local'), ())
+        alias_visitante = SCORES_EQUIPOS_EU.get(partido.get('codigo_visitante'), ())
+        candidatos = []
+        for url in enlaces:
+            slug = url.rsplit('/', 1)[-1]
+            if any(slug.startswith(a + '-') and ('-' + b + '-') in slug[len(a):]
+                   for a in alias_local for b in alias_visitante):
+                candidatos.append(url)
+        if len(candidatos) != 1:
+            print(f"EU SCORES ID={partido['id']}: {len(candidatos)} fichas candidatas")
+            continue
+        try:
+            html = descargar(candidatos[0])
+            hora = hora_scores_ficha(html, partido['fecha'])
+            if hora and hora != '00:00':
+                resultados[str(partido['id'])] = hora
+                print(f"EU SCORES HORARIO ID={partido['id']}: {partido['fecha']} {hora} Madrid")
+            else:
+                print(f"EU SCORES ID={partido['id']}: hora/fecha no verificadas")
+        except Exception as error:
+            print(f"EU SCORES ID={partido['id']}: ficha no disponible {error}")
+    return resultados
+
+
 def parse_partidos_eu(html):
     """Extrae partidos de EuroLeague Women del payload RSC de FIBA."""
 
@@ -2878,7 +2968,10 @@ def main():
         europeos = [p for p in partidos_eu if
                      p.get("codigo_local") == "ZARAG" or
                      p.get("codigo_visitante") == "ZARAG"]
+        horarios_scores = consultar_horarios_scores_eu(europeos)
         for partido_fiba in europeos:
+            if not partido_fiba.get("hora"):
+                partido_fiba["hora"] = horarios_scores.get(str(partido_fiba["id"]))
             # Solo consultar fichas sin hora y de partidos futuros.
             fecha_fiba = convertir_fecha(partido_fiba.get("fecha"))
             if (not partido_fiba.get("hora") and fecha_fiba
