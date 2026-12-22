@@ -1,5 +1,5 @@
 {
- "actualizado": "20/12/2026 22:22",
+ "actualizado": "22/12/2026 23:51",
  "ACB": [
   {
    "pos": 1,
@@ -186,75 +186,85 @@
   {
    "pos": 1,
    "equipo": "VALENCIA B.C.",
-   "pj": 13,
-   "pg": 12,
+   "pj": 14,
+   "pg": 13,
    "pp": 1,
-   "pf": 1103,
-   "pc": 822,
-   "dif": 281
+   "pf": 1179,
+   "pc": 876,
+   "dif": 303
   },
   {
    "pos": 2,
    "equipo": "AZULMARINO MALLORCA PALMA",
-   "pj": 13,
-   "pg": 12,
+   "pj": 14,
+   "pg": 13,
    "pp": 1,
-   "pf": 1072,
-   "pc": 855,
-   "dif": 217
+   "pf": 1154,
+   "pc": 924,
+   "dif": 230
   },
   {
    "pos": 3,
    "equipo": "CASADEMONT ZARAGOZA",
-   "pj": 13,
-   "pg": 12,
+   "pj": 14,
+   "pg": 13,
    "pp": 1,
-   "pf": 1057,
-   "pc": 852,
-   "dif": 205
+   "pf": 1150,
+   "pc": 924,
+   "dif": 226
   },
   {
    "pos": 4,
    "equipo": "HOZONO GLOBAL JAIRIS",
-   "pj": 13,
+   "pj": 14,
    "pg": 11,
-   "pp": 2,
-   "pf": 991,
-   "pc": 833,
-   "dif": 158
+   "pp": 3,
+   "pf": 1045,
+   "pc": 909,
+   "dif": 136
   },
   {
    "pos": 5,
    "equipo": "MIRAI EUSKOTREN",
-   "pj": 13,
-   "pg": 7,
+   "pj": 14,
+   "pg": 8,
    "pp": 6,
-   "pf": 887,
-   "pc": 866,
-   "dif": 21
+   "pf": 964,
+   "pc": 939,
+   "dif": 25
   },
   {
    "pos": 6,
-   "equipo": "IMPULSO 360 ESTEPONA",
-   "pj": 13,
+   "equipo": "MEINS AVENIDA",
+   "pj": 14,
    "pg": 7,
-   "pp": 6,
-   "pf": 862,
-   "pc": 890,
-   "dif": -28
+   "pp": 7,
+   "pf": 1007,
+   "pc": 1028,
+   "dif": -21
   },
   {
    "pos": 7,
-   "equipo": "BAXI FERROL",
-   "pj": 13,
+   "equipo": "IMPULSO 360 ESTEPONA",
+   "pj": 14,
    "pg": 7,
-   "pp": 6,
-   "pf": 934,
-   "pc": 998,
-   "dif": -64
+   "pp": 7,
+   "pf": 923,
+   "pc": 963,
+   "dif": -40
   },
   {
    "pos": 8,
+   "equipo": "BAXI FERROL",
+   "pj": 14,
+   "pg": 7,
+   "pp": 7,
+   "pf": 1010,
+   "pc": 1077,
+   "dif": -67
+  },
+  {
+   "pos": 9,
    "equipo": "SPAR GIRONA",
    "pj": 13,
    "pg": 6,
@@ -262,16 +272,6 @@
    "pf": 1028,
    "pc": 908,
    "dif": 120
-  },
-  {
-   "pos": 9,
-   "equipo": "MEINS AVENIDA",
-   "pj": 13,
-   "pg": 6,
-   "pp": 7,
-   "pf": 935,
-   "pc": 977,
-   "dif": -42
   },
   {
    "pos": 10,
@@ -286,62 +286,62 @@
   {
    "pos": 11,
    "equipo": "INVERSUS GERNIKA BIZKAIA",
-   "pj": 13,
+   "pj": 14,
    "pg": 6,
-   "pp": 7,
-   "pf": 955,
-   "pc": 1021,
-   "dif": -66
+   "pp": 8,
+   "pf": 1028,
+   "pc": 1098,
+   "dif": -70
   },
   {
    "pos": 12,
    "equipo": "INNOVA-TSN LEGANÉS",
-   "pj": 13,
-   "pg": 5,
+   "pj": 14,
+   "pg": 6,
    "pp": 8,
-   "pf": 836,
-   "pc": 925,
-   "dif": -89
+   "pf": 909,
+   "pc": 986,
+   "dif": -77
   },
   {
    "pos": 13,
    "equipo": "MOVISTAR ESTUDIANTES",
-   "pj": 13,
+   "pj": 14,
    "pg": 3,
-   "pp": 10,
-   "pf": 900,
-   "pc": 996,
-   "dif": -96
+   "pp": 11,
+   "pf": 969,
+   "pc": 1078,
+   "dif": -109
   },
   {
    "pos": 14,
-   "equipo": "DURÁN MAQUINARIA ENSINO",
-   "pj": 13,
+   "equipo": "CELTA FEMXA ZORKA",
+   "pj": 14,
    "pg": 2,
-   "pp": 11,
-   "pf": 801,
-   "pc": 1010,
-   "dif": -209
+   "pp": 12,
+   "pf": 952,
+   "pc": 1112,
+   "dif": -160
   },
   {
    "pos": 15,
-   "equipo": "CELTA FEMXA ZORKA",
-   "pj": 13,
-   "pg": 1,
+   "equipo": "DURÁN MAQUINARIA ENSINO",
+   "pj": 14,
+   "pg": 2,
    "pp": 12,
-   "pf": 873,
-   "pc": 1036,
-   "dif": -163
+   "pf": 852,
+   "pc": 1082,
+   "dif": -230
   },
   {
    "pos": 16,
    "equipo": "KUTXABANK ARASKI",
-   "pj": 13,
+   "pj": 14,
    "pg": 1,
-   "pp": 12,
-   "pf": 805,
-   "pc": 999,
-   "dif": -194
+   "pp": 13,
+   "pf": 877,
+   "pc": 1092,
+   "dif": -215
   }
  ],
  "EU": [
