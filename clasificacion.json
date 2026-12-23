@@ -1,5 +1,5 @@
 {
- "actualizado": "22/12/2026 23:51",
+ "actualizado": "23/12/2026 23:11",
  "ACB": [
   {
    "pos": 1,
@@ -235,6 +235,16 @@
   },
   {
    "pos": 6,
+   "equipo": "SPAR GIRONA",
+   "pj": 14,
+   "pg": 7,
+   "pp": 7,
+   "pf": 1112,
+   "pc": 984,
+   "dif": 128
+  },
+  {
+   "pos": 7,
    "equipo": "MEINS AVENIDA",
    "pj": 14,
    "pg": 7,
@@ -244,7 +254,7 @@
    "dif": -21
   },
   {
-   "pos": 7,
+   "pos": 8,
    "equipo": "IMPULSO 360 ESTEPONA",
    "pj": 14,
    "pg": 7,
@@ -254,7 +264,7 @@
    "dif": -40
   },
   {
-   "pos": 8,
+   "pos": 9,
    "equipo": "BAXI FERROL",
    "pj": 14,
    "pg": 7,
@@ -264,24 +274,14 @@
    "dif": -67
   },
   {
-   "pos": 9,
-   "equipo": "SPAR GIRONA",
-   "pj": 13,
-   "pg": 6,
-   "pp": 7,
-   "pf": 1028,
-   "pc": 908,
-   "dif": 120
-  },
-  {
    "pos": 10,
    "equipo": "CADI LA SEU",
-   "pj": 13,
+   "pj": 14,
    "pg": 6,
-   "pp": 7,
-   "pf": 826,
-   "pc": 877,
-   "dif": -51
+   "pp": 8,
+   "pf": 902,
+   "pc": 961,
+   "dif": -59
   },
   {
    "pos": 11,
