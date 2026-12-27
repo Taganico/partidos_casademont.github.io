@@ -1,5 +1,5 @@
 {
- "actualizado": "20/12/2026 22:22",
+ "actualizado": "27/12/2026 21:12",
  "posiciones": [
   [
    "Liga ACB",
@@ -462,8 +462,9 @@
    "riv": "Recoletas Salud San Pablo Burgos",
    "c": "ACB",
    "j": 14,
-   "res": null,
-   "bal": null
+   "res": "81-97",
+   "bal": "Victoria",
+   "fuente_resultado": "ACB Live"
   },
   {
    "d": "2026-12-29",

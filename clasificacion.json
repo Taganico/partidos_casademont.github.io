@@ -1,18 +1,28 @@
 {
- "actualizado": "27/12/2026 16:44",
+ "actualizado": "27/12/2026 21:12",
  "ACB": [
   {
    "pos": 1,
    "equipo": "Real Madrid",
-   "pj": 13,
-   "pg": 13,
+   "pj": 14,
+   "pg": 14,
    "pp": 0,
-   "pf": 1369,
-   "pc": 1118,
-   "dif": 251
+   "pf": 1376,
+   "pc": 1124,
+   "dif": 252
   },
   {
    "pos": 2,
+   "equipo": "Valencia Basket",
+   "pj": 14,
+   "pg": 10,
+   "pp": 4,
+   "pf": 1413,
+   "pc": 1268,
+   "dif": 145
+  },
+  {
+   "pos": 3,
    "equipo": "Baskonia",
    "pj": 14,
    "pg": 10,
@@ -22,7 +32,7 @@
    "dif": 113
   },
   {
-   "pos": 3,
+   "pos": 4,
    "equipo": "La Laguna Tenerife",
    "pj": 14,
    "pg": 10,
@@ -30,16 +40,6 @@
    "pf": 1253,
    "pc": 1168,
    "dif": 85
-  },
-  {
-   "pos": 4,
-   "equipo": "Valencia Basket",
-   "pj": 13,
-   "pg": 9,
-   "pp": 4,
-   "pf": 1316,
-   "pc": 1176,
-   "dif": 140
   },
   {
    "pos": 5,
@@ -54,55 +54,65 @@
   {
    "pos": 6,
    "equipo": "Barça",
-   "pj": 13,
+   "pj": 14,
    "pg": 8,
-   "pp": 5,
-   "pf": 1263,
-   "pc": 1178,
-   "dif": 85
+   "pp": 6,
+   "pf": 1269,
+   "pc": 1185,
+   "dif": 84
   },
   {
    "pos": 7,
-   "equipo": "FIATC Girona",
-   "pj": 13,
+   "equipo": "Casademont Zaragoza",
+   "pj": 14,
    "pg": 8,
-   "pp": 5,
-   "pf": 1165,
-   "pc": 1205,
-   "dif": -40
+   "pp": 6,
+   "pf": 1289,
+   "pc": 1249,
+   "dif": 40
   },
   {
    "pos": 8,
-   "equipo": "UCAM Murcia",
-   "pj": 13,
-   "pg": 7,
+   "equipo": "FIATC Girona",
+   "pj": 14,
+   "pg": 8,
    "pp": 6,
-   "pf": 1184,
-   "pc": 1149,
-   "dif": 35
+   "pf": 1257,
+   "pc": 1302,
+   "dif": -45
   },
   {
    "pos": 9,
-   "equipo": "Casademont Zaragoza",
-   "pj": 13,
+   "equipo": "Unicaja",
+   "pj": 14,
    "pg": 7,
-   "pp": 6,
-   "pf": 1192,
-   "pc": 1168,
-   "dif": 24
+   "pp": 7,
+   "pf": 1249,
+   "pc": 1196,
+   "dif": 53
   },
   {
    "pos": 10,
-   "equipo": "Unicaja",
-   "pj": 13,
-   "pg": 6,
+   "equipo": "UCAM Murcia",
+   "pj": 14,
+   "pg": 7,
    "pp": 7,
-   "pf": 1160,
-   "pc": 1118,
-   "dif": 42
+   "pf": 1264,
+   "pc": 1233,
+   "dif": 31
   },
   {
    "pos": 11,
+   "equipo": "Monbus Obradoiro",
+   "pj": 14,
+   "pg": 7,
+   "pp": 7,
+   "pf": 1237,
+   "pc": 1300,
+   "dif": -63
+  },
+  {
+   "pos": 12,
    "equipo": "Río Breogán",
    "pj": 14,
    "pg": 6,
@@ -110,16 +120,6 @@
    "pf": 1423,
    "pc": 1447,
    "dif": -24
-  },
-  {
-   "pos": 12,
-   "equipo": "Monbus Obradoiro",
-   "pj": 13,
-   "pg": 6,
-   "pp": 7,
-   "pf": 1153,
-   "pc": 1220,
-   "dif": -67
   },
   {
    "pos": 13,
@@ -144,42 +144,42 @@
   {
    "pos": 15,
    "equipo": "Leyma Coruña",
-   "pj": 13,
+   "pj": 14,
    "pg": 4,
-   "pp": 9,
-   "pf": 1189,
-   "pc": 1308,
-   "dif": -119
+   "pp": 10,
+   "pf": 1267,
+   "pc": 1397,
+   "dif": -130
   },
   {
    "pos": 16,
    "equipo": "Recoletas Salud Burgos",
-   "pj": 13,
+   "pj": 14,
    "pg": 3,
-   "pp": 10,
-   "pf": 1149,
-   "pc": 1233,
-   "dif": -84
+   "pp": 11,
+   "pf": 1230,
+   "pc": 1330,
+   "dif": -100
   },
   {
    "pos": 17,
    "equipo": "Ilerna Lleida",
-   "pj": 13,
+   "pj": 14,
    "pg": 3,
-   "pp": 10,
-   "pf": 1180,
-   "pc": 1322,
-   "dif": -142
+   "pp": 11,
+   "pf": 1265,
+   "pc": 1418,
+   "dif": -153
   },
   {
    "pos": 18,
    "equipo": "Morabanc Andorra",
-   "pj": 13,
-   "pg": 1,
+   "pj": 14,
+   "pg": 2,
    "pp": 12,
-   "pf": 1132,
-   "pc": 1303,
-   "dif": -171
+   "pf": 1228,
+   "pc": 1388,
+   "dif": -160
   }
  ],
  "LF": [
