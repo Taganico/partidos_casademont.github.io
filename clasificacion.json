@@ -1,5 +1,5 @@
 {
- "actualizado": "23/12/2026 23:11",
+ "actualizado": "27/12/2026 16:44",
  "ACB": [
   {
    "pos": 1,
@@ -13,6 +13,26 @@
   },
   {
    "pos": 2,
+   "equipo": "Baskonia",
+   "pj": 14,
+   "pg": 10,
+   "pp": 4,
+   "pf": 1315,
+   "pc": 1202,
+   "dif": 113
+  },
+  {
+   "pos": 3,
+   "equipo": "La Laguna Tenerife",
+   "pj": 14,
+   "pg": 10,
+   "pp": 4,
+   "pf": 1253,
+   "pc": 1168,
+   "dif": 85
+  },
+  {
+   "pos": 4,
    "equipo": "Valencia Basket",
    "pj": 13,
    "pg": 9,
@@ -22,34 +42,14 @@
    "dif": 140
   },
   {
-   "pos": 3,
-   "equipo": "Baskonia",
-   "pj": 13,
-   "pg": 9,
-   "pp": 4,
-   "pf": 1213,
-   "pc": 1118,
-   "dif": 95
-  },
-  {
-   "pos": 4,
-   "equipo": "La Laguna Tenerife",
-   "pj": 13,
-   "pg": 9,
-   "pp": 4,
-   "pf": 1148,
-   "pc": 1080,
-   "dif": 68
-  },
-  {
    "pos": 5,
    "equipo": "Surne Bilbao",
-   "pj": 13,
+   "pj": 14,
    "pg": 9,
-   "pp": 4,
-   "pf": 1199,
-   "pc": 1184,
-   "dif": 15
+   "pp": 5,
+   "pf": 1287,
+   "pc": 1289,
+   "dif": -2
   },
   {
    "pos": 6,
@@ -104,12 +104,12 @@
   {
    "pos": 11,
    "equipo": "Río Breogán",
-   "pj": 13,
+   "pj": 14,
    "pg": 6,
-   "pp": 7,
-   "pf": 1339,
-   "pc": 1345,
-   "dif": -6
+   "pp": 8,
+   "pf": 1423,
+   "pc": 1447,
+   "dif": -24
   },
   {
    "pos": 12,
@@ -123,23 +123,23 @@
   },
   {
    "pos": 13,
-   "equipo": "Baxi Manresa",
-   "pj": 13,
+   "equipo": "Joventut Badalona",
+   "pj": 14,
    "pg": 5,
-   "pp": 8,
-   "pf": 1162,
-   "pc": 1266,
-   "dif": -104
+   "pp": 9,
+   "pf": 1237,
+   "pc": 1245,
+   "dif": -8
   },
   {
    "pos": 14,
-   "equipo": "Joventut Badalona",
-   "pj": 13,
-   "pg": 4,
+   "equipo": "Baxi Manresa",
+   "pj": 14,
+   "pg": 5,
    "pp": 9,
-   "pf": 1154,
-   "pc": 1176,
-   "dif": -22
+   "pf": 1231,
+   "pc": 1349,
+   "dif": -118
   },
   {
    "pos": 15,
